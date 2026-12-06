@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Shell } from "@/components/shell";
 import { useCatalog, normalizeExtras, useLibrary } from "@/lib/catalog";
 import { buildIntake } from "@/lib/intake";
-import { guidePath, type Guide, type Ingredient, type Product } from "@/lib/content";
+import { guidePath, seedProducts, type Guide, type Ingredient, type Product } from "@/lib/content";
 import type { CompareBoard } from "@/lib/compares";
 import type { Situation } from "@/lib/situations";
 
@@ -259,10 +259,15 @@ function AdminPage() {
               <Row
                 key={item.slug}
                 title={`${item.brand} ${item.name}`}
-                meta={overridden.product.has(item.slug) ? "수정됨" : "샘플"}
+                meta={overridden.product.has(item.slug) ? "직접 등록" : "샘플"}
                 href="/products/$slug"
                 slug={item.slug}
                 onEdit={() => setEdit({ type: "product", item })}
+                onDelete={
+                  overridden.product.has(item.slug) && !seedProducts.some((sample) => sample.slug === item.slug)
+                    ? () => remove("products", item.slug)
+                    : undefined
+                }
               />
             ))}
           </Block>
@@ -496,12 +501,14 @@ function Row({
   href,
   slug,
   onEdit,
+  onDelete,
 }: {
   title: string;
   meta: string;
   href: "/vitamins/$slug" | "/minerals/$slug" | "/functions/$slug" | "/ingredients/$slug" | "/products/$slug" | "/compare/$slug" | "/situations/$slug";
   slug: string;
   onEdit: () => void;
+  onDelete?: () => void;
 }) {
   return (
     <div className="flex items-center gap-3 border-b border-line py-3 last:border-0">
@@ -509,6 +516,11 @@ function Row({
         <span className="block font-semibold">{title}</span>
         <span className="mt-1 block text-xs text-muted">{meta}</span>
       </Link>
+      {onDelete ? (
+        <button type="button" onClick={onDelete} className="h-10 shrink-0 rounded-full px-3 text-sm font-bold text-danger">
+          삭제
+        </button>
+      ) : null}
       <button type="button" onClick={onEdit} className="h-10 shrink-0 rounded-full bg-leaf px-3 text-sm font-bold text-green-deep">
         수정
       </button>
