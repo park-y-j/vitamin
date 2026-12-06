@@ -159,14 +159,14 @@ export function GuideView({ guide, products }: { guide: Guide; products: Product
 function ClinicalBlock({ clinical }: { clinical: NonNullable<Guide["clinical"]> }) {
   return (
     <div className="mt-6 space-y-3">
-      <ListCard title="의미가 있는 경우" items={clinical.forWhom} />
+      <ListCard title="적용 대상" items={clinical.forWhom} />
       <ListCard title="보충보다 진료" items={clinical.seeDoctor} warn />
       <Card>
         <h2 className="font-bold">기전</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted">{clinical.mechanism}</p>
       </Card>
       <Card>
-        <h2 className="font-bold">근거가 멈추는 곳</h2>
+        <h2 className="font-bold">적용 한계</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted">{clinical.limit}</p>
       </Card>
     </div>

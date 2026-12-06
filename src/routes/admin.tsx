@@ -297,10 +297,10 @@ function GuideEditor({
       <Area label="수치 (항목 | 값)" value={dosage} onChange={setDosage} />
       <Area label="근거 (한 줄에 하나)" value={evidence} onChange={setEvidence} />
       <Area label="주의 (한 줄에 하나)" value={cautions} onChange={setCautions} />
-      <Area label="의미가 있는 경우" value={forWhom} onChange={setForWhom} />
+      <Area label="적용 대상" value={forWhom} onChange={setForWhom} />
       <Area label="보충보다 진료" value={seeDoctor} onChange={setSeeDoctor} />
       <Area label="기전" value={mechanism} onChange={setMechanism} />
-      <Area label="근거가 멈추는 곳" value={limit} onChange={setLimit} />
+      <Area label="적용 한계" value={limit} onChange={setLimit} />
       <Actions custom={custom} onCancel={onCancel} onReset={onReset} />
     </form>
   );
