@@ -1,0 +1,145 @@
+import { Link, useNavigate } from "@tanstack/react-router";
+import { Bookmark, ChevronLeft, Menu, Search, X } from "lucide-react";
+import { useState } from "react";
+
+export function Shell({
+  children,
+  back,
+  title,
+}: {
+  children: React.ReactNode;
+  back?: boolean;
+  title?: string;
+}) {
+  return (
+    <div className="min-h-screen bg-bg text-ink">
+      <Header back={back} title={title} />
+      <main className="mx-auto w-full max-w-lg px-4 pb-8">{children}</main>
+      <SiteFooter />
+      <TabBar />
+    </div>
+  );
+}
+
+function Header({ back, title }: { back?: boolean; title?: string }) {
+  const navigate = useNavigate();
+  const [open, setOpen] = useState(false);
+
+  return (
+    <header className="sticky top-0 z-30 border-b border-line bg-surface/95 backdrop-blur">
+      <div className="mx-auto flex h-14 max-w-lg items-center gap-2 px-3">
+        {back ? (
+          <button
+            type="button"
+            aria-label="뒤로"
+            onClick={() => window.history.length > 1 ? window.history.back() : navigate({ to: "/" })}
+            className="grid size-11 place-items-center rounded-full text-ink"
+          >
+            <ChevronLeft className="size-6" />
+          </button>
+        ) : (
+          <Link to="/" className="flex items-center gap-2 px-2">
+            <span className="grid size-8 place-items-center rounded-lg bg-green text-sm font-bold text-white">V</span>
+            <span className="text-lg font-bold tracking-tight text-green-deep">비타민.kr</span>
+          </Link>
+        )}
+        {title ? <p className="min-w-0 flex-1 truncate text-base font-semibold">{title}</p> : <span className="flex-1" />}
+        <Link to="/search" search={{ q: "" }} aria-label="검색" className="grid size-11 place-items-center rounded-full">
+          <Search className="size-5" />
+        </Link>
+        <Link to="/saved" aria-label="저장" className="grid size-11 place-items-center rounded-full">
+          <Bookmark className="size-5" />
+        </Link>
+        <button type="button" aria-label="메뉴" onClick={() => setOpen(true)} className="grid size-11 place-items-center rounded-full">
+          <Menu className="size-5" />
+        </button>
+      </div>
+      {open ? (
+        <div className="fixed inset-0 z-40 bg-ink/40" onClick={() => setOpen(false)}>
+          <nav
+            className="ml-auto flex h-full w-72 flex-col bg-surface p-5"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="mb-6 flex items-center justify-between">
+              <p className="text-lg font-bold text-green-deep">메뉴</p>
+              <button type="button" aria-label="닫기" onClick={() => setOpen(false)} className="grid size-11 place-items-center">
+                <X className="size-5" />
+              </button>
+            </div>
+            <MenuLink to="/" label="홈" />
+            <MenuLink to="/contents" label="전체 목록" />
+            <MenuLink to="/sources" label="근거 기준" />
+            <MenuLink to="/about" label="소개" />
+            <MenuLink to="/contact" label="문의" />
+            <MenuLink to="/privacy" label="개인정보처리방침" />
+            <MenuLink to="/disclaimer" label="의료 면책" />
+            <MenuLink to="/affiliate" label="제휴 고지" />
+            <MenuLink to="/vitamins" label="비타민" />
+            <MenuLink to="/minerals" label="미네랄" />
+            <MenuLink to="/functions" label="기능성 성분" />
+            <MenuLink to="/products" label="아이허브 분석" />
+            <MenuLink to="/compare" label="비교" />
+            <MenuLink to="/situations" label="상황별" />
+            <MenuLink to="/saved" label="저장한 글" />
+            <MenuLink to="/admin" label="콘텐츠 관리" />
+          </nav>
+        </div>
+      ) : null}
+    </header>
+  );
+}
+
+function MenuLink({ to, label }: { to: "/" | "/contents" | "/sources" | "/about" | "/contact" | "/privacy" | "/disclaimer" | "/affiliate" | "/vitamins" | "/minerals" | "/functions" | "/products" | "/compare" | "/situations" | "/saved" | "/admin"; label: string }) {
+  return (
+    <Link to={to} className="border-b border-line py-4 text-base font-medium">
+      {label}
+    </Link>
+  );
+}
+
+function SiteFooter() {
+  const links = [
+    ["/about", "소개"],
+    ["/contact", "문의"],
+    ["/privacy", "개인정보처리방침"],
+    ["/disclaimer", "의료 면책"],
+    ["/affiliate", "제휴 고지"],
+  ] as const;
+  return (
+    <footer className="mx-auto w-full max-w-lg px-4 pb-24">
+      <nav className="flex flex-wrap gap-x-3 gap-y-2 border-t border-line pt-4 text-xs text-muted">
+        {links.map(([to, label]) => (
+          <Link key={to} to={to} className="underline">
+            {label}
+          </Link>
+        ))}
+      </nav>
+    </footer>
+  );
+}
+
+function TabBar() {
+  const items = [
+    { to: "/", label: "홈" },
+    { to: "/contents", label: "목록" },
+    { to: "/products", label: "제품" },
+    { to: "/admin", label: "관리" },
+  ] as const;
+
+  return (
+    <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 backdrop-blur">
+      <div className="mx-auto grid max-w-lg grid-cols-4">
+        {items.map((item) => (
+          <Link
+            key={item.to}
+            to={item.to}
+            className="grid h-16 place-items-center text-sm font-medium text-muted"
+            activeProps={{ className: "grid h-16 place-items-center text-sm font-semibold text-green" }}
+          >
+            {item.label}
+          </Link>
+        ))}
+      </div>
+    </nav>
+  );
+}

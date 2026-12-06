@@ -1,0 +1,45 @@
+backend:
+  name: git-gateway
+  branch: main
+
+local_backend: true
+
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "vitamins"
+    label: "비타민 교육 글"
+    folder: "content/vitamins"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "제목", name: "title", widget: "string" }
+      - { label: "날짜", name: "date", widget: "datetime" }
+      - { label: "요약", name: "description", widget: "text" }
+      - { label: "본문", name: "body", widget: "markdown" }
+
+  - name: "ingredients"
+    label: "성분 심층 분석"
+    folder: "content/ingredients"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "성분명", name: "title", widget: "string" }
+      - { label: "영문명", name: "english_name", widget: "string" }
+      - { label: "분류", name: "category", widget: "string" }
+      - { label: "날짜", name: "date", widget: "datetime" }
+      - { label: "본문", name: "body", widget: "markdown" }
+
+  - name: "products"
+    label: "아이허브 제품 분석"
+    folder: "content/products"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "제품명", name: "title", widget: "string" }
+      - { label: "브랜드", name: "brand", widget: "string" }
+      - { label: "카테고리", name: "category", widget: "string" }
+      - { label: "제휴 링크", name: "affiliate_url", widget: "string" }
+      - { label: "날짜", name: "date", widget: "datetime" }
+      - { label: "본문", name: "body", widget: "markdown" }
