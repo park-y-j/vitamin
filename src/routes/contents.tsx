@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
 import { useLibrary } from "@/lib/catalog";
 import { guidePath } from "@/lib/content";
+import { articles } from "@/lib/articles";
 
 export const Route = createFileRoute("/contents")({ component: ContentsPage });
 
@@ -11,8 +12,16 @@ function ContentsPage() {
     <Shell title="전체 목록">
       <h1 className="mt-4 text-2xl font-extrabold">전체 목록</h1>
       <p className="mt-2 text-sm leading-relaxed text-muted">
-        가이드, 성분 분석, 제품, 비교, 상황입니다. 없는 영양소는 목록에 넣지 않았습니다.
+        대표 글, 가이드, 성분 분석, 제품, 비교, 상황입니다. 없는 영양소는 목록에 넣지 않았습니다.
       </p>
+      <Group title="대표 글">
+        {articles.map((item) => (
+          <Link key={item.slug} to="/articles/$slug" params={{ slug: item.slug }} className="block border-b border-line py-3 last:border-0">
+            <span className="font-semibold">{item.title}</span>
+            <span className="mt-1 block text-sm text-muted">{item.dek}</span>
+          </Link>
+        ))}
+      </Group>
       <Group title="가이드">
         {guides.map((guide) => (
           <Link key={guide.slug} to={guidePath(guide.kind)} params={{ slug: guide.slug }} className="block border-b border-line py-3 last:border-0">

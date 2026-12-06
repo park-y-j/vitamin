@@ -20,6 +20,8 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SavedRouteImport } from './routes/saved'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as SourcesRouteImport } from './routes/sources'
+import { Route as ArticlesIndexRouteImport } from './routes/articles/index'
+import { Route as ArticlesSlugRouteImport } from './routes/articles/$slug'
 import { Route as CompareIndexRouteImport } from './routes/compare/index'
 import { Route as CompareSlugRouteImport } from './routes/compare/$slug'
 import { Route as FunctionsIndexRouteImport } from './routes/functions/index'
@@ -87,6 +89,16 @@ const SearchRoute = SearchRouteImport.update({
 const SourcesRoute = SourcesRouteImport.update({
   id: '/sources',
   path: '/sources',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArticlesIndexRoute = ArticlesIndexRouteImport.update({
+  id: '/articles/',
+  path: '/articles/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArticlesSlugRoute = ArticlesSlugRouteImport.update({
+  id: '/articles/$slug',
+  path: '/articles/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CompareIndexRoute = CompareIndexRouteImport.update({
@@ -167,6 +179,7 @@ export interface FileRoutesByFullPath {
   '/saved': typeof SavedRoute
   '/search': typeof SearchRoute
   '/sources': typeof SourcesRoute
+  '/articles/$slug': typeof ArticlesSlugRoute
   '/compare/$slug': typeof CompareSlugRoute
   '/functions/$slug': typeof FunctionsSlugRoute
   '/ingredients/$slug': typeof IngredientsSlugRoute
@@ -174,6 +187,7 @@ export interface FileRoutesByFullPath {
   '/products/$slug': typeof ProductsSlugRoute
   '/situations/$slug': typeof SituationsSlugRoute
   '/vitamins/$slug': typeof VitaminsSlugRoute
+  '/articles/': typeof ArticlesIndexRoute
   '/compare/': typeof CompareIndexRoute
   '/functions/': typeof FunctionsIndexRoute
   '/minerals/': typeof MineralsIndexRoute
@@ -193,6 +207,7 @@ export interface FileRoutesByTo {
   '/saved': typeof SavedRoute
   '/search': typeof SearchRoute
   '/sources': typeof SourcesRoute
+  '/articles/$slug': typeof ArticlesSlugRoute
   '/compare/$slug': typeof CompareSlugRoute
   '/functions/$slug': typeof FunctionsSlugRoute
   '/ingredients/$slug': typeof IngredientsSlugRoute
@@ -200,6 +215,7 @@ export interface FileRoutesByTo {
   '/products/$slug': typeof ProductsSlugRoute
   '/situations/$slug': typeof SituationsSlugRoute
   '/vitamins/$slug': typeof VitaminsSlugRoute
+  '/articles': typeof ArticlesIndexRoute
   '/compare': typeof CompareIndexRoute
   '/functions': typeof FunctionsIndexRoute
   '/minerals': typeof MineralsIndexRoute
@@ -220,6 +236,7 @@ export interface FileRoutesById {
   '/saved': typeof SavedRoute
   '/search': typeof SearchRoute
   '/sources': typeof SourcesRoute
+  '/articles/$slug': typeof ArticlesSlugRoute
   '/compare/$slug': typeof CompareSlugRoute
   '/functions/$slug': typeof FunctionsSlugRoute
   '/ingredients/$slug': typeof IngredientsSlugRoute
@@ -227,6 +244,7 @@ export interface FileRoutesById {
   '/products/$slug': typeof ProductsSlugRoute
   '/situations/$slug': typeof SituationsSlugRoute
   '/vitamins/$slug': typeof VitaminsSlugRoute
+  '/articles/': typeof ArticlesIndexRoute
   '/compare/': typeof CompareIndexRoute
   '/functions/': typeof FunctionsIndexRoute
   '/minerals/': typeof MineralsIndexRoute
@@ -248,6 +266,7 @@ export interface FileRouteTypes {
     | '/saved'
     | '/search'
     | '/sources'
+    | '/articles/$slug'
     | '/compare/$slug'
     | '/functions/$slug'
     | '/ingredients/$slug'
@@ -255,6 +274,7 @@ export interface FileRouteTypes {
     | '/products/$slug'
     | '/situations/$slug'
     | '/vitamins/$slug'
+    | '/articles/'
     | '/compare/'
     | '/functions/'
     | '/minerals/'
@@ -274,6 +294,7 @@ export interface FileRouteTypes {
     | '/saved'
     | '/search'
     | '/sources'
+    | '/articles/$slug'
     | '/compare/$slug'
     | '/functions/$slug'
     | '/ingredients/$slug'
@@ -281,6 +302,7 @@ export interface FileRouteTypes {
     | '/products/$slug'
     | '/situations/$slug'
     | '/vitamins/$slug'
+    | '/articles'
     | '/compare'
     | '/functions'
     | '/minerals'
@@ -300,6 +322,7 @@ export interface FileRouteTypes {
     | '/saved'
     | '/search'
     | '/sources'
+    | '/articles/$slug'
     | '/compare/$slug'
     | '/functions/$slug'
     | '/ingredients/$slug'
@@ -307,6 +330,7 @@ export interface FileRouteTypes {
     | '/products/$slug'
     | '/situations/$slug'
     | '/vitamins/$slug'
+    | '/articles/'
     | '/compare/'
     | '/functions/'
     | '/minerals/'
@@ -327,6 +351,7 @@ export interface RootRouteChildren {
   SavedRoute: typeof SavedRoute
   SearchRoute: typeof SearchRoute
   SourcesRoute: typeof SourcesRoute
+  ArticlesSlugRoute: typeof ArticlesSlugRoute
   CompareSlugRoute: typeof CompareSlugRoute
   FunctionsSlugRoute: typeof FunctionsSlugRoute
   IngredientsSlugRoute: typeof IngredientsSlugRoute
@@ -334,6 +359,7 @@ export interface RootRouteChildren {
   ProductsSlugRoute: typeof ProductsSlugRoute
   SituationsSlugRoute: typeof SituationsSlugRoute
   VitaminsSlugRoute: typeof VitaminsSlugRoute
+  ArticlesIndexRoute: typeof ArticlesIndexRoute
   CompareIndexRoute: typeof CompareIndexRoute
   FunctionsIndexRoute: typeof FunctionsIndexRoute
   MineralsIndexRoute: typeof MineralsIndexRoute
@@ -419,6 +445,20 @@ declare module '@tanstack/react-router' {
       path: '/sources'
       fullPath: '/sources'
       preLoaderRoute: typeof SourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/articles/': {
+      id: '/articles/'
+      path: '/articles'
+      fullPath: '/articles/'
+      preLoaderRoute: typeof ArticlesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/articles/$slug': {
+      id: '/articles/$slug'
+      path: '/articles/$slug'
+      fullPath: '/articles/$slug'
+      preLoaderRoute: typeof ArticlesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/compare/': {
@@ -527,6 +567,7 @@ const rootRouteChildren: RootRouteChildren = {
   SavedRoute: SavedRoute,
   SearchRoute: SearchRoute,
   SourcesRoute: SourcesRoute,
+  ArticlesSlugRoute: ArticlesSlugRoute,
   CompareSlugRoute: CompareSlugRoute,
   FunctionsSlugRoute: FunctionsSlugRoute,
   IngredientsSlugRoute: IngredientsSlugRoute,
@@ -534,6 +575,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProductsSlugRoute: ProductsSlugRoute,
   SituationsSlugRoute: SituationsSlugRoute,
   VitaminsSlugRoute: VitaminsSlugRoute,
+  ArticlesIndexRoute: ArticlesIndexRoute,
   CompareIndexRoute: CompareIndexRoute,
   FunctionsIndexRoute: FunctionsIndexRoute,
   MineralsIndexRoute: MineralsIndexRoute,

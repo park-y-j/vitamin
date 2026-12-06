@@ -3,6 +3,7 @@ import { ChartColumn, ChevronRight, Eye, Leaf, Scale, Shield, Sparkles } from "l
 import { Shell } from "@/components/shell";
 import { SearchField, TrustNote } from "@/components/pieces";
 import { guidePath } from "@/lib/content";
+import { articles } from "@/lib/articles";
 import { useLibrary } from "@/lib/catalog";
 
 export const Route = createFileRoute("/")({ component: Home });
@@ -46,6 +47,28 @@ function Home() {
           전체 목록 보기
         </Link>
       </div>
+
+      <section className="mt-8">
+        <div className="mb-2 flex items-end justify-between">
+          <h2 className="text-base font-bold">대표 글</h2>
+          <Link to="/articles" className="text-sm font-semibold text-green">
+            다섯 편
+          </Link>
+        </div>
+        <div className="overflow-hidden rounded-3xl border border-line bg-surface">
+          {articles.map((item) => (
+            <Link
+              key={item.slug}
+              to="/articles/$slug"
+              params={{ slug: item.slug }}
+              className="block border-b border-line px-4 py-4 last:border-0"
+            >
+              <span className="block font-semibold leading-snug">{item.title}</span>
+              <span className="mt-1 block text-sm leading-relaxed text-muted">{item.dek}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
 
       <section className="mt-8">
         <div className="mb-3 flex items-end justify-between">

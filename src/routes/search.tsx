@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SearchField } from "@/components/pieces";
 import { Shell } from "@/components/shell";
 import { guidePath } from "@/lib/content";
+import { articles } from "@/lib/articles";
 import { useLibrary } from "@/lib/catalog";
 
 export const Route = createFileRoute("/search")({
@@ -26,12 +27,22 @@ function SearchPage() {
     : products;
   const compareHits = query ? compares.filter((item) => hit(item.title) || hit(item.summary)) : compares;
   const situationHits = query ? situations.filter((item) => hit(item.title) || hit(item.summary)) : situations;
+  const articleHits = query ? articles.filter((item) => hit(item.title) || hit(item.dek)) : articles;
 
   return (
     <Shell title="검색">
       <div className="mt-4">
         <SearchField initial={q} />
       </div>
+      <Group title="대표 글">
+        {articleHits.map((item) => (
+          <Link key={item.slug} to="/articles/$slug" params={{ slug: item.slug }} className="block border-b border-line py-3 last:border-0">
+            <span className="font-semibold">{item.title}</span>
+            <span className="mt-1 block text-sm text-muted">{item.dek}</span>
+          </Link>
+        ))}
+        {articleHits.length === 0 ? <Empty /> : null}
+      </Group>
       <Group title="가이드">
         {guideHits.map((item) => (
           <Link

@@ -68,6 +68,7 @@ function Header({ back, title }: { back?: boolean; title?: string }) {
             </div>
             <MenuLink to="/" label="홈" />
             <MenuLink to="/contents" label="전체 목록" />
+            <MenuLink to="/articles" label="대표 글" />
             <MenuLink to="/sources" label="근거 기준" />
             <MenuLink to="/about" label="소개" />
             <MenuLink to="/contact" label="문의" />
@@ -89,7 +90,7 @@ function Header({ back, title }: { back?: boolean; title?: string }) {
   );
 }
 
-function MenuLink({ to, label }: { to: "/" | "/contents" | "/sources" | "/about" | "/contact" | "/privacy" | "/disclaimer" | "/affiliate" | "/vitamins" | "/minerals" | "/functions" | "/products" | "/compare" | "/situations" | "/saved" | "/admin"; label: string }) {
+function MenuLink({ to, label }: { to: "/" | "/contents" | "/articles" | "/sources" | "/about" | "/contact" | "/privacy" | "/disclaimer" | "/affiliate" | "/vitamins" | "/minerals" | "/functions" | "/products" | "/compare" | "/situations" | "/saved" | "/admin"; label: string }) {
   return (
     <Link to={to} className="border-b border-line py-4 text-base font-medium">
       {label}
