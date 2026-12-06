@@ -8,7 +8,7 @@ import { useLibrary } from "@/lib/catalog";
 export const Route = createFileRoute("/")({ component: Home });
 
 function Home() {
-  const { guides, products, compares, situations } = useLibrary();
+  const { guides, products, compares } = useLibrary();
   const picks = products.slice(0, 3);
 
   return (
@@ -54,11 +54,21 @@ function Home() {
             전체
           </Link>
         </div>
-        <div className="grid grid-cols-2 gap-3">
-          {situations.map((item) => (
-            <Link key={item.slug} to="/situations/$slug" params={{ slug: item.slug }} className="rounded-3xl border border-line bg-surface p-4">
-              <span className="block text-lg font-bold">{item.title}</span>
-              <span className="mt-2 line-clamp-3 text-sm text-muted">{item.summary}</span>
+        <div className="overflow-hidden rounded-3xl border border-line bg-surface">
+          {[
+            "신체 건강 및 영양 관리",
+            "뼈·근육·관절",
+            "수면·스트레스·정신 건강",
+            "눈·피부·모발",
+            "장·소화·배변",
+            "혈관·심장·대사 건강",
+            "간·해독 및 항산화",
+            "여성 건강",
+            "남성 건강",
+            "운동·다이어트·체중 관리",
+          ].map((group) => (
+            <Link key={group} to="/situations" className="block border-b border-line px-4 py-3 text-sm font-semibold last:border-0">
+              {group}
             </Link>
           ))}
         </div>
