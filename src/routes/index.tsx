@@ -22,7 +22,7 @@ function Home() {
           </h1>
           <p className="mt-3 text-sm text-muted">논문 기반 심층 정보와 성분 분석</p>
         </div>
-        <img src="/images/hero.jpg" alt="채소와 영양제, 물 한 잔" className="mt-4 h-52 w-full object-cover" />
+        <img src="/images/hero.jpg" alt="흰 가운을 입은 사람이 돋보기로 살피고, 옆에는 비타민.kr 병과 키위, 오렌지, 시금치가 있다" className="mt-4 w-full" />
         <div className="px-4 py-4">
           <SearchField />
         </div>
