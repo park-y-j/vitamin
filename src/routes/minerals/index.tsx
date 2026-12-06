@@ -11,7 +11,7 @@ function MineralList() {
   return (
     <Shell title="미네랄">
       <h1 className="mt-4 text-2xl font-extrabold">미네랄</h1>
-      <p className="mt-2 text-sm text-muted">칼슘·철·마그네슘·아연은 2020 섭취기준입니다. 나머지는 이어서 둡니다.</p>
+      <p className="mt-2 text-sm text-muted">성인 수치는 2020 한국인 영양소 섭취기준입니다. 불소·망간·크롬은 권장량이 아니라 충분섭취량입니다.</p>
       <div className="mt-4 rounded-3xl border border-line bg-surface px-4">
         {items.map((guide) => (
           <RowLink key={guide.slug} to="/minerals/$slug" params={{ slug: guide.slug }} title={guide.title} meta={guide.english} />
