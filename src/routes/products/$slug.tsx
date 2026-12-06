@@ -103,9 +103,15 @@ function ProductPage() {
                   <p className="text-xs font-semibold text-green">{info.category}</p>
                   <h3 className="mt-1 font-bold">{info.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted">{info.summary}</p>
+                  <p className="mt-2 text-sm leading-relaxed">이 제품 라벨: {line.amount}</p>
                 </Link>
               );
             })}
+          {product.lines.some((line) => line.ingredientSlug && ingredients.some((item) => item.slug === line.ingredientSlug)) ? null : (
+            <p className="rounded-3xl border border-line bg-surface p-4 text-sm leading-relaxed text-muted">
+              연결할 영양 성분 글이 없습니다. 성분 분석의 함량을 라벨과 다시 보세요.
+            </p>
+          )}
         </section>
       ) : null}
 

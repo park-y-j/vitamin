@@ -31,6 +31,8 @@ function AdminPage() {
   const [edit, setEdit] = useState<Edit | null>(null);
   const [query, setQuery] = useState("");
   const [brand, setBrand] = useState("");
+  const [description, setDescription] = useState("");
+  const [image, setImage] = useState("");
   const [error, setError] = useState("");
 
   const overridden = {
@@ -60,7 +62,7 @@ function AdminPage() {
           className="mt-4 space-y-3 rounded-3xl border border-line bg-surface p-4"
           onSubmit={(event) => {
             event.preventDefault();
-            const draft = buildIntake(query, brand);
+            const draft = buildIntake(query, brand, { description, image });
             if (!draft) {
               setError("주제나 링크를 입력해 주세요.");
               return;
@@ -70,6 +72,8 @@ function AdminPage() {
             saveProduct(draft.product);
             setQuery("");
             setBrand("");
+            setDescription("");
+            setImage("");
             setError("");
             void navigate({ to: "/products/$slug", params: { slug: draft.product.slug } });
           }}
@@ -85,10 +89,52 @@ function AdminPage() {
           <textarea
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            rows={4}
+            rows={3}
             placeholder={"https://kr.iherb.com/pr/...\nVitamatic (비타매틱), 비타민A(레티닐팔미테이트), 천연 딸기 맛, 25,000IU, 구미젤리 120개"}
             className="w-full rounded-2xl border border-line bg-bg px-3 py-2 text-sm"
           />
+          <label className="block text-sm">
+            <span className="font-semibold">제품 사진</span>
+            <span className="mt-1 block text-muted">복사한 이미지를 아래 칸에 붙여 넣거나, 파일을 고르세요.</span>
+            <span
+              onPaste={(event) => {
+                const file = imageFromClipboard(event.clipboardData);
+                if (!file) return;
+                event.preventDefault();
+                void compressImage(file).then(setImage).catch(() => setError("이미지를 읽지 못했습니다."));
+              }}
+              className="mt-2 grid min-h-24 place-items-center rounded-2xl border border-dashed border-line bg-bg p-3 text-center text-sm text-muted"
+            >
+              {image ? <img src={image} alt="" className="max-h-36 rounded-xl" /> : "여기에 사진을 붙여 넣기"}
+            </span>
+            <input
+              type="file"
+              accept="image/*"
+              className="mt-2 block w-full text-sm"
+              onChange={(event) => {
+                const file = event.target.files?.[0];
+                if (!file) return;
+                void compressImage(file).then(setImage).catch(() => setError("이미지를 읽지 못했습니다."));
+              }}
+            />
+          </label>
+          <label className="block text-sm">
+            <span className="font-semibold">제품소개</span>
+            <span className="mt-1 block text-muted">아이허브 소개를 그대로 붙이면 코드, 사용법, 부원료, 성분 글로 나눕니다.</span>
+            <textarea
+              value={description}
+              onChange={(event) => setDescription(event.target.value)}
+              onPaste={(event) => {
+                const file = imageFromClipboard(event.clipboardData);
+                if (!file) return;
+                event.preventDefault();
+                void compressImage(file).then(setImage).catch(() => setError("이미지를 읽지 못했습니다."));
+              }}
+              rows={6}
+              placeholder={"제품소개\n설탕 무함유\n기본사양\n상품 코드: VMC-47255\n사용법\n...\n기타 부원료\n..."}
+              className="mt-2 w-full rounded-2xl border border-line bg-bg px-3 py-2 text-sm"
+            />
+          </label>
           {error ? <p className="text-sm text-danger">{error}</p> : null}
           <button type="submit" className="h-12 w-full rounded-full bg-green text-sm font-bold text-white">
             분석 글 만들기
@@ -576,5 +622,40 @@ function splitPair(value: string) {
   return splitLines(value).map((line) => {
     const [left, ...rest] = line.split("|");
     return [left.trim(), rest.join("|").trim()] as const;
+  });
+}
+
+function imageFromClipboard(data: DataTransfer) {
+  const file = [...data.files].find((item) => item.type.startsWith("image/"));
+  if (file) return file;
+  const item = [...data.items].find((entry) => entry.type.startsWith("image/"));
+  return item?.getAsFile() ?? null;
+}
+
+function compressImage(file: Blob) {
+  return new Promise<string>((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const max = 800;
+      const scale = Math.min(1, max / Math.max(img.width, img.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(img.width * scale));
+      canvas.height = Math.max(1, Math.round(img.height * scale));
+      const ctx = canvas.getContext("2d");
+      if (!ctx) {
+        URL.revokeObjectURL(url);
+        reject(new Error("canvas"));
+        return;
+      }
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(url);
+      resolve(canvas.toDataURL("image/jpeg", 0.72));
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error("image"));
+    };
+    img.src = url;
   });
 }
