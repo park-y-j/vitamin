@@ -1,3 +1,5 @@
+import { moreBoards } from "@/lib/compare-rest";
+
 export type CompareColumn = {
   title: string;
   meta: string;
@@ -12,6 +14,7 @@ export type CompareBoard = {
   columns: CompareColumn[];
   checklist: string[];
   caution: string;
+  group: string;
 };
 
 export const compareBoards: CompareBoard[] = [
@@ -50,6 +53,7 @@ export const compareBoards: CompareBoard[] = [
       "채식 여부에 젤라틴이 맞는지",
     ],
     caution: "5,000 IU를 기본 추천으로 두지 않습니다. 한국 성인 충분섭취량은 400 IU, 보충에서 흔히 쓰는 범위는 1,000–2,000 IU, 상한은 4,000 IU입니다.",
+    group: "비타민 비교",
   },
   {
     slug: "magnesium",
@@ -92,6 +96,7 @@ export const compareBoards: CompareBoard[] = [
       "항생제·비스포스포네이트와 시간을 나눌 수 있는지",
     ],
     caution: "신장 기능이 떨어진 상태에서 고용량 마그네슘은 위험할 수 있습니다.",
+    group: "미네랄 비교",
   },
   {
     slug: "omega-3",
@@ -125,5 +130,43 @@ export const compareBoards: CompareBoard[] = [
       "비건이면 조류 오일인지",
     ],
     caution: "항응고제를 복용 중이면 고용량 전에 담당의와 상의하세요.",
+    group: "기능성 성분 비교",
   },
+  {
+    slug: "vitamin-a",
+    title: "비타민 A 형태 비교",
+    summary: "레티놀은 이미 비타민 A이고, 베타카로틴은 몸에서 바뀌어야 합니다. 단위도 μg RAE로 같게 보이지 않습니다.",
+    group: "비타민 비교",
+    columns: [
+      { title: "레티놀", meta: "미리 만들어진 비타민 A", points: [{ label: "음식", value: "간, 달걀" }, { label: "과잉", value: "임신 초기 기형과 간 독성 논의가 레티놀 쪽에 있습니다" }, { label: "상한", value: "레티놀에 적용. 베타카로틴과 한 칸이 아님" }] },
+      { title: "베타카로틴", meta: "프로비타민 A", points: [{ label: "전환", value: "사람마다 레티놀로 바뀌는 양이 다름" }, { label: "흡연", value: "고용량 보충은 흡연자 폐암 위험이 올라간 시험이 있습니다" }, { label: "음식", value: "당근, 시금치. 음식 속 양과 알약은 다름" }] },
+    ],
+    checklist: ["단위가 μg RAE인지, 예전 IU인지", "임신 준비 중인지", "흡연인지", "간을 자주 먹는지"],
+    caution: "임신 중에 레티놀 고용량을 영양제로 더하지 않습니다. 베타카로틴이 레티놀보다 늘 안전하다는 뜻도 아닙니다.",
+  },
+  {
+    slug: "thiamin",
+    title: "비타민 B1 비교",
+    summary: "티아민염산염은 수용성 비타민 형태이고, 벤포티아민은 지용성으로 바꾼 유도체입니다. 권장량과 신경 연구 용량이 다릅니다.",
+    group: "비타민 비교",
+    columns: [
+      { title: "티아민염산염", meta: "일반 비타민 B1", points: [{ label: "역할", value: "결핍을 막는 영양소 형태" }, { label: "용량", value: "성인 권장량은 1 mg대" }, { label: "수용성", value: "넘치면 소변으로 나감" }] },
+      { title: "벤포티아민", meta: "지용성 유도체", points: [{ label: "다름", value: "비타민 권장량과 같은 물질이 아님" }, { label: "연구", value: "당뇨 신경 연구에서 수백 mg이 쓰인 적이 있음" }, { label: "아님", value: "피로 영양제의 기본형으로 단정하지 않음" }] },
+    ],
+    checklist: ["라벨이 염산염인지 벤포티아민인지", "mg가 권장량 1 mg대인지 수백 mg인지", "당뇨 신경 증상을 약 대신 쓰려는지"],
+    caution: "벤포티아민이 더 좋은 비타민 B1이라는 뜻은 아닙니다. 연구 대상이 다릅니다.",
+  },
+  {
+    slug: "vitamin-b6",
+    title: "비타민 B6 비교",
+    summary: "피리독신은 흔히 쓰는 형태이고, P-5-P는 몸에서 쓰이는 인산형입니다. 활성형이라고 고용량이 안전해지지는 않습니다.",
+    group: "비타민 비교",
+    columns: [
+      { title: "피리독신", meta: "피리독신 염산염이 흔함", points: [{ label: "위치", value: "보충제에 가장 많음" }, { label: "변환", value: "간에서 P-5-P로 바뀜" }, { label: "과잉", value: "오래 고용량이면 손발 저림이 보고됨" }] },
+      { title: "P-5-P", meta: "피리독살-5-인산", points: [{ label: "이름", value: "활성형이라는 표시가 많음" }, { label: "차이", value: "일반인에게 우열이 확정된 것은 아님" }, { label: "과잉", value: "활성형이어도 고용량 장기 복용의 신경 증상이 보고됨" }] },
+    ],
+    checklist: ["하루 mg가 권장량 1 mg대인지", "다른 제품의 B6와 합산했는지", "손발 저림이 이미 있는지"],
+    caution: "P-5-P라서 상한이 없어지는 것은 아닙니다. 한국 성인 상한은 100 mg입니다.",
+  },
+  ...moreBoards,
 ];

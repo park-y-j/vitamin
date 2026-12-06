@@ -72,20 +72,22 @@ function Home() {
           </Link>
         </div>
         <div className="overflow-hidden rounded-3xl border border-line bg-surface">
-          {compares.map((board) => (
-            <Link
-              key={board.slug}
-              to="/compare/$slug"
-              params={{ slug: board.slug }}
-              className="flex items-center justify-between gap-3 border-b border-line px-4 py-4 last:border-0"
-            >
-              <span>
-                <span className="block font-semibold">{board.title}</span>
-                <span className="mt-1 line-clamp-2 text-sm text-muted">{board.summary}</span>
-              </span>
-              <ChevronRight className="size-5 shrink-0 text-muted" />
-            </Link>
-          ))}
+          {["비타민 비교", "미네랄 비교", "기능성 성분 비교", "제품 라벨 읽기"].map((group) => {
+            const count = compares.filter((board) => board.group === group).length;
+            return (
+              <Link
+                key={group}
+                to="/compare"
+                className="flex items-center justify-between gap-3 border-b border-line px-4 py-4 last:border-0"
+              >
+                <span>
+                  <span className="block font-semibold">{group}</span>
+                  <span className="mt-1 block text-sm text-muted">{count}개 기준</span>
+                </span>
+                <ChevronRight className="size-5 shrink-0 text-muted" />
+              </Link>
+            );
+          })}
         </div>
       </section>
 
