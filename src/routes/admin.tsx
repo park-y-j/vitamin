@@ -30,6 +30,7 @@ function AdminPage() {
   const navigate = useNavigate();
   const [edit, setEdit] = useState<Edit | null>(null);
   const [query, setQuery] = useState("");
+  const [brand, setBrand] = useState("");
   const [error, setError] = useState("");
 
   const overridden = {
@@ -59,7 +60,7 @@ function AdminPage() {
           className="mt-4 space-y-3 rounded-3xl border border-line bg-surface p-4"
           onSubmit={(event) => {
             event.preventDefault();
-            const draft = buildIntake(query);
+            const draft = buildIntake(query, brand);
             if (!draft) {
               setError("주제나 링크를 입력해 주세요.");
               return;
@@ -68,17 +69,24 @@ function AdminPage() {
             if (draft.guide) saveGuide(draft.guide);
             saveProduct(draft.product);
             setQuery("");
+            setBrand("");
             setError("");
             void navigate({ to: "/products/$slug", params: { slug: draft.product.slug } });
           }}
         >
           <h2 className="font-bold">새로 만들기</h2>
-          <p className="text-sm text-muted">아이허브 주소 또는 주제. 예: 마그네슘</p>
+          <p className="text-sm text-muted">주소 다음 줄에 제목을 원문 그대로 적습니다. 영어로 바꾸지 않습니다.</p>
+          <input
+            value={brand}
+            onChange={(event) => setBrand(event.target.value)}
+            placeholder="브랜드. 예: Vitamatic. 비우면 제목의 첫 마디"
+            className="h-11 w-full rounded-2xl border border-line bg-bg px-3 text-sm"
+          />
           <textarea
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            rows={3}
-            placeholder="https://kr.iherb.com/pr/...  또는  마그네슘"
+            rows={4}
+            placeholder={"https://kr.iherb.com/pr/...\nVitamatic (비타매틱), 비타민A(레티닐팔미테이트), 천연 딸기 맛, 25,000IU, 구미젤리 120개"}
             className="w-full rounded-2xl border border-line bg-bg px-3 py-2 text-sm"
           />
           {error ? <p className="text-sm text-danger">{error}</p> : null}

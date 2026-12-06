@@ -140,22 +140,26 @@ const presets: Preset[] = [
   },
 ];
 
-export function buildIntake(raw: string): IntakeDraft | null {
+export function buildIntake(raw: string, brandInput = ""): IntakeDraft | null {
   const text = raw.trim();
-  if (!text) return null;
-  const link = readLink(text);
-  const haystack = `${text} ${link?.name ?? ""}`.toLowerCase();
+  const typedBrand = brandInput.trim();
+  if (!text && !typedBrand) return null;
+  const url = readLink(text);
+  const { brandLine, title } = splitTitle(text, url);
+  const name = title || (url ? "제목을 입력해 주세요" : "");
+  if (!name) return null;
+  const haystack = `${name} ${url ?? ""}`.toLowerCase();
   const preset = presets.find((item) => item.keys.some((key) => haystack.includes(key)));
-  const title = link?.name || preset?.category || text.slice(0, 40);
   const slug = `draft-${Date.now().toString(36)}`;
-  const affiliateUrl = link?.url ?? `https://kr.iherb.com/search?kw=${encodeURIComponent(title)}`;
+  const affiliateUrl = url ?? `https://kr.iherb.com/search?kw=${encodeURIComponent(name)}`;
   const ingredientSlug = preset?.fresh?.ingredient.slug ?? preset?.ingredientSlug;
+  const brand = typedBrand || brandLine || brandFromTitle(name, Boolean(url)) || (url ? "브랜드를 입력해 주세요" : "주제 초안");
 
   const product: Product = {
     slug,
-    brand: link ? "아이허브 링크" : "주제 초안",
-    name: title,
-    sku: link ? "LINK" : "TOPIC",
+    brand,
+    name,
+    sku: url ? "LINK" : "TOPIC",
     image: preset?.image ?? "/images/product-d3-white.jpg",
     category: preset?.category ?? "직접 등록",
     affiliateUrl,
@@ -172,8 +176,8 @@ export function buildIntake(raw: string): IntakeDraft | null {
     cons: preset?.cons ?? ["가격·재고·전성분은 아이허브 페이지가 기준입니다."],
     who: preset?.who ?? ["해당 성분을 비교하려는 경우"],
     notes: [
-      link
-        ? "입력한 주소로 연결합니다. 성분 함량은 그 페이지의 최신 라벨을 다시 확인하세요."
+      url
+        ? "입력한 주소로 연결합니다. 제목은 적은 원문 그대로입니다. 성분 함량은 그 페이지의 최신 라벨을 다시 확인하세요."
         : "제품 링크가 없어 아이허브 검색으로 연결합니다. 특정 상품의 후기나 평점은 아닙니다.",
     ],
     guideSlug: preset?.fresh?.guide.slug ?? guideSlugFor(preset?.ingredientSlug),
@@ -190,17 +194,38 @@ function guideSlugFor(ingredientSlug?: string) {
   return undefined;
 }
 
-function readLink(text: string): { url: string; name: string } | null {
+function readLink(text: string): string | null {
   const match = text.match(/https?:\/\/\S+/i);
   if (!match) return null;
   try {
-    const url = new URL(match[0]);
-    const parts = url.pathname.split("/").filter(Boolean);
-    const pr = parts.indexOf("pr");
-    const raw = decodeURIComponent((pr >= 0 ? parts[pr + 1] : parts.at(-1)) || "product");
-    const name = raw.replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim();
-    return { url: url.toString(), name: name || "아이허브 제품" };
+    return new URL(match[0]).toString();
   } catch {
     return null;
   }
+}
+
+function splitTitle(text: string, url: string | null) {
+  let brandLine = "";
+  const kept: string[] = [];
+  for (const line of text.split(/\n+/)) {
+    let rest = line.trim();
+    if (!rest) continue;
+    if (url && rest.includes(url)) rest = rest.replace(url, "").trim();
+    if (!rest || /^https?:\/\//i.test(rest)) continue;
+    const brand = rest.match(/^(?:브랜드|brand)\s*[:：]\s*(.+)$/i);
+    if (brand) {
+      brandLine = brand[1].trim();
+      continue;
+    }
+    kept.push(rest);
+  }
+  return { brandLine, title: kept.join(" ").replace(/\s+/g, " ").trim() };
+}
+
+function brandFromTitle(title: string, hasLink: boolean) {
+  if (!hasLink) return "";
+  const [head] = title.split(/[,，]/);
+  const brand = head?.trim() ?? "";
+  if (!brand || brand.length === title.length || brand.length > 40) return "";
+  return brand;
 }
