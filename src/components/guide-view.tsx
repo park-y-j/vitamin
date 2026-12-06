@@ -160,7 +160,7 @@ function ClinicalBlock({ clinical }: { clinical: NonNullable<Guide["clinical"]> 
   return (
     <div className="mt-6 space-y-3">
       <ListCard title="적용 대상" items={clinical.forWhom} />
-      <ListCard title="보충보다 진료" items={clinical.seeDoctor} warn />
+      <ListCard title="주의" items={clinical.seeDoctor} warn />
       <Card>
         <h2 className="font-bold">기전</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted">{clinical.mechanism}</p>

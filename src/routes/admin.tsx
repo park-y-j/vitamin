@@ -298,7 +298,7 @@ function GuideEditor({
       <Area label="근거 (한 줄에 하나)" value={evidence} onChange={setEvidence} />
       <Area label="주의 (한 줄에 하나)" value={cautions} onChange={setCautions} />
       <Area label="적용 대상" value={forWhom} onChange={setForWhom} />
-      <Area label="보충보다 진료" value={seeDoctor} onChange={setSeeDoctor} />
+      <Area label="주의" value={seeDoctor} onChange={setSeeDoctor} />
       <Area label="기전" value={mechanism} onChange={setMechanism} />
       <Area label="적용 한계" value={limit} onChange={setLimit} />
       <Actions custom={custom} onCancel={onCancel} onReset={onReset} />
