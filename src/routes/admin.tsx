@@ -54,6 +54,39 @@ function AdminPage() {
       <Link to="/contents" className="mt-3 block text-sm font-semibold text-green">
         독자에게 보이는 전체 목록
       </Link>
+      {edit ? null : (
+        <form
+          className="mt-4 space-y-3 rounded-3xl border border-line bg-surface p-4"
+          onSubmit={(event) => {
+            event.preventDefault();
+            const draft = buildIntake(query);
+            if (!draft) {
+              setError("주제나 링크를 입력해 주세요.");
+              return;
+            }
+            if (draft.ingredient) saveIngredient(draft.ingredient);
+            if (draft.guide) saveGuide(draft.guide);
+            saveProduct(draft.product);
+            setQuery("");
+            setError("");
+            void navigate({ to: "/products/$slug", params: { slug: draft.product.slug } });
+          }}
+        >
+          <h2 className="font-bold">새로 만들기</h2>
+          <p className="text-sm text-muted">아이허브 주소 또는 주제. 예: 마그네슘</p>
+          <textarea
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            rows={3}
+            placeholder="https://kr.iherb.com/pr/...  또는  마그네슘"
+            className="w-full rounded-2xl border border-line bg-bg px-3 py-2 text-sm"
+          />
+          {error ? <p className="text-sm text-danger">{error}</p> : null}
+          <button type="submit" className="h-12 w-full rounded-full bg-green text-sm font-bold text-white">
+            분석 글 만들기
+          </button>
+        </form>
+      )}
       <label className="mt-4 block rounded-3xl border border-line bg-surface p-4 text-sm">
         <span className="font-bold">아이허브 추천 코드</span>
         <span className="mt-1 block text-muted">비우면 링크를 그대로 둡니다. 넣으면 제품 링크에 rcode로 붙습니다.</span>
@@ -203,38 +236,6 @@ function AdminPage() {
               />
             ))}
           </Block>
-
-          <form
-            className="mt-6 space-y-3 rounded-3xl border border-line bg-surface p-4"
-            onSubmit={(event) => {
-              event.preventDefault();
-              const draft = buildIntake(query);
-              if (!draft) {
-                setError("주제나 링크를 입력해 주세요.");
-                return;
-              }
-              if (draft.ingredient) saveIngredient(draft.ingredient);
-              if (draft.guide) saveGuide(draft.guide);
-              saveProduct(draft.product);
-              setQuery("");
-              setError("");
-              void navigate({ to: "/products/$slug", params: { slug: draft.product.slug } });
-            }}
-          >
-            <h2 className="font-bold">새로 만들기</h2>
-            <p className="text-sm text-muted">아이허브 주소 또는 주제. 예: 마그네슘</p>
-            <textarea
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              rows={3}
-              placeholder="https://kr.iherb.com/pr/...  또는  마그네슘"
-              className="w-full rounded-2xl border border-line bg-bg px-3 py-2 text-sm"
-            />
-            {error ? <p className="text-sm text-danger">{error}</p> : null}
-            <button type="submit" className="h-12 w-full rounded-full bg-green text-sm font-bold text-white">
-              분석 글 만들기
-            </button>
-          </form>
         </>
       )}
     </Shell>
