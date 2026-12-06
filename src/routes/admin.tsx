@@ -93,31 +93,71 @@ function AdminPage() {
             placeholder={"https://kr.iherb.com/pr/...\nVitamatic (비타매틱), 비타민A(레티닐팔미테이트), 천연 딸기 맛, 25,000IU, 구미젤리 120개"}
             className="w-full rounded-2xl border border-line bg-bg px-3 py-2 text-sm"
           />
-          <label className="block text-sm">
+          <div className="text-sm">
             <span className="font-semibold">제품 사진</span>
-            <span className="mt-1 block text-muted">복사한 이미지를 아래 칸에 붙여 넣거나, 파일을 고르세요.</span>
-            <span
-              onPaste={(event) => {
-                const file = imageFromClipboard(event.clipboardData);
-                if (!file) return;
-                event.preventDefault();
-                void compressImage(file).then(setImage).catch(() => setError("이미지를 읽지 못했습니다."));
-              }}
-              className="mt-2 grid min-h-24 place-items-center rounded-2xl border border-dashed border-line bg-bg p-3 text-center text-sm text-muted"
-            >
-              {image ? <img src={image} alt="" className="max-h-36 rounded-xl" /> : "여기에 사진을 붙여 넣기"}
-            </span>
-            <input
-              type="file"
-              accept="image/*"
-              className="mt-2 block w-full text-sm"
-              onChange={(event) => {
-                const file = event.target.files?.[0];
-                if (!file) return;
-                void compressImage(file).then(setImage).catch(() => setError("이미지를 읽지 못했습니다."));
-              }}
-            />
-          </label>
+            <span className="mt-1 block text-muted">칸을 누른 뒤 붙여넣기 하세요. 휴대폰은 칸을 길게 눌러 붙여넣기를 고르세요.</span>
+            <div className="relative mt-2">
+              <div
+                contentEditable
+                suppressContentEditableWarning
+                role="textbox"
+                aria-label="제품 사진 붙여넣기"
+                tabIndex={0}
+                onPaste={(event) => {
+                  event.preventDefault();
+                  event.currentTarget.replaceChildren();
+                  void placeClipboardImage(event.clipboardData, setImage, setError);
+                }}
+                onInput={(event) => event.currentTarget.replaceChildren()}
+                onDrop={(event) => {
+                  event.preventDefault();
+                  const file = [...event.dataTransfer.files].find((item) => item.type.startsWith("image/"));
+                  if (!file) return;
+                  void compressImage(file).then(setImage).catch(() => setError("이미지를 읽지 못했습니다."));
+                }}
+                onDragOver={(event) => event.preventDefault()}
+                className="grid min-h-28 place-items-center rounded-2xl border border-dashed border-line bg-bg p-3 text-center text-sm text-muted outline-none focus:border-green"
+              >
+                {image ? "" : "여기를 누르고 사진을 붙여 넣기"}
+              </div>
+              {image ? <img src={image} alt="" className="pointer-events-none absolute inset-3 mx-auto max-h-36 rounded-xl object-contain" /> : null}
+            </div>
+            <div className="mt-2 flex gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  void readClipboardImage()
+                    .then((file) => {
+                      if (!file) {
+                        setError("복사된 사진이 없습니다. 칸을 누른 뒤 붙여넣기를 다시 하세요.");
+                        return;
+                      }
+                      return compressImage(file).then((url) => {
+                        setImage(url);
+                        setError("");
+                      });
+                    })
+                    .catch(() => setError("클립보드를 열지 못했습니다. 칸을 길게 눌러 붙여넣기를 고르세요."));
+                }}
+                className="h-10 flex-1 rounded-full border border-line text-sm font-semibold"
+              >
+                복사한 사진 넣기
+              </button>
+              <label className="grid h-10 flex-1 cursor-pointer place-items-center rounded-full border border-line text-sm font-semibold">
+                파일에서 고르기
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  onChange={(event) => {
+                    const file = event.target.files?.[0];
+                    if (!file) return;
+                    void compressImage(file).then(setImage).catch(() => setError("이미지를 읽지 못했습니다."));
+                  }}
+                />
+              </label>
+            </div>
+          </div>
           <label className="block text-sm">
             <span className="font-semibold">제품소개</span>
             <span className="mt-1 block text-muted">아이허브 소개를 그대로 붙이면 코드, 사용법, 부원료, 성분 글로 나눕니다.</span>
@@ -125,10 +165,9 @@ function AdminPage() {
               value={description}
               onChange={(event) => setDescription(event.target.value)}
               onPaste={(event) => {
-                const file = imageFromClipboard(event.clipboardData);
-                if (!file) return;
+                if (!imageFromClipboard(event.clipboardData)) return;
                 event.preventDefault();
-                void compressImage(file).then(setImage).catch(() => setError("이미지를 읽지 못했습니다."));
+                void placeClipboardImage(event.clipboardData, setImage, setError);
               }}
               rows={6}
               placeholder={"제품소개\n설탕 무함유\n기본사양\n상품 코드: VMC-47255\n사용법\n...\n기타 부원료\n..."}
@@ -638,10 +677,36 @@ function splitPair(value: string) {
 }
 
 function imageFromClipboard(data: DataTransfer) {
-  const file = [...data.files].find((item) => item.type.startsWith("image/"));
+  const file = [...data.files].find((item) => item.type.startsWith("image/") || /\.(png|jpe?g|webp|gif|heic)$/i.test(item.name));
   if (file) return file;
   const item = [...data.items].find((entry) => entry.type.startsWith("image/"));
   return item?.getAsFile() ?? null;
+}
+
+function placeClipboardImage(data: DataTransfer, setImage: (value: string) => void, setError: (value: string) => void) {
+  const file = imageFromClipboard(data);
+  const pasted = `${data.getData("text/html")} ${data.getData("text/plain")}`;
+  const dataUrl = pasted.match(/data:image\/[a-zA-Z0-9.+-]+;base64,[a-zA-Z0-9+/=]+/)?.[0];
+  const job = file ? compressImage(file) : dataUrl ? fetch(dataUrl).then((response) => response.blob()).then(compressImage) : null;
+  if (!job) {
+    setError("복사된 사진이 없습니다. 사진을 복사한 뒤 칸에서 붙여넣기 하세요.");
+    return;
+  }
+  void job.then((url) => {
+    setImage(url);
+    setError("");
+  }).catch(() => setError("이미지를 읽지 못했습니다."));
+}
+
+async function readClipboardImage() {
+  if (!navigator.clipboard?.read) return null;
+  const items = await navigator.clipboard.read();
+  for (const item of items) {
+    const type = item.types.find((entry) => entry.startsWith("image/"));
+    if (!type) continue;
+    return item.getType(type);
+  }
+  return null;
 }
 
 function compressImage(file: Blob) {
