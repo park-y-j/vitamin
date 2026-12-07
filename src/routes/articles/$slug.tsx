@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
 import { Missing } from "@/components/guide-view";
 import { articleBySlug } from "@/lib/articles";
+import { site } from "@/lib/site";
 
 export const Route = createFileRoute("/articles/$slug")({ component: ArticlePage });
 
@@ -15,6 +16,18 @@ function ArticlePage() {
       <p className="mt-4 text-xs font-semibold text-green">논문에 적힌 범위만</p>
       <h1 className="mt-2 text-2xl font-extrabold leading-snug tracking-tight">{article.title}</h1>
       <p className="mt-3 text-sm leading-relaxed text-muted">{article.dek}</p>
+      <p className="mt-3 text-sm">
+        작성 {site.author} · 확인 {site.checked}
+      </p>
+      <p className="mt-1 text-sm">
+        <Link to="/about" className="font-semibold text-green">
+          작성자
+        </Link>
+        {" · "}
+        <Link to="/sources" className="font-semibold text-green">
+          수치를 적는 기준
+        </Link>
+      </p>
 
       <dl className="mt-5 grid grid-cols-2 gap-2">
         {article.facts.map((fact) => (
