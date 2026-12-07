@@ -9,7 +9,7 @@ function ArticleList() {
     <Shell title="대표 글">
       <h1 className="mt-4 text-2xl font-extrabold">대표 글</h1>
       <p className="mt-2 text-sm leading-relaxed text-muted">
-        시험에 참여한 사람, 용량, 그 밖에서 멈추는 지점을 한 편에 모았습니다. 영양소 사전의 짧은 글과 다릅니다.
+        영양제가 무조건 좋다는 글이 아닙니다. 연구에서 어떤 사람에게 얼마를 줬는지, 효과가 어디까지 확인됐는지를 풀어 씁니다.
       </p>
       <div className="mt-4 overflow-hidden rounded-3xl border border-line bg-surface">
         {articles.map((item, index) => (

@@ -13,7 +13,7 @@ function ArticlePage() {
 
   return (
     <Shell back title="대표 글">
-      <p className="mt-4 text-xs font-semibold text-green">논문에 적힌 범위만</p>
+      <p className="mt-4 text-xs font-semibold text-green">누구에게, 얼마를, 어디까지</p>
       <h1 className="mt-2 text-2xl font-extrabold leading-snug tracking-tight">{article.title}</h1>
       <p className="mt-3 text-sm leading-relaxed text-muted">{article.dek}</p>
       <p className="mt-3 text-sm">
