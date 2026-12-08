@@ -17,8 +17,10 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ContentsRouteImport } from './routes/contents'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SavedRouteImport } from './routes/saved'
 import { Route as SearchRouteImport } from './routes/search'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SourcesRouteImport } from './routes/sources'
 import { Route as ArticlesIndexRouteImport } from './routes/articles/index'
 import { Route as ArticlesSlugRouteImport } from './routes/articles/$slug'
@@ -76,6 +78,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
+  id: '/robots.txt',
+  path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SavedRoute = SavedRouteImport.update({
   id: '/saved',
   path: '/saved',
@@ -84,6 +91,11 @@ const SavedRoute = SavedRouteImport.update({
 const SearchRoute = SearchRouteImport.update({
   id: '/search',
   path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SourcesRoute = SourcesRouteImport.update({
@@ -176,8 +188,10 @@ export interface FileRoutesByFullPath {
   '/contents': typeof ContentsRoute
   '/disclaimer': typeof DisclaimerRoute
   '/privacy': typeof PrivacyRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/saved': typeof SavedRoute
   '/search': typeof SearchRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sources': typeof SourcesRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/compare/$slug': typeof CompareSlugRoute
@@ -204,8 +218,10 @@ export interface FileRoutesByTo {
   '/contents': typeof ContentsRoute
   '/disclaimer': typeof DisclaimerRoute
   '/privacy': typeof PrivacyRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/saved': typeof SavedRoute
   '/search': typeof SearchRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sources': typeof SourcesRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/compare/$slug': typeof CompareSlugRoute
@@ -233,8 +249,10 @@ export interface FileRoutesById {
   '/contents': typeof ContentsRoute
   '/disclaimer': typeof DisclaimerRoute
   '/privacy': typeof PrivacyRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/saved': typeof SavedRoute
   '/search': typeof SearchRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sources': typeof SourcesRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/compare/$slug': typeof CompareSlugRoute
@@ -263,8 +281,10 @@ export interface FileRouteTypes {
     | '/contents'
     | '/disclaimer'
     | '/privacy'
+    | '/robots.txt'
     | '/saved'
     | '/search'
+    | '/sitemap.xml'
     | '/sources'
     | '/articles/$slug'
     | '/compare/$slug'
@@ -291,8 +311,10 @@ export interface FileRouteTypes {
     | '/contents'
     | '/disclaimer'
     | '/privacy'
+    | '/robots.txt'
     | '/saved'
     | '/search'
+    | '/sitemap.xml'
     | '/sources'
     | '/articles/$slug'
     | '/compare/$slug'
@@ -319,8 +341,10 @@ export interface FileRouteTypes {
     | '/contents'
     | '/disclaimer'
     | '/privacy'
+    | '/robots.txt'
     | '/saved'
     | '/search'
+    | '/sitemap.xml'
     | '/sources'
     | '/articles/$slug'
     | '/compare/$slug'
@@ -348,8 +372,10 @@ export interface RootRouteChildren {
   ContentsRoute: typeof ContentsRoute
   DisclaimerRoute: typeof DisclaimerRoute
   PrivacyRoute: typeof PrivacyRoute
+  RobotsDottxtRoute: typeof RobotsDottxtRoute
   SavedRoute: typeof SavedRoute
   SearchRoute: typeof SearchRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SourcesRoute: typeof SourcesRoute
   ArticlesSlugRoute: typeof ArticlesSlugRoute
   CompareSlugRoute: typeof CompareSlugRoute
@@ -426,6 +452,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/robots.txt': {
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/saved': {
       id: '/saved'
       path: '/saved'
@@ -438,6 +471,13 @@ declare module '@tanstack/react-router' {
       path: '/search'
       fullPath: '/search'
       preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sources': {
@@ -564,8 +604,10 @@ const rootRouteChildren: RootRouteChildren = {
   ContentsRoute: ContentsRoute,
   DisclaimerRoute: DisclaimerRoute,
   PrivacyRoute: PrivacyRoute,
+  RobotsDottxtRoute: RobotsDottxtRoute,
   SavedRoute: SavedRoute,
   SearchRoute: SearchRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   SourcesRoute: SourcesRoute,
   ArticlesSlugRoute: ArticlesSlugRoute,
   CompareSlugRoute: CompareSlugRoute,
