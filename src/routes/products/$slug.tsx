@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { FlaskConical, Leaf, Pill } from "lucide-react";
-import { AffiliateNote, BookmarkButton } from "@/components/pieces";
+import { AffiliateNote, BookmarkButton, Byline } from "@/components/pieces";
 import { Missing } from "@/components/guide-view";
 import { Shell } from "@/components/shell";
 import { useLibrary } from "@/lib/catalog";
@@ -64,6 +64,7 @@ function ProductPage() {
         <div className="mt-4">
           <BookmarkButton id={`product:${product.slug}`} />
         </div>
+        <Byline />
       </article>
 
       {tab === "성분 분석" ? (

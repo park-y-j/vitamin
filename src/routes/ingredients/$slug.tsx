@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BookmarkButton, Card, SectionTitle, TrustNote } from "@/components/pieces";
+import { BookmarkButton, Byline, Card, SectionTitle, TrustNote } from "@/components/pieces";
 import { Missing } from "@/components/guide-view";
 import { Shell } from "@/components/shell";
 import { useLibrary } from "@/lib/catalog";
@@ -33,6 +33,7 @@ function IngredientPage() {
         <BookmarkButton id={`ingredient:${item.slug}`} />
       </div>
       <p className="mt-4 text-sm leading-relaxed">{item.summary}</p>
+      <Byline />
 
       <section className="mt-8">
         <SectionTitle>기전</SectionTitle>

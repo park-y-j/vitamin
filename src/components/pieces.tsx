@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Bookmark, ChevronRight, ShieldCheck } from "lucide-react";
+import { site } from "@/lib/site";
 import { useCatalog } from "@/lib/catalog";
 
 export function SearchField({ initial = "" }: { initial?: string }) {
@@ -12,6 +13,27 @@ export function SearchField({ initial = "" }: { initial?: string }) {
         className="h-12 w-full rounded-full border border-line bg-surface pr-4 pl-5 text-sm text-ink outline-none placeholder:text-muted focus:border-green"
       />
     </form>
+  );
+}
+
+export function Byline() {
+  return (
+    <p className="mt-3 text-sm leading-relaxed">
+      작성 {site.author} · 확인 {site.checked}
+      <span className="mt-1 block">
+        <Link to="/about" className="font-semibold text-green">
+          작성자
+        </Link>
+        {" · "}
+        <Link to="/sources" className="font-semibold text-green">
+          수치 기준
+        </Link>
+        {" · "}
+        <Link to="/disclaimer" className="font-semibold text-green">
+          진료가 아닙니다
+        </Link>
+      </span>
+    </p>
   );
 }
 

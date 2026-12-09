@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { BookmarkButton, Card, SectionTitle, SourceNote, TrustNote } from "@/components/pieces";
+import { BookmarkButton, Byline, Card, SectionTitle, SourceNote, TrustNote } from "@/components/pieces";
 import { Shell } from "@/components/shell";
 import { useLibrary } from "@/lib/catalog";
 import type { Guide, Product } from "@/lib/content";
@@ -22,6 +22,7 @@ export function GuideView({ guide, products }: { guide: Guide; products: Product
         <BookmarkButton id={`guide:${guide.slug}`} />
       </div>
       <p className="mt-4 text-sm leading-relaxed text-muted">{guide.summary}</p>
+      <Byline />
       <p className="mt-2 text-xs leading-relaxed text-muted">일반 의학 정보입니다. 검사와 약을 대신하지 않습니다.</p>
       {guide.clinical ? <ClinicalBlock clinical={guide.clinical} /> : null}
 

@@ -1,6 +1,8 @@
-[build]
-  command = "npm run build"
-  publish = "dist"
+[[redirects]]
+  from = "/*"
+  to = "https://xn--lg3bt5bv23a.kr/:splat"
+  status = 301
+  force = true
 
-[build.environment]
-  NODE_VERSION = "22"
+  [redirects.conditions]
+    Host = ["vitamin-kr.netlify.app"]
