@@ -2,8 +2,12 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
 import { Shell } from "@/components/shell";
 import { useLibrary } from "@/lib/catalog";
+import { pageMeta } from "@/lib/meta";
 
-export const Route = createFileRoute("/compare/")({ component: CompareList });
+export const Route = createFileRoute("/compare/")({
+  head: () => pageMeta("비교", "형태, 함량, 라벨에 적힌 숫자를 나란히 보는 기준입니다.", "/compare"),
+  component: CompareList,
+});
 
 const groups = ["비타민 비교", "미네랄 비교", "기능성 성분 비교", "제품 라벨 읽기"];
 

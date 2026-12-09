@@ -5,8 +5,17 @@ import { SearchField, TrustNote } from "@/components/pieces";
 import { guidePath } from "@/lib/content";
 import { articles } from "@/lib/articles";
 import { useLibrary } from "@/lib/catalog";
+import { pageMeta } from "@/lib/meta";
 
-export const Route = createFileRoute("/")({ component: Home });
+export const Route = createFileRoute("/")({
+  head: () =>
+    pageMeta(
+      "비타민.kr",
+      "연구에서 누구에게 얼마를 줬는지, 효과가 어디까지 확인됐는지를 정리한 비타민과 영양소 정보입니다.",
+      "/",
+    ),
+  component: Home,
+});
 
 function Home() {
   const { guides, products, compares } = useLibrary();

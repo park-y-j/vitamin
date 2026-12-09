@@ -2,8 +2,16 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
 import { Missing } from "@/components/guide-view";
 import { useLibrary } from "@/lib/catalog";
+import { compareBoards } from "@/lib/compares";
+import { pageMeta } from "@/lib/meta";
 
-export const Route = createFileRoute("/compare/$slug")({ component: ComparePage });
+export const Route = createFileRoute("/compare/$slug")({
+  head: ({ params }) => {
+    const board = compareBoards.find((item) => item.slug === params.slug);
+    return pageMeta(board?.title ?? "비교", board?.summary ?? "비교 글을 찾지 못했습니다.", `/compare/${params.slug}`);
+  },
+  component: ComparePage,
+});
 
 function ComparePage() {
   const { slug } = Route.useParams();

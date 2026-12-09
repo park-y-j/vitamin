@@ -1,8 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { InfoBlock, InfoPage } from "@/components/info-page";
 import { site } from "@/lib/site";
+import { pageMeta } from "@/lib/meta";
 
-export const Route = createFileRoute("/privacy")({ component: PrivacyPage });
+export const Route = createFileRoute("/privacy")({
+  head: () => pageMeta("개인정보처리방침", "계정을 만들지 않습니다. 저장한 글은 그 브라우저에만 남고, 진단 정보는 받지 않습니다.", "/privacy"),
+  component: PrivacyPage,
+});
 
 function PrivacyPage() {
   return (

@@ -1,7 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { InfoBlock, InfoPage } from "@/components/info-page";
 
-export const Route = createFileRoute("/affiliate")({ component: AffiliatePage });
+import { pageMeta } from "@/lib/meta";
+
+export const Route = createFileRoute("/affiliate")({
+  head: () => pageMeta("제휴 고지", "일부 제품 링크는 아이허브 제휴입니다. 수수료가 논문의 결론을 바꾸지 않습니다.", "/affiliate"),
+  component: AffiliatePage,
+});
 
 function AffiliatePage() {
   return (

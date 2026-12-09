@@ -1,7 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
 
-export const Route = createFileRoute("/sources")({ component: SourcesPage });
+import { pageMeta } from "@/lib/meta";
+
+export const Route = createFileRoute("/sources")({
+  head: () =>
+    pageMeta(
+      "근거 기준",
+      "권장량과 상한은 2020 한국인 영양소 섭취기준을 따르고, 논문은 PubMed 번호를 대조한 것만 올립니다.",
+      "/sources",
+    ),
+  component: SourcesPage,
+});
 
 function SourcesPage() {
   return (

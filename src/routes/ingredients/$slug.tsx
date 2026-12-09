@@ -3,9 +3,16 @@ import { BookmarkButton, Card, SectionTitle, TrustNote } from "@/components/piec
 import { Missing } from "@/components/guide-view";
 import { Shell } from "@/components/shell";
 import { useLibrary } from "@/lib/catalog";
-import { guidePath } from "@/lib/content";
+import { guidePath, seedIngredients } from "@/lib/content";
+import { pageMeta } from "@/lib/meta";
 
-export const Route = createFileRoute("/ingredients/$slug")({ component: IngredientPage });
+export const Route = createFileRoute("/ingredients/$slug")({
+  head: ({ params }) => {
+    const item = seedIngredients.find((entry) => entry.slug === params.slug);
+    return pageMeta(item?.title ?? "성분", item?.summary ?? "성분 글을 찾지 못했습니다.", `/ingredients/${params.slug}`);
+  },
+  component: IngredientPage,
+});
 
 function IngredientPage() {
   const { slug } = Route.useParams();

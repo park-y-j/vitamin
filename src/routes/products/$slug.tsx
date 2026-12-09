@@ -8,8 +8,18 @@ import { useLibrary } from "@/lib/catalog";
 import { guidePath } from "@/lib/content";
 import { papersFor, type Paper } from "@/lib/papers";
 import { withAffiliate } from "@/lib/affiliate";
+import { seedProducts } from "@/lib/content";
+import { pageMeta } from "@/lib/meta";
 
-export const Route = createFileRoute("/products/$slug")({ component: ProductPage });
+export const Route = createFileRoute("/products/$slug")({
+  head: ({ params }) => {
+    const product = seedProducts.find((item) => item.slug === params.slug);
+    const title = product ? `${product.brand} ${product.name}` : "제품";
+    const description = product ? `${product.brand} 라벨의 ${product.serving} 성분을 논문 용량과 구분했습니다.` : "제품 글을 찾지 못했습니다.";
+    return pageMeta(title, description, `/products/${params.slug}`);
+  },
+  component: ProductPage,
+});
 
 const tabs = ["성분 분석", "영양 정보", "정리 노트"] as const;
 

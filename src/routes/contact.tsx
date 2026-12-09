@@ -1,8 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { InfoBlock, InfoPage } from "@/components/info-page";
 import { site } from "@/lib/site";
+import { pageMeta } from "@/lib/meta";
 
-export const Route = createFileRoute("/contact")({ component: ContactPage });
+export const Route = createFileRoute("/contact")({
+  head: () => pageMeta("문의", "글의 오류와 논문 번호를 받습니다. 개인 복용량과 약 변경은 답하지 않습니다.", "/contact"),
+  component: ContactPage,
+});
 
 function ContactPage() {
   return (

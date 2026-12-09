@@ -2,8 +2,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
 import { RowLink } from "@/components/pieces";
 import { useLibrary } from "@/lib/catalog";
+import { pageMeta } from "@/lib/meta";
 
-export const Route = createFileRoute("/functions/")({ component: FunctionList });
+export const Route = createFileRoute("/functions/")({
+  head: () => pageMeta("기능성 성분", "연구에서 누구에게 얼마를 줬는지 성분별로 정리했습니다. 그 제품의 효과로 쓰지 않습니다.", "/functions"),
+  component: FunctionList,
+});
 
 const order = [
   "장 건강",

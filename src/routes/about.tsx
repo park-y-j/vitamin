@@ -1,8 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { InfoBlock, InfoPage } from "@/components/info-page";
 import { site } from "@/lib/site";
+import { pageMeta } from "@/lib/meta";
 
-export const Route = createFileRoute("/about")({ component: AboutPage });
+export const Route = createFileRoute("/about")({
+  head: () =>
+    pageMeta(
+      "소개",
+      "작성자는 박효진입니다. 병원이 아니며, 논문과 한국인 영양소 섭취기준, 제품 라벨을 전달합니다.",
+      "/about",
+    ),
+  component: AboutPage,
+});
 
 function AboutPage() {
   return (

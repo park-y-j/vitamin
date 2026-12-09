@@ -2,8 +2,12 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
 import { guidePath } from "@/lib/content";
 import { useCatalog, useLibrary } from "@/lib/catalog";
+import { noIndexMeta } from "@/lib/meta";
 
-export const Route = createFileRoute("/saved")({ component: SavedPage });
+export const Route = createFileRoute("/saved")({
+  head: () => noIndexMeta("저장한 글", "/saved"),
+  component: SavedPage,
+});
 
 function SavedPage() {
   const bookmarks = useCatalog((s) => s.bookmarks);

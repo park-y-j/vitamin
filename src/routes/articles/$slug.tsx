@@ -2,9 +2,16 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
 import { Missing } from "@/components/guide-view";
 import { articleBySlug } from "@/lib/articles";
+import { pageMeta } from "@/lib/meta";
 import { site } from "@/lib/site";
 
-export const Route = createFileRoute("/articles/$slug")({ component: ArticlePage });
+export const Route = createFileRoute("/articles/$slug")({
+  head: ({ params }) => {
+    const article = articleBySlug(params.slug);
+    return pageMeta(article?.title ?? "대표 글", article?.dek ?? "대표 글을 찾지 못했습니다.", `/articles/${params.slug}`);
+  },
+  component: ArticlePage,
+});
 
 function ArticlePage() {
   const { slug } = Route.useParams();

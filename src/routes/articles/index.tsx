@@ -1,8 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
 import { articles } from "@/lib/articles";
+import { pageMeta } from "@/lib/meta";
 
-export const Route = createFileRoute("/articles/")({ component: ArticleList });
+export const Route = createFileRoute("/articles/")({
+  head: () =>
+    pageMeta(
+      "대표 글",
+      "영양제가 무조건 좋다는 글이 아닙니다. 연구에서 어떤 사람에게 얼마를 줬는지, 효과가 어디까지 확인됐는지를 풀어 씁니다.",
+      "/articles",
+    ),
+  component: ArticleList,
+});
 
 function ArticleList() {
   return (

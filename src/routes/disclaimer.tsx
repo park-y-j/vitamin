@@ -1,7 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { InfoBlock, InfoPage } from "@/components/info-page";
 
-export const Route = createFileRoute("/disclaimer")({ component: DisclaimerPage });
+import { pageMeta } from "@/lib/meta";
+
+export const Route = createFileRoute("/disclaimer")({
+  head: () => pageMeta("의료 면책", "이 사이트의 글은 논문과 섭취기준을 정리한 정보입니다. 진료, 진단, 처방이 아닙니다.", "/disclaimer"),
+  component: DisclaimerPage,
+});
 
 function DisclaimerPage() {
   return (

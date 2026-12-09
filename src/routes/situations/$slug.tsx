@@ -3,8 +3,16 @@ import { Shell } from "@/components/shell";
 import { Missing } from "@/components/guide-view";
 import { useLibrary } from "@/lib/catalog";
 import { productsForSituation } from "@/lib/related";
+import { pageMeta } from "@/lib/meta";
+import { situations as situationSeeds } from "@/lib/situations";
 
-export const Route = createFileRoute("/situations/$slug")({ component: SituationPage });
+export const Route = createFileRoute("/situations/$slug")({
+  head: ({ params }) => {
+    const item = situationSeeds.find((entry) => entry.slug === params.slug);
+    return pageMeta(item?.title ?? "상황", item?.summary ?? "상황 글을 찾지 못했습니다.", `/situations/${params.slug}`);
+  },
+  component: SituationPage,
+});
 
 function SituationPage() {
   const { slug } = Route.useParams();

@@ -2,8 +2,12 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
 import { useCatalog, useLibrary } from "@/lib/catalog";
 import { seedProducts } from "@/lib/content";
+import { pageMeta } from "@/lib/meta";
 
-export const Route = createFileRoute("/products/")({ component: ProductList });
+export const Route = createFileRoute("/products/")({
+  head: () => pageMeta("제품", "아이허브 라벨의 성분과 함량을 적고, 그 제품이 논문에 쓰였다고 쓰지 않습니다.", "/products"),
+  component: ProductList,
+});
 
 const samples = new Set(seedProducts.map((item) => item.slug));
 

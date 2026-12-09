@@ -2,8 +2,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
 import { RowLink } from "@/components/pieces";
 import { useLibrary } from "@/lib/catalog";
+import { pageMeta } from "@/lib/meta";
 
-export const Route = createFileRoute("/vitamins/")({ component: VitaminList });
+export const Route = createFileRoute("/vitamins/")({
+  head: () => pageMeta("비타민", "역할, 하루 기준량, 상한, 확인한 논문을 비타민별로 정리했습니다.", "/vitamins"),
+  component: VitaminList,
+});
 
 function VitaminList() {
   const { guides } = useLibrary();

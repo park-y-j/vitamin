@@ -4,11 +4,13 @@ import { Shell } from "@/components/shell";
 import { guidePath } from "@/lib/content";
 import { articles } from "@/lib/articles";
 import { useLibrary } from "@/lib/catalog";
+import { noIndexMeta } from "@/lib/meta";
 
 export const Route = createFileRoute("/search")({
   validateSearch: (search: Record<string, unknown>) => ({
     q: typeof search.q === "string" ? search.q : "",
   }),
+  head: () => noIndexMeta("검색", "/search"),
   component: SearchPage,
 });
 

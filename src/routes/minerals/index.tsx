@@ -2,8 +2,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import { RowLink } from "@/components/pieces";
 import { Shell } from "@/components/shell";
 import { useLibrary } from "@/lib/catalog";
+import { pageMeta } from "@/lib/meta";
 
-export const Route = createFileRoute("/minerals/")({ component: MineralList });
+export const Route = createFileRoute("/minerals/")({
+  head: () => pageMeta("미네랄", "형태와 실제 함량, 밥으로 먹는 양과 알약 상한을 구분해 적었습니다.", "/minerals"),
+  component: MineralList,
+});
 
 function MineralList() {
   const { guides } = useLibrary();

@@ -2,8 +2,12 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
 import { Shell } from "@/components/shell";
 import { useLibrary } from "@/lib/catalog";
+import { pageMeta } from "@/lib/meta";
 
-export const Route = createFileRoute("/situations/")({ component: SituationList });
+export const Route = createFileRoute("/situations/")({
+  head: () => pageMeta("상황", "상황별로 먼저 볼 영양소를 모았습니다. 치료 안내가 아닙니다.", "/situations"),
+  component: SituationList,
+});
 
 const groups = [
   "신체 건강 및 영양 관리",

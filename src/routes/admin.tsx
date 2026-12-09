@@ -6,8 +6,12 @@ import { buildIntake } from "@/lib/intake";
 import { guidePath, seedProducts, type Guide, type Ingredient, type Product } from "@/lib/content";
 import type { CompareBoard } from "@/lib/compares";
 import type { Situation } from "@/lib/situations";
+import { noIndexMeta } from "@/lib/meta";
 
-export const Route = createFileRoute("/admin")({ component: AdminPage });
+export const Route = createFileRoute("/admin")({
+  head: () => noIndexMeta("콘텐츠 관리", "/admin"),
+  component: AdminPage,
+});
 
 type Edit =
   | { type: "guide"; item: Guide }

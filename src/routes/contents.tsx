@@ -3,8 +3,12 @@ import { Shell } from "@/components/shell";
 import { useLibrary } from "@/lib/catalog";
 import { guidePath } from "@/lib/content";
 import { articles } from "@/lib/articles";
+import { pageMeta } from "@/lib/meta";
 
-export const Route = createFileRoute("/contents")({ component: ContentsPage });
+export const Route = createFileRoute("/contents")({
+  head: () => pageMeta("전체 목록", "대표 글, 영양소, 제품, 비교, 상황 글을 한곳에 모았습니다.", "/contents"),
+  component: ContentsPage,
+});
 
 function ContentsPage() {
   const { guides, ingredients, products, compares, situations } = useLibrary();
