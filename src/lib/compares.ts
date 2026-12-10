@@ -21,7 +21,7 @@ export const compareBoards: CompareBoard[] = [
   {
     slug: "vitamin-d",
     title: "비타민 D 제품 비교",
-    summary: "같은 5,000 IU라도 형태, 기제, 누구에게 맞는지가 다릅니다. 둘 다 일상 상한 4,000 IU를 넘으므로 결핍 교정용으로만 보세요.",
+    summary: "5,000 IU 한 제품과, 일상에서 더 자주 쓰는 낮은 용량을 나란히 봅니다. 5,000 IU는 상한 4,000 IU를 넘으므로 결핍 교정용으로만 보세요.",
     columns: [
       {
         title: "Doctor's Best D3",
@@ -35,14 +35,13 @@ export const compareBoards: CompareBoard[] = [
         ],
       },
       {
-        title: "Now Foods D3",
-        meta: "5,000 IU · 240정",
-        productSlug: "now-foods-d3-5000",
+        title: "1,000–2,000 IU",
+        meta: "낮은 유지 용량",
         points: [
-          { label: "형태", value: "D3, 올리브오일 소프트젤" },
-          { label: "용량", value: "125 μg (5,000 IU)" },
-          { label: "볼 점", value: "사용 기간과 1정 비용" },
-          { label: "맞지 않을 때", value: "1,000–2,000 IU로 충분한 경우" },
+          { label: "형태", value: "같은 D3라도 병의 IU가 다름" },
+          { label: "용량", value: "25–50 μg" },
+          { label: "볼 점", value: "다른 제품의 비타민 D와 합산" },
+          { label: "맞을 때", value: "검사 없이 겨울 보충만 검토할 때" },
         ],
       },
     ],
