@@ -14,7 +14,9 @@ export function GuideView({ guide, products }: { guide: Guide; products: Product
   const relatedSituations = situations.filter((item) => item.links.some((link) => link.slug === guide.slug));
   const cited = papersFor(guide.slug);
   const family = guide.kind === "vitamin" ? vitaminFamily(guide.slug) : null;
-  const relatedArticles = articles.filter((article) => article.related.slug === guide.slug);
+  const relatedArticles = articles.filter(
+    (article) => article.related.slug === guide.slug || article.links?.some((link) => link.slug === guide.slug),
+  );
 
   return (
     <Shell back title={guide.title}>

@@ -74,6 +74,16 @@ function ArticlePage() {
         >
           {article.related.label}
         </Link>
+        {article.links?.map((link) => (
+          <Link
+            key={link.slug}
+            to={link.href}
+            params={{ slug: link.slug }}
+            className="grid h-12 place-items-center rounded-full border border-line bg-surface text-sm font-bold"
+          >
+            {link.label}
+          </Link>
+        ))}
         <Link to="/disclaimer" className="block text-center text-sm font-semibold text-green">
           진료나 처방이 아닙니다
         </Link>
