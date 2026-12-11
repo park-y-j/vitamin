@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ChartColumn, ChevronRight, Eye, Leaf, Scale, Shield, Sparkles } from "lucide-react";
+import { ChartColumn, ChevronRight, Eye, HeartPulse, Leaf, Scale, Shield, Sparkles } from "lucide-react";
 import { Shell } from "@/components/shell";
 import { SearchField, TrustNote } from "@/components/pieces";
 import { guidePath } from "@/lib/content";
@@ -47,6 +47,7 @@ function Home() {
           <Category to="/products" icon={<ChartColumn className="size-6" />} tint="bg-mint text-green-deep" title="제품" body="성분별 라벨 분석" />
           <Category to="/compare" icon={<Scale className="size-6" />} tint="bg-leaf text-green" title="비교" body="나란히 보는 기준" />
           <Category to="/situations" icon={<Eye className="size-6" />} tint="bg-mint text-green-deep" title="상황" body="먼저 볼 것" />
+          <Category to="/conditions" icon={<HeartPulse className="size-6" />} tint="bg-leaf text-green" title="병" body="혈관 관련 병" />
         </div>
       </section>
 
@@ -61,7 +62,7 @@ function Home() {
         <div className="mb-2 flex items-end justify-between">
           <h2 className="text-base font-bold">대표 글</h2>
           <Link to="/articles" className="text-sm font-semibold text-green">
-            다섯 편
+            전체
           </Link>
         </div>
         <div className="overflow-hidden rounded-3xl border border-line bg-surface">
@@ -219,7 +220,7 @@ function Category({
   title,
   body,
 }: {
-  to: "/vitamins" | "/minerals" | "/functions" | "/products" | "/compare" | "/situations";
+  to: "/vitamins" | "/minerals" | "/functions" | "/products" | "/compare" | "/situations" | "/conditions";
   icon: React.ReactNode;
   tint: string;
   title: string;

@@ -3,10 +3,11 @@ import { Shell } from "@/components/shell";
 import { useLibrary } from "@/lib/catalog";
 import { guidePath } from "@/lib/content";
 import { articles } from "@/lib/articles";
+import { conditions } from "@/lib/conditions";
 import { pageMeta } from "@/lib/meta";
 
 export const Route = createFileRoute("/contents")({
-  head: () => pageMeta("전체 목록", "대표 글, 영양소, 제품, 비교, 상황 글을 한곳에 모았습니다.", "/contents"),
+  head: () => pageMeta("전체 목록", "병, 대표 글, 영양소, 제품, 비교, 상황 글을 한곳에 모았습니다.", "/contents"),
   component: ContentsPage,
 });
 
@@ -16,8 +17,16 @@ function ContentsPage() {
     <Shell title="전체 목록">
       <h1 className="mt-4 text-2xl font-extrabold">전체 목록</h1>
       <p className="mt-2 text-sm leading-relaxed text-muted">
-        대표 글, 가이드, 성분 분석, 제품, 비교, 상황입니다. 없는 영양소는 목록에 넣지 않았습니다.
+        병, 대표 글, 가이드, 성분 분석, 제품, 비교, 상황입니다.
       </p>
+      <Group title="병">
+        {conditions.map((item) => (
+          <Link key={item.slug} to="/conditions/$slug" params={{ slug: item.slug }} className="block border-b border-line py-3 last:border-0">
+            <span className="font-semibold">{item.title}</span>
+            <span className="mt-1 block text-sm text-muted">{item.summary}</span>
+          </Link>
+        ))}
+      </Group>
       <Group title="대표 글">
         {articles.map((item) => (
           <Link key={item.slug} to="/articles/$slug" params={{ slug: item.slug }} className="block border-b border-line py-3 last:border-0">

@@ -78,6 +78,7 @@ function Header({ back, title }: { back?: boolean; title?: string }) {
             <MenuLink to="/vitamins" label="비타민" />
             <MenuLink to="/minerals" label="미네랄" />
             <MenuLink to="/functions" label="기능성 성분" />
+            <MenuLink to="/conditions" label="병" />
             <MenuLink to="/products" label="아이허브 분석" />
             <MenuLink to="/compare" label="비교" />
             <MenuLink to="/situations" label="상황별" />
@@ -90,7 +91,7 @@ function Header({ back, title }: { back?: boolean; title?: string }) {
   );
 }
 
-function MenuLink({ to, label }: { to: "/" | "/contents" | "/articles" | "/sources" | "/about" | "/contact" | "/privacy" | "/disclaimer" | "/affiliate" | "/vitamins" | "/minerals" | "/functions" | "/products" | "/compare" | "/situations" | "/saved" | "/admin"; label: string }) {
+function MenuLink({ to, label }: { to: "/" | "/contents" | "/articles" | "/sources" | "/about" | "/contact" | "/privacy" | "/disclaimer" | "/affiliate" | "/vitamins" | "/minerals" | "/functions" | "/conditions" | "/products" | "/compare" | "/situations" | "/saved" | "/admin"; label: string }) {
   return (
     <Link to={to} className="border-b border-line py-4 text-base font-medium">
       {label}

@@ -1,0 +1,29 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Shell } from "@/components/shell";
+import { conditions } from "@/lib/conditions";
+import { pageMeta } from "@/lib/meta";
+
+export const Route = createFileRoute("/conditions/")({
+  head: () => pageMeta("병", "혈관과 관련된 병을 나누고, 영양 글이 치료를 대신하지 않는 지점까지 적었습니다.", "/conditions"),
+  component: ConditionList,
+});
+
+function ConditionList() {
+  return (
+    <Shell title="병">
+      <h1 className="mt-4 text-2xl font-extrabold">혈관과 관련된 병</h1>
+      <p className="mt-2 text-sm leading-relaxed text-muted">
+        진단과 약이 먼저입니다. 각 글은 그 병이 무엇인지, 영양 연구가 어디까지인지만 적습니다.
+      </p>
+      <div className="mt-4 overflow-hidden rounded-3xl border border-line bg-surface px-4">
+        {conditions.map((item) => (
+          <Link key={item.slug} to="/conditions/$slug" params={{ slug: item.slug }} className="block border-b border-line py-4 last:border-0">
+            <span className="block font-semibold">{item.title}</span>
+            <span className="mt-1 block text-sm text-muted">{item.english}</span>
+            <span className="mt-1 block text-sm leading-relaxed text-muted">{item.summary}</span>
+          </Link>
+        ))}
+      </div>
+    </Shell>
+  );
+}

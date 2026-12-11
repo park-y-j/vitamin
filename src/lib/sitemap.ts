@@ -1,5 +1,6 @@
 import { articles } from "@/lib/articles";
 import { compareBoards } from "@/lib/compares";
+import { conditions } from "@/lib/conditions";
 import { seedGuides, seedIngredients, seedProducts } from "@/lib/content";
 import { site } from "@/lib/site";
 import { situations } from "@/lib/situations";
@@ -20,6 +21,7 @@ export function publicPaths() {
     "/products",
     "/compare",
     "/situations",
+    "/conditions",
     "/contents",
     "/about",
     "/contact",
@@ -34,6 +36,7 @@ export function publicPaths() {
   for (const item of seedProducts) paths.push(`/products/${item.slug}`);
   for (const item of compareBoards) paths.push(`/compare/${item.slug}`);
   for (const item of situations) paths.push(`/situations/${item.slug}`);
+  for (const item of conditions) paths.push(`/conditions/${item.slug}`);
   return [...new Set(paths)];
 }
 

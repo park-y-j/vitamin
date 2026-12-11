@@ -1,0 +1,391 @@
+export type ConditionLink = {
+  label: string;
+  to: "/vitamins/$slug" | "/minerals/$slug" | "/functions/$slug" | "/compare/$slug" | "/articles/$slug";
+  slug: string;
+};
+
+export type Condition = {
+  slug: string;
+  title: string;
+  english: string;
+  summary: string;
+  about: string[];
+  checked: string[];
+  limit: string[];
+  caution: string[];
+  links: ConditionLink[];
+  related: { slug: string; label: string }[];
+  papers: { pmid: string; source: string; finding: string }[];
+};
+
+export const conditions: Condition[] = [
+  {
+    slug: "hypertension",
+    title: "고혈압",
+    english: "Hypertension",
+    summary: "혈압이 계속 높은 상태입니다. 영양제가 혈압약을 대신한 연구는 아래에 없습니다.",
+    about: [
+      "혈압은 심장이 혈액을 밀어 낼 때의 압력입니다. 위 숫자가 수축기, 아래 숫자가 이완기입니다.",
+      "한 번 재서 높다고 병이 확정되지는 않습니다. 여러 번, 안정된 상태에서 보는 숫자입니다.",
+    ],
+    checked: [
+      "집에서 잰 혈압이 병원 숫자와 다른지",
+      "이미 혈압약을 먹는지",
+      "콩팥, 당뇨, 이전 뇌졸중이 있는지",
+    ],
+    limit: [
+      "SPRINT는 당뇨가 없고 뇌졸중 과거가 없는 50세 이상, 수축기 130 mmHg 이상인 9,361명입니다. 목표를 120 미만으로 낮춘 쪽은 1년에 1.65%, 140 미만인 쪽은 2.19%에서 심근경색·뇌졸중·심부전 등이 생겼습니다. 위험비 0.75. 영양제 시험이 아닙니다.",
+      "마그네슘이나 오메가3 글의 용량을 혈압 목표로 바꾸지 않습니다.",
+    ],
+    caution: ["머리가 아프고 혈압이 갑자기 매우 높거나, 말이 어눌하고 한쪽이 약하면 영양 글을 보지 않습니다."],
+    links: [
+      { label: "마그네슘", to: "/minerals/$slug", slug: "magnesium" },
+      { label: "오메가3", to: "/functions/$slug", slug: "omega-3" },
+      { label: "칼륨 형태 비교", to: "/compare/$slug", slug: "potassium" },
+    ],
+    related: [
+      { slug: "diabetes", label: "당뇨병" },
+      { slug: "dyslipidemia", label: "고지혈증" },
+      { slug: "stroke", label: "뇌졸중" },
+    ],
+    papers: [
+      {
+        pmid: "26551272",
+        source: "SPRINT. N Engl J Med. 2015.",
+        finding: "당뇨와 뇌졸중 과거가 없는 9,361명. 수축기 목표 120 미만 대 140 미만. 1년 사건 1.65% 대 2.19%, 위험비 0.75. 약으로 혈압을 낮춘 연구입니다.",
+      },
+    ],
+  },
+  {
+    slug: "diabetes",
+    title: "당뇨병",
+    english: "Diabetes",
+    summary: "피 속 포도당이 높게 유지되는 병입니다. 혈관이 망가지는 이유가 되기도 합니다.",
+    about: [
+      "인슐린이 모자라거나, 있어도 잘 쓰이지 않으면 포도당이 피 속에 남습니다.",
+      "눈, 콩팥, 신경, 심장 혈관의 손상이 같이 이야기되는 이유입니다. 혈당 숫자만의 병이 아닙니다.",
+    ],
+    checked: ["공복혈당, 당화혈색소", "이미 혈당약을 먹는지", "저혈당이 난 적이 있는지"],
+    limit: [
+      "당뇨 전 단계 2,423명에게 비타민 D 4,000 IU를 줘도 당뇨가 의미 있게 줄지 않았습니다. 처음부터 비타민 D가 부족한 사람만 고른 시험이 아닙니다.",
+      "니아신을 지질 때문에 많이 쓴 묶음에서는 새 당뇨가 늘었습니다. 상대위험 1.34. 혈당이 있는 사람에게 니아신을 더하는 이야기가 아닙니다.",
+      "바나바잎, 여주, 크롬 글은 혈당약을 줄이라는 글이 아닙니다.",
+    ],
+    caution: ["혈당약을 먹는 중에 혈당을 낮춘다는 제품을 겹치면 당이 더 떨어질 수 있습니다."],
+    links: [
+      { label: "비타민 D", to: "/vitamins/$slug", slug: "vitamin-d" },
+      { label: "비타민 B3", to: "/vitamins/$slug", slug: "niacin" },
+      { label: "마그네슘", to: "/minerals/$slug", slug: "magnesium" },
+      { label: "크롬", to: "/minerals/$slug", slug: "chromium" },
+      { label: "바나바잎", to: "/functions/$slug", slug: "banaba" },
+      { label: "여주", to: "/functions/$slug", slug: "bitter-melon" },
+    ],
+    related: [
+      { slug: "hypertension", label: "고혈압" },
+      { slug: "dyslipidemia", label: "고지혈증" },
+      { slug: "metabolic-syndrome", label: "대사증후군" },
+    ],
+    papers: [
+      {
+        pmid: "31173679",
+        source: "D2d. N Engl J Med. 2019.",
+        finding: "당뇨 전 단계 2,423명. 비타민 D3 하루 4,000 IU는 당뇨를 의미 있게 줄이지 못했습니다.",
+      },
+      {
+        pmid: "26370223",
+        source: "Goldie C 등. Heart. 2015.",
+        finding: "당뇨가 없던 26,340명. 니아신의 새 당뇨 상대위험 1.34. 5년 치료 시 43명당 1명이 추가로 당뇨가 생겼습니다.",
+      },
+    ],
+  },
+  {
+    slug: "dyslipidemia",
+    title: "고지혈증",
+    english: "Dyslipidemia",
+    summary: "피 속 지질이 기준과 다른 상태입니다. LDL, 중성지방, HDL은 같은 숫자가 아닙니다.",
+    about: [
+      "보통 말하는 나쁜 콜레스테롤은 LDL입니다. 중성지방은 다른 칸이고, HDL이 올랐다고 사건이 준 것은 아닙니다.",
+      "이름은 고지혈증, 이상지질혈증이 같이 쓰입니다. 이 글은 둘을 같은 주제로 봅니다.",
+    ],
+    checked: ["LDL인지 중성지방인지", "이미 스타틴을 먹는지", "가족 중에 이른 심장병이 있는지"],
+    limit: [
+      "스타틴으로 LDL이 이미 낮은 3,414명에게 니아신을 더하자 HDL은 35에서 42 mg/dL, 중성지방은 164에서 122 mg/dL로 좋아졌습니다. 사건은 16.4% 대 16.2%, 위험비 1.02로 차이가 없어 일찍 끝났습니다.",
+      "정제 EPA 4 g은 중성지방이 높은 8,179명에서 총 허혈 사건이 줄었습니다. 일반 어유 1 g이 아닙니다.",
+      "EPA와 DHA를 함께 넣은 고용량은 사건이 12.0% 대 12.2%, 위험비 0.99였습니다.",
+    ],
+    caution: ["홍국의 모나콜린은 스타틴과 같은 작용을 할 수 있습니다. 지질약과 겹치지 않는지 확인이 필요합니다."],
+    links: [
+      { label: "오메가3", to: "/functions/$slug", slug: "omega-3" },
+      { label: "비타민 B3", to: "/vitamins/$slug", slug: "niacin" },
+      { label: "홍국", to: "/functions/$slug", slug: "red-yeast-rice" },
+      { label: "폴리코사놀", to: "/functions/$slug", slug: "policosanol" },
+      { label: "오메가3 라벨 비교", to: "/compare/$slug", slug: "omega-3" },
+    ],
+    related: [
+      { slug: "atherosclerosis", label: "동맥경화" },
+      { slug: "coronary", label: "관상동맥질환" },
+      { slug: "diabetes", label: "당뇨병" },
+    ],
+    papers: [
+      {
+        pmid: "22085343",
+        source: "AIM-HIGH. N Engl J Med. 2011.",
+        finding: "3,414명. 니아신을 더해 지질 숫자는 좋아졌지만 사건은 16.4% 대 16.2%, 위험비 1.02였습니다.",
+      },
+      {
+        pmid: "30898607",
+        source: "REDUCE-IT. J Am Coll Cardiol. 2019.",
+        finding: "정제 EPA 4 g, 8,179명. 총 허혈 사건은 1,000인년당 61 대 89, 비율 0.70. 일반 어유 1 g이 아닙니다.",
+      },
+      {
+        pmid: "33190147",
+        source: "STRENGTH. JAMA. 2020.",
+        finding: "고용량 오메가3 대 옥수수기름. 사건 12.0% 대 12.2%, 위험비 0.99.",
+      },
+    ],
+  },
+  {
+    slug: "atherosclerosis",
+    title: "동맥경화",
+    english: "Atherosclerosis",
+    summary: "동맥 벽에 지질이 쌓여 통로가 좁아지는 변화입니다. 콜레스테롤 숫자와 같은 말은 아닙니다.",
+    about: [
+      "오래 쌓이면 심장 혈관, 뇌 혈관, 다리 혈관에서 증상이 나타날 수 있습니다.",
+      "지질 숫자가 좋아진 것과, 그 좁아진 곳에서 생기는 사건이 준 것은 다른 결과입니다.",
+    ],
+    checked: ["어디 혈관인지", "흡연", "혈압, 혈당, 지질을 이미 치료 중인지"],
+    limit: [
+      "동맥경화가 있는 3,414명에게 니아신을 더해도 사건은 줄지 않았습니다.",
+      "혈관 질환이 있는 25,673명에게 니아신 2 g과 라로피프란트를 더해도 주요 혈관 사건은 의미 있게 줄지 않았고, 감염과 출혈은 늘었습니다. 니아신 단독이 아닙니다.",
+    ],
+    caution: ["가슴 통증, 숨참, 한쪽 마비는 이 글으로 기다릴 증상이 아닙니다."],
+    links: [
+      { label: "오메가3", to: "/functions/$slug", slug: "omega-3" },
+      { label: "비타민 B3", to: "/vitamins/$slug", slug: "niacin" },
+      { label: "코엔자임 Q10", to: "/functions/$slug", slug: "coq10" },
+    ],
+    related: [
+      { slug: "dyslipidemia", label: "고지혈증" },
+      { slug: "coronary", label: "관상동맥질환" },
+      { slug: "pad", label: "말초동맥질환" },
+    ],
+    papers: [
+      {
+        pmid: "22085343",
+        source: "AIM-HIGH. N Engl J Med. 2011.",
+        finding: "동맥경화성 질환 3,414명. 지질은 좋아졌고 사건은 위험비 1.02였습니다.",
+      },
+      {
+        pmid: "25014686",
+        source: "HPS2-THRIVE. N Engl J Med. 2014.",
+        finding: "25,673명. 서방형 니아신 2 g과 라로피프란트. 주요 혈관 사건은 의미 있게 줄지 않았습니다.",
+      },
+    ],
+  },
+  {
+    slug: "coronary",
+    title: "관상동맥질환",
+    english: "Coronary artery disease",
+    summary: "심장 근육에 피를 보내는 혈관이 좁아지거나 막히는 병입니다. 협심증이 그 증상인 경우가 있습니다.",
+    about: [
+      "움직일 때 가슴이 조여 오고 쉬면 가라앉는 통증이 흔히 이야기됩니다. 사람마다 같지 않습니다.",
+      "영양소 글은 이 통증의 원인을 가리키지 않습니다.",
+    ],
+    checked: ["통증이 움직일 때인지, 쉴 때도인지", "니트로글리세린 같은 약을 쓰는지", "스타틴과 항혈소판제를 이미 먹는지"],
+    limit: [
+      "건강한 25,871명에게 어유 1 g을 중앙 5.3년 줘도 1차 심혈관 사건은 386명 대 419명, 위험비 0.92로 의미 있지 않았습니다.",
+      "이미 병이 있고 중성지방이 높은 사람에게 정제 EPA 4 g을 준 연구와, 건강한 사람의 어유 1 g을 같은 결과로 읽지 않습니다.",
+    ],
+    caution: ["가슴을 쥐어짜는 통증, 식은땀, 팔·턱으로 퍼지는 통증은 글을 읽는 상황이 아닙니다."],
+    links: [
+      { label: "오메가3", to: "/functions/$slug", slug: "omega-3" },
+      { label: "코엔자임 Q10", to: "/functions/$slug", slug: "coq10" },
+    ],
+    related: [
+      { slug: "heart-attack", label: "심근경색" },
+      { slug: "atherosclerosis", label: "동맥경화" },
+      { slug: "dyslipidemia", label: "고지혈증" },
+    ],
+    papers: [
+      {
+        pmid: "30415637",
+        source: "VITAL 오메가3. N Engl J Med. 2019.",
+        finding: "25,871명, 어유 1 g. 1차 심혈관 사건 위험비 0.92. 이미 관상동맥질환이 있는 사람의 치료 시험이 아닙니다.",
+      },
+    ],
+  },
+  {
+    slug: "heart-attack",
+    title: "심근경색",
+    english: "Myocardial infarction",
+    summary: "심장 근육에 가는 피가 막혀 그 부위가 상하는 일입니다. 지난 뒤의 약과, 예방으로 검색하는 영양제는 다릅니다.",
+    about: [
+      "막힌 혈관을 빨리 여는 치료가 먼저입니다. 그 다음의 약도 진료에서 정합니다.",
+      "한 번 겪은 사람과, 한 번도 없는 사람을 같은 연구로 읽지 않습니다.",
+    ],
+    checked: ["지금 통증이 있는지", "이미 스텐트나 약을 쓰는지", "중성지방이 높은데 스타틴을 쓰는지"],
+    limit: [
+      "VITAL에서 전체 심근경색 위험비 0.72는 1차 결과가 아닙니다. 1차 심혈관 사건은 의미 있게 줄지 않았습니다.",
+      "정제 EPA 4 g에서 사건이 준 사람들은 이미 위험하고 중성지방이 135–499 mg/dL이며 스타틴을 쓰는 사람이었습니다.",
+    ],
+    caution: ["지금 가슴 통증이 있으면 이 페이지를 치료 순서로 쓰지 않습니다."],
+    links: [
+      { label: "오메가3", to: "/functions/$slug", slug: "omega-3" },
+      { label: "비타민 상호작용", to: "/articles/$slug", slug: "vitamin-interactions" },
+    ],
+    related: [
+      { slug: "coronary", label: "관상동맥질환" },
+      { slug: "stroke", label: "뇌졸중" },
+    ],
+    papers: [
+      {
+        pmid: "30415637",
+        source: "VITAL 오메가3. N Engl J Med. 2019.",
+        finding: "1차 사건은 위험비 0.92. 심근경색 0.72는 2차 결과라, 그것만으로 어유 1 g을 심근경색 예방이라고 쓰지 않습니다.",
+      },
+      {
+        pmid: "30898607",
+        source: "REDUCE-IT. J Am Coll Cardiol. 2019.",
+        finding: "정제 EPA 4 g. 일반 어유와 다른 약 용량이고, 대상은 스타틴을 쓰는 고중성지방 환자입니다.",
+      },
+    ],
+  },
+  {
+    slug: "stroke",
+    title: "뇌졸중",
+    english: "Stroke",
+    summary: "뇌 혈관이 막히거나 터져 뇌 기능이 갑자기 떨어지는 병입니다. 중풍이라고 부르기도 합니다.",
+    about: [
+      "막히는 쪽과 터지는 쪽은 치료가 다릅니다. 피를 묽게 하는 약이 터지는 쪽에는 해가 될 수 있습니다.",
+      "말이 어눌함, 한쪽 팔다리 힘 빠짐, 얼굴 돌아감, 갑작스러운 시야 이상이 알려진 신호입니다.",
+    ],
+    checked: ["막힌 뇌졸중인지 출혈인지", "와파린이나 항혈소판제를 먹는지", "혈압"],
+    limit: [
+      "SPRINT는 뇌졸중을 이미 겪은 사람을 빼었습니다. 그 혈압 목표를 뇌졸중 환자에게 그대로 옮기지 않습니다.",
+      "비타민 K는 응고에 관여합니다. 와파린을 먹는 사람이 채소를 갑자기 늘리거나 끊는 문제와, 뇌졸중 예방 영양제는 다른 이야기입니다.",
+    ],
+    caution: ["증상이 생긴 시각을 적고 바로 진료를 봅니다. 영양 글을 먼저 보지 않습니다."],
+    links: [
+      { label: "비타민 K", to: "/vitamins/$slug", slug: "vitamin-k" },
+      { label: "오메가3", to: "/functions/$slug", slug: "omega-3" },
+      { label: "비타민 상호작용", to: "/articles/$slug", slug: "vitamin-interactions" },
+    ],
+    related: [
+      { slug: "hypertension", label: "고혈압" },
+      { slug: "heart-attack", label: "심근경색" },
+      { slug: "venous-thrombosis", label: "정맥혈전" },
+    ],
+    papers: [
+      {
+        pmid: "26551272",
+        source: "SPRINT. N Engl J Med. 2015.",
+        finding: "이전 뇌졸중이 있는 사람은 제외됐습니다. 혈압약 목표 연구이지 뇌졸중 영양 연구가 아닙니다.",
+      },
+    ],
+  },
+  {
+    slug: "pad",
+    title: "말초동맥질환",
+    english: "Peripheral artery disease",
+    summary: "다리로 가는 동맥이 좁아져 걸을 때 종아리가 아픈 병이 대표적입니다.",
+    about: [
+      "같은 거리를 걸으면 아프고, 쉬면 가라앉는 양상으로 이야기됩니다.",
+      "심장과 뇌의 동맥경화와 같이 있는 경우가 많습니다. 다리만의 문제로 끝내지 않습니다.",
+    ],
+    checked: ["걸을 때 아픈 거리", "발의 상처가 안 낫는지", "흡연"],
+    limit: [
+      "이 사이트에 말초동맥만 모아 걸음 거리가 늘었다고 확인한 영양 시험은 없습니다.",
+      "오메가3에서 심혈관 사건이 준 연구와 준 연구를 다리 통증 치료로 옮기지 않습니다.",
+    ],
+    caution: ["발이 차갑고 색이 변하거나 상처가 벌어지면 순환 진료가 먼저입니다."],
+    links: [
+      { label: "오메가3", to: "/functions/$slug", slug: "omega-3" },
+      { label: "비타민 B3", to: "/vitamins/$slug", slug: "niacin" },
+    ],
+    related: [
+      { slug: "atherosclerosis", label: "동맥경화" },
+      { slug: "diabetes", label: "당뇨병" },
+      { slug: "coronary", label: "관상동맥질환" },
+    ],
+    papers: [
+      {
+        pmid: "33190147",
+        source: "STRENGTH. JAMA. 2020.",
+        finding: "고용량 오메가3로 주요 심혈관 사건이 줄지 않았습니다. 다리 동맥만 본 연구가 아닙니다.",
+      },
+    ],
+  },
+  {
+    slug: "venous-thrombosis",
+    title: "정맥혈전",
+    english: "Venous thromboembolism",
+    summary: "정맥에 피가 엉겨 붙는 병입니다. 다리 깊이 생기면 심부정맥혈전, 폐로 가면 폐색전이라고 부릅니다.",
+    about: [
+      "동맥이 막히는 심근경색·뇌경색과 장소가 다릅니다. 약도 같습니다라고 말하지 않습니다.",
+      "한쪽 다리가 붓고 아프거나, 숨이 갑자기 차면 혈액 영양소 이야기가 아닙니다.",
+    ],
+    checked: ["와파린, 헤파린, 직접 항응고제를 먹는지", "최근 수술이나 오래 누워 있었는지", "비타민 K 섭취가 갑자기 변했는지"],
+    limit: [
+      "와파린을 먹는 사람에게 비타민 K 150 μg를 더해도, 치료 범위 시간이 좋아진 연구와 65.1% 대 66%로 차이 없는 연구가 둘 다 있습니다.",
+      "비타민 E 1,000 IU는 와파린을 먹지 않는 사람에서 비타민 K가 덜 쓰인 피검사 숫자를 올렸습니다. 혈전을 줄인 연구가 아닙니다.",
+    ],
+    caution: ["항응고제를 먹는 중에 비타민 K나 E를 새로 시작하거나 끊지 않습니다."],
+    links: [
+      { label: "비타민 K", to: "/vitamins/$slug", slug: "vitamin-k" },
+      { label: "비타민 E", to: "/vitamins/$slug", slug: "vitamin-e" },
+      { label: "비타민 상호작용", to: "/articles/$slug", slug: "vitamin-interactions" },
+    ],
+    related: [
+      { slug: "stroke", label: "뇌졸중" },
+      { slug: "heart-attack", label: "심근경색" },
+    ],
+    papers: [
+      {
+        pmid: "17110451",
+        source: "와파린과 비타민 K. 2007.",
+        finding: "INR이 불안정한 70명. 150 μg가 변동을 줄였습니다. 혈전을 영양제로 예방한 연구가 아닙니다.",
+      },
+      {
+        pmid: "27346552",
+        source: "Thromb Haemost. 2016.",
+        finding: "같은 150 μg. 치료 범위 시간은 65.1% 대 66%로 차이가 없었습니다.",
+      },
+    ],
+  },
+  {
+    slug: "metabolic-syndrome",
+    title: "대사증후군",
+    english: "Metabolic syndrome",
+    summary: "배 둘레, 혈압, 혈당, 중성지방, HDL이 여러 개 겹친 상태입니다. 병 이름 하나가 치료 하나인 것은 아닙니다.",
+    about: [
+      "병원마다 자르는 숫자가 조금 다를 수 있습니다. 한 항목만 경계여도 이 이름을 쓰지는 않습니다.",
+      "겹치면 심장과 뇌 혈관 쪽이 같이 이야기됩니다. 살 뺀 영양제 하나로 다섯 항목이 치료되지는 않습니다.",
+    ],
+    checked: ["어느 항목이 넘는지", "허리둘레인지 체중인지", "약으로 이미 혈압·혈당·지질을 보는지"],
+    limit: [
+      "이 다섯을 한 영양제로 동시에 고쳤다고 이 사이트에 실린 시험은 없습니다.",
+      "각 항목의 연구는 고혈압, 당뇨, 고지혈증 글에 나누어 두었습니다.",
+    ],
+    caution: ["체중 관리 제품을 혈압약, 혈당약, 지질약 대신 시작하지 않습니다."],
+    links: [
+      { label: "오메가3", to: "/functions/$slug", slug: "omega-3" },
+      { label: "마그네슘", to: "/minerals/$slug", slug: "magnesium" },
+    ],
+    related: [
+      { slug: "hypertension", label: "고혈압" },
+      { slug: "diabetes", label: "당뇨병" },
+      { slug: "dyslipidemia", label: "고지혈증" },
+    ],
+    papers: [
+      {
+        pmid: "30415637",
+        source: "VITAL 오메가3. N Engl J Med. 2019.",
+        finding: "대사증후군만 모아 본 연구가 아닙니다. 건강한 성인 어유 1 g은 1차 심혈관 사건을 의미 있게 줄이지 못했습니다.",
+      },
+    ],
+  },
+];
+
+export function conditionBySlug(slug: string) {
+  return conditions.find((item) => item.slug === slug);
+}

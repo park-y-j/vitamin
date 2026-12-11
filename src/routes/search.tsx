@@ -3,6 +3,7 @@ import { SearchField } from "@/components/pieces";
 import { Shell } from "@/components/shell";
 import { guidePath } from "@/lib/content";
 import { articles } from "@/lib/articles";
+import { conditions } from "@/lib/conditions";
 import { useLibrary } from "@/lib/catalog";
 import { aliasFor, includesQuery } from "@/lib/find";
 import { noIndexMeta } from "@/lib/meta";
@@ -34,6 +35,7 @@ function SearchPage() {
     : products;
   const compareHits = query ? compares.filter((item) => hit(item.slug, item.title, item.summary)) : compares;
   const situationHits = query ? situations.filter((item) => hit(item.slug, item.title, item.summary)) : situations;
+  const conditionHits = query ? conditions.filter((item) => hit(item.slug, item.title, item.english, item.summary)) : conditions;
   const articleHits = query ? articles.filter((item) => hit(item.related.slug, item.title, item.dek)) : articles;
 
   return (
@@ -89,6 +91,15 @@ function SearchPage() {
           </Link>
         ))}
         {compareHits.length === 0 ? <Empty /> : null}
+      </Group>
+      <Group title="병">
+        {conditionHits.map((item) => (
+          <Link key={item.slug} to="/conditions/$slug" params={{ slug: item.slug }} className="block border-b border-line py-3 last:border-0">
+            <span className="font-semibold">{item.title}</span>
+            <span className="mt-1 block text-sm text-muted">{item.summary}</span>
+          </Link>
+        ))}
+        {conditionHits.length === 0 ? <Empty /> : null}
       </Group>
       <Group title="상황">
         {situationHits.map((item) => (
