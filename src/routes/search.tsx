@@ -4,7 +4,9 @@ import { Shell } from "@/components/shell";
 import { guidePath } from "@/lib/content";
 import { articles } from "@/lib/articles";
 import { useLibrary } from "@/lib/catalog";
+import { aliasFor, includesQuery } from "@/lib/find";
 import { noIndexMeta } from "@/lib/meta";
+import { vitaminFamily } from "@/lib/vitamin-groups";
 
 export const Route = createFileRoute("/search")({
   validateSearch: (search: Record<string, unknown>) => ({
@@ -17,19 +19,22 @@ export const Route = createFileRoute("/search")({
 function SearchPage() {
   const { q } = Route.useSearch();
   const { guides, ingredients, products, compares, situations } = useLibrary();
-  const query = q.trim().toLowerCase();
-  const hit = (text: string) => text.toLowerCase().includes(query);
+  const query = q.trim();
+  const hit = (slug: string, ...parts: Array<string | undefined>) =>
+    includesQuery(query, [...parts, aliasFor(slug), vitaminFamily(slug)?.member.aka, vitaminFamily(slug)?.member.name]);
 
-  const guideHits = query ? guides.filter((item) => hit(item.title) || hit(item.english) || hit(item.summary)) : guides;
+  const guideHits = query ? guides.filter((item) => hit(item.slug, item.title, item.english, item.summary)) : guides;
   const ingredientHits = query
-    ? ingredients.filter((item) => hit(item.title) || hit(item.english) || hit(item.summary))
+    ? ingredients.filter((item) => hit(item.slug, item.title, item.english, item.summary, item.guideSlug))
     : ingredients.slice(0, 4);
   const productHits = query
-    ? products.filter((item) => hit(item.name) || hit(item.brand) || hit(item.category))
+    ? products.filter((item) =>
+        hit(item.guideSlug || item.slug, item.name, item.brand, item.category, ...item.lines.map((line) => line.name)),
+      )
     : products;
-  const compareHits = query ? compares.filter((item) => hit(item.title) || hit(item.summary)) : compares;
-  const situationHits = query ? situations.filter((item) => hit(item.title) || hit(item.summary)) : situations;
-  const articleHits = query ? articles.filter((item) => hit(item.title) || hit(item.dek)) : articles;
+  const compareHits = query ? compares.filter((item) => hit(item.slug, item.title, item.summary)) : compares;
+  const situationHits = query ? situations.filter((item) => hit(item.slug, item.title, item.summary)) : situations;
+  const articleHits = query ? articles.filter((item) => hit(item.related.slug, item.title, item.dek)) : articles;
 
   return (
     <Shell title="검색">

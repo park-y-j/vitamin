@@ -1,0 +1,38 @@
+const aliases: Record<string, string> = {
+  "vitamin-a": "레티놀 베타카로틴 카로틴 비타민a 비타민에이 retinol",
+  "vitamin-c": "아스코르브산 비타민c 비타민씨 ascorbic",
+  "vitamin-d": "비타민d 비타민디 비타민d2 비타민d3 콜레칼시페롤 에르고칼시페롤 cholecalciferol ergocalciferol",
+  "vitamin-e": "토코페롤 토코트리에놀 비타민e 비타민이 tocopherol",
+  "vitamin-k": "비타민k 비타민케이 비타민k1 비타민k2 필로퀴논 메나퀴논 mk7 mk4 phylloquinone menaquinone",
+  thiamin: "비타민b1 티아민 티아민염산염 벤포티아민 thiamine",
+  riboflavin: "비타민b2 리보플라빈 riboflavin",
+  niacin: "비타민b3 니아신 나이아신 니코틴산 니코틴아미드 니코틴아마이드 나이아신 niacin nicotinic nicotinamide",
+  "pantothenic-acid": "비타민b5 판토텐산 판테틴 pantothenic",
+  "vitamin-b6": "비타민b6 피리독신 피리독살 p5p",
+  biotin: "비타민b7 비타민h 비오틴 biotin",
+  folate: "비타민b9 엽산 폴산 폴릭 메틸엽산 folic folate",
+  "vitamin-b12": "비타민b12 코발라민 시아노코발라민 메틸코발라민 cobalamin",
+  iron: "철분 헤모철",
+  calcium: "칼슘 탄산칼슘 구연산칼슘",
+  magnesium: "마그네슘 글리시네이트 구연산마그네슘 산화마그네슘",
+  zinc: "아연 피콜리네이트",
+  coq10: "코큐텐 코엔자임q10 유비퀴논 유비퀴놀 coq10",
+  "omega-3": "오메가3 피쉬오일 어유 피시오일 epa dha",
+  "milk-thistle": "밀크씨슬 밀크시슬 실리마린",
+  lutein: "루테인 지아잔틴",
+  probiotics: "유산균 프로바이오틱스",
+};
+
+export function compact(value: string) {
+  return value.toLowerCase().replace(/[^0-9a-z가-힣]+/gi, "");
+}
+
+export function aliasFor(slug: string) {
+  return aliases[slug] ?? "";
+}
+
+export function includesQuery(query: string, parts: Array<string | undefined>) {
+  const needle = compact(query);
+  if (!needle) return true;
+  return parts.some((part) => part && compact(part).includes(needle));
+}
