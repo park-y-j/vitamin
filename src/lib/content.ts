@@ -337,8 +337,8 @@ export const seedGuides: Guide[] = [
   {
     kind: "vitamin",
     slug: "niacin",
-    title: "니아신",
-    english: "Niacin",
+    title: "비타민 B3",
+    english: "Niacin · 니아신",
     summary: "나이아신 당량(mg NE)으로 봅니다. 성인 권장량은 남자 16 mg, 여자 14 mg NE입니다.",
     role: "수용성 · B3",
     benefits: [
@@ -402,8 +402,8 @@ export const seedGuides: Guide[] = [
   {
     kind: "vitamin",
     slug: "folate",
-    title: "엽산",
-    english: "Folate",
+    title: "비타민 B9",
+    english: "Folate · 엽산",
     summary: "세포 분열에 필요합니다. 성인 권장량은 400 μg DFE입니다. 보충제 상한 1,000 μg는 식품 엽산이 아닙니다.",
     role: "수용성 · DFE",
     benefits: [
@@ -434,8 +434,8 @@ export const seedGuides: Guide[] = [
   {
     kind: "vitamin",
     slug: "pantothenic-acid",
-    title: "판토텐산",
-    english: "Pantothenic acid",
+    title: "비타민 B5",
+    english: "Pantothenic acid · 판토텐산",
     summary: "코엔자임 A의 재료입니다. 성인 남녀 충분섭취량은 5 mg이고, 권장섭취량과 상한은 없습니다.",
     role: "수용성 · B5",
     benefits: [
@@ -465,8 +465,8 @@ export const seedGuides: Guide[] = [
   {
     kind: "vitamin",
     slug: "biotin",
-    title: "비오틴",
-    english: "Biotin",
+    title: "비타민 B7",
+    english: "Biotin · 비오틴",
     summary: "카르복실화 효소의 보조 인자입니다. 성인 남녀 충분섭취량은 30 μg이고 상한은 없습니다.",
     role: "수용성 · B7",
     benefits: [
@@ -1989,8 +1989,8 @@ export const seedIngredients: Ingredient[] = [
   },
   {
     slug: "niacin",
-    title: "니아신",
-    english: "Niacin",
+    title: "비타민 B3",
+    english: "Niacin · 니아신",
     category: "수용성 비타민",
     summary: "남자 16 mg NE, 여자 14 mg NE. 니코틴산 상한 35 mg, 니코틴아미드 상한 1,000 mg입니다.",
     mechanism: ["NAD·NADP의 재료입니다."],
@@ -2029,8 +2029,8 @@ export const seedIngredients: Ingredient[] = [
   },
   {
     slug: "folate",
-    title: "엽산",
-    english: "Folate",
+    title: "비타민 B9",
+    english: "Folate · 엽산",
     category: "수용성 비타민",
     summary: "성인 400 μg DFE. 보충제 엽산 상한은 1,000 μg입니다.",
     mechanism: ["DNA 합성의 탄소 전달에 필요합니다. B12와 같은 경로를 나눕니다."],
@@ -2048,8 +2048,8 @@ export const seedIngredients: Ingredient[] = [
   },
   {
     slug: "pantothenic-acid",
-    title: "판토텐산",
-    english: "Pantothenic acid",
+    title: "비타민 B5",
+    english: "Pantothenic acid · 판토텐산",
     category: "수용성 비타민",
     summary: "성인 충분섭취량 5 mg. 칼슘 판토테네이트 형태로 자주 들어갑니다.",
     mechanism: ["코엔자임 A와 아실 운반 단백의 구성 성분입니다."],
@@ -2067,8 +2067,8 @@ export const seedIngredients: Ingredient[] = [
   },
   {
     slug: "biotin",
-    title: "비오틴",
-    english: "Biotin",
+    title: "비타민 B7",
+    english: "Biotin · 비오틴",
     category: "수용성 비타민",
     summary: "성인 충분섭취량 30 μg. mg 단위 제품은 이 기준과 비교해 매우 높습니다.",
     mechanism: ["피루브산 카르복실라제 등 카르복실화 효소의 조효소입니다."],

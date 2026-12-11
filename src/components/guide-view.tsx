@@ -1,9 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { BookmarkButton, Byline, Card, SectionTitle, SourceNote, TrustNote } from "@/components/pieces";
 import { Shell } from "@/components/shell";
+import { articles } from "@/lib/articles";
 import { useLibrary } from "@/lib/catalog";
 import type { Guide, Product } from "@/lib/content";
 import { papersFor } from "@/lib/papers";
+import { vitaminFamily } from "@/lib/vitamin-groups";
 
 export function GuideView({ guide, products }: { guide: Guide; products: Product[] }) {
   const related = products.filter((product) => product.guideSlug === guide.slug);
@@ -11,6 +13,8 @@ export function GuideView({ guide, products }: { guide: Guide; products: Product
   const compare = compares.find((item) => item.slug === guide.slug);
   const relatedSituations = situations.filter((item) => item.links.some((link) => link.slug === guide.slug));
   const cited = papersFor(guide.slug);
+  const family = guide.kind === "vitamin" ? vitaminFamily(guide.slug) : null;
+  const relatedArticles = articles.filter((article) => article.related.slug === guide.slug);
 
   return (
     <Shell back title={guide.title}>
@@ -23,6 +27,28 @@ export function GuideView({ guide, products }: { guide: Guide; products: Product
       </div>
       <p className="mt-4 text-sm leading-relaxed text-muted">{guide.summary}</p>
       <Byline />
+      {family ? (
+        <section className="mt-4 rounded-3xl border border-line bg-surface p-4">
+          <p className="text-xs font-semibold text-green">{family.group.title}에 속합니다</p>
+          <p className="mt-1 text-sm leading-relaxed">{family.member.aka}</p>
+          {family.group.members.length > 1 ? (
+            <div className="mt-3 flex flex-wrap gap-2">
+              {family.group.members
+                .filter((member) => member.slug !== guide.slug)
+                .map((member) => (
+                  <Link
+                    key={member.slug}
+                    to="/vitamins/$slug"
+                    params={{ slug: member.slug }}
+                    className="rounded-full bg-leaf px-3 py-2 text-sm font-semibold text-green-deep"
+                  >
+                    {member.name}
+                  </Link>
+                ))}
+            </div>
+          ) : null}
+        </section>
+      ) : null}
       <p className="mt-2 text-xs leading-relaxed text-muted">일반 의학 정보입니다. 검사와 약을 대신하지 않습니다.</p>
       {guide.clinical ? <ClinicalBlock clinical={guide.clinical} /> : null}
 
@@ -128,6 +154,26 @@ export function GuideView({ guide, products }: { guide: Guide; products: Product
             형태·제품 비교
           </Link>
         ) : null}
+        {family?.member.extra?.map((item) => (
+          <Link
+            key={item.slug}
+            to={item.to}
+            params={{ slug: item.slug }}
+            className="grid h-12 place-items-center rounded-full border border-line bg-surface text-sm font-bold"
+          >
+            {item.label}
+          </Link>
+        ))}
+        {relatedArticles.map((article) => (
+          <Link
+            key={article.slug}
+            to="/articles/$slug"
+            params={{ slug: article.slug }}
+            className="grid h-12 place-items-center rounded-full border border-line bg-surface px-4 text-center text-sm font-bold"
+          >
+            대표 글 · {article.title}
+          </Link>
+        ))}
         {relatedSituations.map((item) => (
           <Link
             key={item.slug}
