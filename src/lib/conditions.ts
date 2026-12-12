@@ -2139,6 +2139,178 @@ export const conditions: Condition[] = [
     group: "심장",
     papers: [],
   },
+  {
+    slug: "lung-cancer",
+    title: "폐암",
+    english: "Lung cancer",
+    summary: "폐에서 생기는 암입니다. 담배가 가장 잘 알려진 이유이고, 피운 적이 없는 사람에게도 생깁니다.",
+    about: [
+      "기침이 오래가고, 피가 섞인 가래, 숨참, 체중 감소가 이야기됩니다. 초기에는 증상이 없을 수 있습니다.",
+      "흉부 사진과 조직 검사가 진료입니다. 비타민이 그 검사를 대신하지 않습니다.",
+    ],
+    checked: ["담배를 피우거나 피운 적이 있는지", "가래에 피가 있는지", "기침이 몇 주째인지"],
+    limit: [
+      "핀란드 남성 흡연자 29,133명, 50–69세에게 5–8년 줬습니다. 베타카로틴 20 mg을 받은 쪽은 폐암이 18% 더 많았습니다. 신뢰구간은 3–36%입니다. 새 폐암은 876건이었습니다.",
+      "비타민 E 50 mg은 폐암을 줄이지 못했습니다. 받지 않은 쪽과 비교해 발생 변화는 −2%였고, 구간은 −14에서 12%입니다.",
+      "음식 속 베타카로틴과, 흡연자에게 준 이 고용량은 다릅니다. 폐암 치료 연구도 아닙니다.",
+    ],
+    caution: ["피가 섞인 가래나 이유 없는 체중 감소는 비타민 A를 고르기 전에 진료입니다. 흡연자가 베타카로틴 고용량을 새로 시작하지 않습니다."],
+    links: [
+      { label: "비타민 A", to: "/vitamins/$slug", slug: "vitamin-a" },
+      { label: "비타민 E", to: "/vitamins/$slug", slug: "vitamin-e" },
+    ],
+    related: [
+      { slug: "copd", label: "만성폐쇄성폐질환" },
+      { slug: "pneumonia", label: "폐렴" },
+      { slug: "tuberculosis", label: "폐결핵" },
+    ],
+    group: "폐",
+    papers: [
+      {
+        pmid: "8127329",
+        source: "ATBC. N Engl J Med. 1994.",
+        finding: "남성 흡연자 29,133명. 베타카로틴 20 mg은 폐암 발생이 18% 늘었습니다. 비타민 E 50 mg은 줄이지 못했습니다.",
+      },
+    ],
+  },
+  {
+    slug: "tuberculosis",
+    title: "폐결핵",
+    english: "Pulmonary tuberculosis",
+    summary: "결핵균이 폐에 염증을 만드는 감염병입니다. 치료는 여러 항생제를 정해진 기간 먹는 것입니다.",
+    about: [
+      "2주 넘게 기침, 가래, 미열, 식은땀, 체중 감소가 같이 이야기됩니다.",
+      "공기를 통해 옮습니다. 약을 중간에 끊으면 내성이 생깁니다.",
+    ],
+    checked: ["기침 기간", "가래 검사와 흉부 사진", "같이 사는 사람"],
+    limit: [
+      "흡연자에게 베타카로틴을 준 폐암 연구를 결핵 치료로 옮기지 않습니다.",
+      "이 사이트에 비타민 D나 비타민 A로 결핵균이 사라진 시험은 없습니다.",
+    ],
+    caution: ["결핵 약을 영양제로 바꾸거나 며칠 쉬지 않습니다. 피가 섞인 가래는 진료입니다."],
+    links: [
+      { label: "비타민 D", to: "/vitamins/$slug", slug: "vitamin-d" },
+      { label: "폐암", to: "/conditions/$slug", slug: "lung-cancer" },
+    ],
+    related: [
+      { slug: "pneumonia", label: "폐렴" },
+      { slug: "lung-cancer", label: "폐암" },
+    ],
+    group: "폐",
+    papers: [],
+  },
+  {
+    slug: "pneumonia",
+    title: "폐렴",
+    english: "Pneumonia",
+    summary: "세균이나 바이러스 등으로 폐에 염증이 생겨 열이 나고 기침과 가래가 나오는 병입니다.",
+    about: [
+      "감기와 달리 열이 높고 숨이 차며 가래가 진해질 수 있습니다.",
+      "원인에 따라 항생제나 항바이러스제가 치료입니다. 영양으로 식히는 병이 아닙니다.",
+    ],
+    checked: ["열", "숨참", "나이가 많거나 면역이 떨어져 있는지"],
+    limit: [
+      "이 사이트에 비타민 C나 비타민 D로 폐렴이 치료된 시험은 올려 두지 않았습니다.",
+      "폐암의 베타카로틴 연구는 감염 치료가 아닙니다.",
+    ],
+    caution: ["숨이 차서 말이 끊기거나 입술이 파래지면 글을 읽지 않습니다."],
+    links: [
+      { label: "비타민 C", to: "/vitamins/$slug", slug: "vitamin-c" },
+      { label: "비타민 D", to: "/vitamins/$slug", slug: "vitamin-d" },
+    ],
+    related: [
+      { slug: "tuberculosis", label: "폐결핵" },
+      { slug: "copd", label: "만성폐쇄성폐질환" },
+      { slug: "asthma", label: "천식" },
+    ],
+    group: "폐",
+    papers: [],
+  },
+  {
+    slug: "copd",
+    title: "만성폐쇄성폐질환",
+    english: "COPD",
+    summary: "기도가 좁아져 숨이 자꾸 차는 병입니다. 담배와 관련이 많고, 폐기종과 만성 기관지염이 여기 들어갑니다.",
+    about: [
+      "기침과 가래가 오래가고, 계단에서 숨이 찹니다. 폐 기능 검사로 좁아진 정도를 봅니다.",
+      "들이마시는 약이 치료입니다. 담배를 끊는 것이 진행을 늦추는 쪽으로 확인된 일입니다.",
+    ],
+    checked: ["현재 흡연", "숨찬 정도", "이미 흡입제를 쓰는지"],
+    limit: [
+      "베타카로틴 20 mg은 흡연자 폐암을 18% 늘렸습니다. 숨찬 폐를 좋게 한 결과가 아닙니다.",
+      "이 사이트에 비타민으로 좁아진 기도가 넓어진 시험은 없습니다.",
+    ],
+    caution: ["입술이 파래지거나 말이 끊길 만큼 숨이 차면 영양 글을 보지 않습니다. 흡입제를 끊지 않습니다."],
+    links: [
+      { label: "비타민 A", to: "/vitamins/$slug", slug: "vitamin-a" },
+      { label: "폐암", to: "/conditions/$slug", slug: "lung-cancer" },
+    ],
+    related: [
+      { slug: "lung-cancer", label: "폐암" },
+      { slug: "asthma", label: "천식" },
+      { slug: "pneumonia", label: "폐렴" },
+    ],
+    group: "폐",
+    papers: [
+      {
+        pmid: "8127329",
+        source: "ATBC. N Engl J Med. 1994.",
+        finding: "흡연자 베타카로틴 20 mg은 폐암이 늘었습니다. 폐기종이나 기도가 넓어진 연구는 아닙니다.",
+      },
+    ],
+  },
+  {
+    slug: "asthma",
+    title: "천식",
+    english: "Asthma",
+    summary: "기도가 예민해 쌕쌕거리고 숨이 차는 병입니다. 알레르기와 찬 공기, 운동에 나빠지기도 합니다.",
+    about: [
+      "증상은 좋아졌다 나빠졌다 합니다. 만성폐쇄성폐질환처럼 담배로 점점 고정되는 좁아짐과는 다릅니다.",
+      "들이마시는 염증 약과 기관지를 여는 약이 치료입니다.",
+    ],
+    checked: ["밤에 깨는지", "알레르기", "흡입제를 쓰는지"],
+    limit: [
+      "이 사이트에 비타민 D나 마그네슘으로 천식 흡입제를 끊은 시험은 없습니다.",
+      "폐암의 베타카로틴 연구를 천식 예방으로 읽지 않습니다.",
+    ],
+    caution: ["말이 끊기고 숨이 안 쉬어지면 글을 읽지 않습니다. 증상이 없다고 염증 흡입제를 임의로 끊지 않습니다."],
+    links: [
+      { label: "비타민 D", to: "/vitamins/$slug", slug: "vitamin-d" },
+      { label: "마그네슘", to: "/minerals/$slug", slug: "magnesium" },
+    ],
+    related: [
+      { slug: "copd", label: "만성폐쇄성폐질환" },
+      { slug: "pneumonia", label: "폐렴" },
+    ],
+    group: "폐",
+    papers: [],
+  },
+  {
+    slug: "pneumothorax",
+    title: "기흉",
+    english: "Pneumothorax",
+    summary: "폐 밖으로 공기가 새어 폐가 쪼그라드는 병입니다. 갑작스러운 가슴 통증과 숨참으로 옵니다.",
+    about: [
+      "마르고 키가 큰 젊은 남성, 그리고 폐기종이 있는 사람에게 이야기됩니다.",
+      "공기를 빼는 처치가 필요할 수 있습니다. 영양으로 붙이는 병이 아닙니다.",
+    ],
+    checked: ["갑자기 시작됐는지", "한쪽 가슴인지", "폐기종이나 폐 질환이 있는지"],
+    limit: [
+      "이 사이트에 비타민으로 새는 공기를 막은 시험은 없습니다.",
+      "천식이나 폐렴의 기침과, 갑자기 찌르는 한쪽 통증은 다릅니다.",
+    ],
+    caution: ["갑자기 숨이 차고 가슴이 찌르면 글을 더 보지 않습니다."],
+    links: [
+      { label: "만성폐쇄성폐질환", to: "/conditions/$slug", slug: "copd" },
+    ],
+    related: [
+      { slug: "copd", label: "만성폐쇄성폐질환" },
+      { slug: "asthma", label: "천식" },
+      { slug: "pneumonia", label: "폐렴" },
+    ],
+    group: "폐",
+    papers: [],
+  },
 ];
 
 export function conditionBySlug(slug: string) {

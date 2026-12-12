@@ -4,12 +4,12 @@ import { conditions } from "@/lib/conditions";
 import { pageMeta } from "@/lib/meta";
 
 export const Route = createFileRoute("/conditions/")({
-  head: () => pageMeta("병", "혈관부터 간까지 부위별로 나누고, 영양 글이 치료를 대신하지 않는 지점까지 적었습니다.", "/conditions"),
+  head: () => pageMeta("병", "부위별로 나누고, 영양 글이 치료를 대신하지 않는 지점까지 적었습니다.", "/conditions"),
   component: ConditionList,
 });
 
 function ConditionList() {
-  const groups = ["혈관", "심장", "눈", "뇌", "손", "발", "뼈", "유방", "위장", "간", "머리카락", "목"];
+  const groups = ["혈관", "심장", "폐", "눈", "뇌", "손", "발", "뼈", "유방", "위장", "간", "머리카락", "목"];
   return (
     <Shell title="병">
       <h1 className="mt-4 text-2xl font-extrabold">병</h1>
