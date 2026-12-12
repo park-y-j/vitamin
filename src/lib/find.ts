@@ -29,6 +29,10 @@ const aliases: Record<string, string> = {
   pad: "말초동맥 다리동맥 파행",
   "venous-thrombosis": "정맥혈전 심부정맥 폐색전 혈전",
   "metabolic-syndrome": "대사증후군",
+  "blood-pressure": "고혈압 혈압",
+  "blood-sugar": "당뇨 당뇨병 혈당",
+  cholesterol: "고지혈증 콜레스테롤 이상지질혈증",
+  triglyceride: "고지혈증 중성지방",
   lutein: "루테인 지아잔틴",
   probiotics: "유산균 프로바이오틱스",
 };
