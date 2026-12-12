@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Bookmark, ChevronRight, ShieldCheck } from "lucide-react";
+import { Bookmark, ChevronRight, Search, ShieldCheck } from "lucide-react";
 import { site } from "@/lib/site";
 import { useCatalog } from "@/lib/catalog";
 
@@ -10,8 +10,11 @@ export function SearchField({ initial = "" }: { initial?: string }) {
         name="q"
         defaultValue={initial}
         placeholder="비타민, 영양소, 성분을 검색해보세요"
-        className="h-12 w-full rounded-full border border-line bg-surface pr-4 pl-5 text-sm text-ink outline-none placeholder:text-muted focus:border-green"
+        className="h-12 w-full rounded-full border-2 border-green bg-white pr-14 pl-5 text-sm text-ink shadow-sm outline-none placeholder:text-muted"
       />
+      <button type="submit" aria-label="검색" className="absolute top-1 right-1 flex size-10 items-center justify-center rounded-full bg-green text-white">
+        <Search className="size-5" />
+      </button>
     </form>
   );
 }
