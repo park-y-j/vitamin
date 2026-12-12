@@ -47,7 +47,7 @@ function Home() {
           <Category to="/products" icon={<ChartColumn className="size-6" />} tint="bg-mint text-green-deep" title="제품" body="성분별 라벨 분석" />
           <Category to="/compare" icon={<Scale className="size-6" />} tint="bg-leaf text-green" title="비교" body="나란히 보는 기준" />
           <Category to="/situations" icon={<Eye className="size-6" />} tint="bg-mint text-green-deep" title="상황" body="먼저 볼 것" />
-          <Category to="/conditions" icon={<HeartPulse className="size-6" />} tint="bg-leaf text-green" title="병" body="혈관과 눈" />
+          <Category to="/conditions" icon={<HeartPulse className="size-6" />} tint="bg-leaf text-green" title="병" body="혈관, 눈, 뇌" />
         </div>
       </section>
 

@@ -4,12 +4,12 @@ import { conditions } from "@/lib/conditions";
 import { pageMeta } from "@/lib/meta";
 
 export const Route = createFileRoute("/conditions/")({
-  head: () => pageMeta("병", "혈관과 눈의 병을 나누고, 영양 글이 치료를 대신하지 않는 지점까지 적었습니다.", "/conditions"),
+  head: () => pageMeta("병", "혈관, 눈, 뇌의 병을 나누고, 영양 글이 치료를 대신하지 않는 지점까지 적었습니다.", "/conditions"),
   component: ConditionList,
 });
 
 function ConditionList() {
-  const groups = ["혈관", "눈"];
+  const groups = ["혈관", "눈", "뇌"];
   return (
     <Shell title="병">
       <h1 className="mt-4 text-2xl font-extrabold">병</h1>
@@ -21,7 +21,7 @@ function ConditionList() {
           <h2 className="text-base font-bold">{group}</h2>
           <div className="mt-2 overflow-hidden rounded-3xl border border-line bg-surface px-4">
             {conditions
-              .filter((item) => item.group === group)
+              .filter((item) => item.group === group || item.also?.includes(group))
               .map((item) => (
                 <Link key={item.slug} to="/conditions/$slug" params={{ slug: item.slug }} className="block border-b border-line py-4 last:border-0">
                   <span className="block font-semibold">{item.title}</span>

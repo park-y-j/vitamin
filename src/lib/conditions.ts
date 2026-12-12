@@ -17,6 +17,7 @@ export type Condition = {
   related: { slug: string; label: string }[];
   papers: { pmid: string; source: string; finding: string }[];
   group: string;
+  also?: string[];
 };
 
 export const conditions: Condition[] = [
@@ -278,11 +279,13 @@ export const conditions: Condition[] = [
       { label: "비타민 상호작용", to: "/articles/$slug", slug: "vitamin-interactions" },
     ],
     related: [
+      { slug: "cerebral-infarct", label: "뇌경색" },
+      { slug: "brain-hemorrhage", label: "뇌출혈" },
+      { slug: "tia", label: "일과성 뇌허혈" },
       { slug: "hypertension", label: "고혈압" },
-      { slug: "heart-attack", label: "심근경색" },
-      { slug: "venous-thrombosis", label: "정맥혈전" },
     ],
     group: "혈관",
+    also: ["뇌"],
     papers: [
       {
         pmid: "26551272",
@@ -592,6 +595,220 @@ export const conditions: Condition[] = [
       { slug: "diabetic-retinopathy", label: "당뇨망막병증" },
     ],
     group: "눈",
+    papers: [],
+  },
+  {
+    slug: "cerebral-infarct",
+    title: "뇌경색",
+    english: "Ischemic stroke",
+    summary: "뇌 혈관이 막혀 그 부위의 뇌가 상하는 뇌졸중입니다. 피가 터진 뇌출혈과 약이 다릅니다.",
+    about: [
+      "피가 안 가서 생깁니다. 막힌 뒤를 영양제로 되돌린 연구는 아래에 없습니다.",
+      "가벼운 마비나 말이 잠깐 어눌한 경우와, 큰 혈관이 막힌 경우는 같은 치료가 아닙니다.",
+    ],
+    checked: ["증상이 시작된 시각", "피가 막힌 것인지 터진 것인지", "이미 아스피린이나 와파린을 먹는지"],
+    limit: [
+      "가벼운 뇌경색이거나 위험이 높은 일과성 뇌허혈인 4,881명입니다. 클로피도그렐과 아스피린을 같이 쓴 쪽은 90일에 큰 허혈 사건이 5.0%, 아스피린만 쓴 쪽은 6.5%였습니다. 위험비 0.75.",
+      "큰 출혈은 0.9% 대 0.4%, 위험비 2.32로 같이 쓴 쪽이 더 많았습니다. 모든 뇌경색에 두 약을 겹치라는 결과가 아닙니다.",
+    ],
+    caution: ["얼굴이 돌아가고, 팔에 힘이 없고, 말이 새면 글을 읽지 않습니다. 시작한 시각이 중요합니다."],
+    links: [
+      { label: "뇌졸중", to: "/conditions/$slug", slug: "stroke" },
+      { label: "비타민 K", to: "/vitamins/$slug", slug: "vitamin-k" },
+    ],
+    related: [
+      { slug: "stroke", label: "뇌졸중" },
+      { slug: "brain-hemorrhage", label: "뇌출혈" },
+      { slug: "tia", label: "일과성 뇌허혈" },
+    ],
+    group: "뇌",
+    papers: [
+      {
+        pmid: "29766750",
+        source: "POINT. N Engl J Med. 2018.",
+        finding: "가벼운 뇌경색 또는 고위험 일과성 뇌허혈 4,881명. 두 항혈소판제는 허혈 사건 5.0% 대 6.5%, 위험비 0.75. 큰 출혈은 0.9% 대 0.4%. 영양제 연구가 아닙니다.",
+      },
+    ],
+  },
+  {
+    slug: "brain-hemorrhage",
+    title: "뇌출혈",
+    english: "Intracerebral hemorrhage",
+    summary: "뇌 안에서 혈관이 터져 피가 고이는 병입니다. 피를 묽게 하는 약은 이 상황에서 해가 될 수 있습니다.",
+    about: [
+      "뇌졸중의 한쪽입니다. 막혀서 생기는 뇌경색과 반대로, 피를 멈추고 뇌 속 피를 다루는 진료가 먼저입니다.",
+      "혈압이 높은 경우가 많습니다. 혈압을 얼마나 빨리 낮출지는 약으로 본 연구입니다.",
+    ],
+    checked: ["피가 멈추는 약을 먹는지", "혈압", "증상이 시작된 시각"],
+    limit: [
+      "뇌출혈이 생긴 지 6시간 안인 사람입니다. 수축기 혈압을 1시간 안에 140 미만으로 낮춘 쪽은 90일에 사망이나 큰 장애가 52.0%, 180 미만을 목표로 한 쪽은 55.6%였습니다. 오즈비 0.87, P=0.06으로 미리 정한 기준은 넘지 못했습니다.",
+      "장애 점수를 줄 세운 추가 분석은 오즈비 0.87, P=0.04였습니다. 사망은 11.9% 대 12.0%로 거의 같았습니다. 영양제로 혈압을 낮춘 연구가 아닙니다.",
+    ],
+    caution: ["갑자기 심한 두통, 구토, 한쪽 마비가 있으면 혈압 영양제를 찾지 않습니다."],
+    links: [
+      { label: "고혈압", to: "/conditions/$slug", slug: "hypertension" },
+      { label: "뇌졸중", to: "/conditions/$slug", slug: "stroke" },
+    ],
+    related: [
+      { slug: "stroke", label: "뇌졸중" },
+      { slug: "cerebral-infarct", label: "뇌경색" },
+      { slug: "hypertension", label: "고혈압" },
+    ],
+    group: "뇌",
+    papers: [
+      {
+        pmid: "23713578",
+        source: "INTERACT2. N Engl J Med. 2013.",
+        finding: "자발성 뇌출혈 2,839명. 빠른 강하 대 가이드라인 강하. 90일 사망 또는 큰 장애 52.0% 대 55.6%, 오즈비 0.87(P=0.06). 영양제 연구가 아닙니다.",
+      },
+    ],
+  },
+  {
+    slug: "tia",
+    title: "일과성 뇌허혈",
+    english: "Transient ischemic attack",
+    summary: "뇌 혈류가 잠깐 막혀 증상이 생겼다가 없어지는 일입니다. 지나갔다고 끝이 아닙니다.",
+    about: [
+      "말이나 팔다리 힘이 잠시 이상했다가 돌아옵니다. 시간이 짧아도 곧 뇌경색이 올 수 있는 경고입니다.",
+      "미니 뇌졸중이라고 부르기도 합니다. 영양제로 경고를 넘기는 병이 아닙니다.",
+    ],
+    checked: ["증상이 얼마나 지속됐는지", "지금은 없어졌는지", "혈압과 기존 혈전약"],
+    limit: [
+      "POINT는 가벼운 뇌경색과 고위험 일과성 뇌허혈을 같이 넣었습니다. 항혈소판제 두 가지가 90일 허혈 사건을 5.0% 대 6.5%로 줄였고, 출혈은 늘었습니다.",
+      "증상이 사라진 뒤의 비타민 연구는 이 숫자가 아닙니다.",
+    ],
+    caution: ["증상이 사라졌어도 그날 진료를 봅니다. 다음 날을 기다리지 않습니다."],
+    links: [
+      { label: "뇌경색", to: "/conditions/$slug", slug: "cerebral-infarct" },
+      { label: "뇌졸중", to: "/conditions/$slug", slug: "stroke" },
+    ],
+    related: [
+      { slug: "cerebral-infarct", label: "뇌경색" },
+      { slug: "stroke", label: "뇌졸중" },
+      { slug: "brain-hemorrhage", label: "뇌출혈" },
+    ],
+    group: "뇌",
+    papers: [
+      {
+        pmid: "29766750",
+        source: "POINT. N Engl J Med. 2018.",
+        finding: "고위험 일과성 뇌허혈과 가벼운 뇌경색. 클로피도그렐과 아스피린은 허혈 사건을 줄였고, 큰 출혈은 0.9% 대 0.4%로 늘었습니다.",
+      },
+    ],
+  },
+  {
+    slug: "alzheimer",
+    title: "알츠하이머",
+    english: "Alzheimer disease",
+    summary: "기억이 점점 나빠지는 치매의 한 종류입니다. 아직 병이 없는 사람의 영양제 결과는 아닙니다.",
+    about: [
+      "최근 일을 잊고, 길을 잃고, 판단이 달라지는 경과로 이야기됩니다. 나이 들며 깜빡하는 것과 바로 같지는 않습니다.",
+      "진단은 진료와 검사입니다. 오메가3나 비타민을 미리 먹는 것으로 확정하거나 배제하지 않습니다.",
+    ],
+    checked: ["언제부터 일상 기능이 줄었는지", "이미 치매 약을 먹는지", "비타민 E를 고용량으로 겹치는지"],
+    limit: [
+      "이미 가벼운 또는 중간 알츠하이머이고, 인지 약을 먹는 613명입니다. 비타민 E 2,000 IU는 평균 2.27년 동안 일상 기능 점수가 가짜 약보다 3.15점 덜 떨어졌습니다. 1년 진행이 약 19% 늦어진 것으로 환산했고, 추적 기간으로는 약 6.2개월이었습니다.",
+      "메만틴만 쓴 쪽과, 비타민 E와 메만틴을 같이 쓴 쪽은 그 차이가 분명하지 않았습니다. 건강한 사람이 치매를 막은 연구가 아니고, 영양 권장량과도 다른 고용량입니다.",
+    ],
+    caution: ["비타민 E 2,000 IU는 상한보다 높습니다. 피가 잘 멈추지 않는 약을 먹는 사람에게 임의로 시작하지 않습니다."],
+    links: [
+      { label: "비타민 E", to: "/vitamins/$slug", slug: "vitamin-e" },
+      { label: "오메가3", to: "/functions/$slug", slug: "omega-3" },
+    ],
+    related: [
+      { slug: "parkinson", label: "파킨슨병" },
+      { slug: "stroke", label: "뇌졸중" },
+    ],
+    group: "뇌",
+    papers: [
+      {
+        pmid: "24381967",
+        source: "TEAM-AD. JAMA. 2014.",
+        finding: "가벼운·중간 알츠하이머 613명. 비타민 E 하루 2,000 IU는 일상 기능 저하가 3.15점 덜했습니다. 예방 시험이 아니고, 메만틴을 더한 쪽은 그 효과가 분명하지 않았습니다.",
+      },
+    ],
+  },
+  {
+    slug: "parkinson",
+    title: "파킨슨병",
+    english: "Parkinson disease",
+    summary: "손이 떨리고 움직임이 느려지는 병입니다. 도파민을 만드는 신경이 줄어듭니다.",
+    about: [
+      "안정할 때 떨림, 근육이 굳음, 걸음이 잘아지는 증상이 같이 이야기됩니다.",
+      "약은 레보도파를 비롯한 진료 약입니다. 비타민 E가 그 약을 늦춘다는 결과는 아닙니다.",
+    ],
+    checked: ["떨림이 쉬고 있을 때인지", "걸음과 표정이 변했는지", "이미 파킨슨 약을 먹는지"],
+    limit: [
+      "아직 레보도파가 필요 없던 초기 파킨슨병에서 비타민 E와 데프레닐을 나눠 봤습니다. 비타민 E는 장애가 와서 약이 필요해지는 시점을 늦추지 못했습니다.",
+      "알츠하이머에서 쓴 비타민 E 2,000 IU 결과를 파킨슨 예방으로 옮기지 않습니다.",
+    ],
+    caution: ["갑자기 쓰러지거나 삼킴이 어려우면 영양 용량을 조절할 상황이 아닙니다."],
+    links: [
+      { label: "비타민 E", to: "/vitamins/$slug", slug: "vitamin-e" },
+      { label: "알츠하이머", to: "/conditions/$slug", slug: "alzheimer" },
+    ],
+    related: [
+      { slug: "alzheimer", label: "알츠하이머" },
+      { slug: "stroke", label: "뇌졸중" },
+    ],
+    group: "뇌",
+    papers: [
+      {
+        pmid: "8417384",
+        source: "DATATOP. N Engl J Med. 1993.",
+        finding: "초기 파킨슨병에서 토코페롤과 데프레닐을 봤습니다. 비타민 E는 장애 진행을 늦추지 못했습니다. 데프레닐 결과와 같은 이야기가 아닙니다.",
+      },
+    ],
+  },
+  {
+    slug: "migraine",
+    title: "편두통",
+    english: "Migraine",
+    summary: "한쪽 머리가 아프고, 빛이나 소리에 예민해지거나 속이 메스꺼운 두통입니다. 긴장으로 묵직한 두통과는 다릅니다.",
+    about: [
+      "몇 시간에서 며칠 갑니다. 아플 때 먹는 약과, 자주 오기 전에 쓰는 예방은 다릅니다.",
+      "이 사이트에 편두통 약을 대신했다고 확인한 영양 시험은 올려 두지 않았습니다.",
+    ],
+    checked: ["한쪽인지, 속이 메스꺼운지", "한 달에 며칠이나 아픈지", "진통제를 얼마나 자주 먹는지"],
+    limit: [
+      "리보플라빈이나 마그네슘이 편두통 글에 나오더라도, 그 용량은 결핍을 막는 권장량과 다릅니다.",
+      "두통이 갑자기 벼락처럼 세거나, 말과 힘이 같이 빠지면 편두통으로 두고 기다리지 않습니다.",
+    ],
+    caution: ["진통제를 거의 매일 먹으면 두통이 오히려 늘 수 있습니다. 영양제로 그 약을 바꾸지 않습니다."],
+    links: [
+      { label: "마그네슘", to: "/minerals/$slug", slug: "magnesium" },
+      { label: "비타민 B2", to: "/vitamins/$slug", slug: "riboflavin" },
+    ],
+    related: [
+      { slug: "stroke", label: "뇌졸중" },
+      { slug: "meningitis", label: "뇌수막염" },
+    ],
+    group: "뇌",
+    papers: [],
+  },
+  {
+    slug: "meningitis",
+    title: "뇌수막염",
+    english: "Meningitis",
+    summary: "뇌와 척수를 감싼 막에 염증이 생기는 병입니다. 영양으로 보는 병이 아닙니다.",
+    about: [
+      "열, 심한 두통, 목이 앞으로 잘 안 꺾임이 같이 이야기됩니다. 세균성과 바이러스성은 속도가 다릅니다.",
+      "세균성은 시간이 짧습니다. 글을 읽고 영양제를 고를 병이 아닙니다.",
+    ],
+    checked: ["열과 목이 뻣뻣한지", "의식이 흐린지", "피부 반점이 있는지"],
+    limit: [
+      "이 사이트에 뇌수막염을 비타민으로 치료한 시험은 없습니다.",
+      "편두통 영양 이야기는 열이 없고 목이 뻣뻣하지 않은 반복 두통과 다릅니다.",
+    ],
+    caution: ["열과 심한 두통, 구토, 목이 안 꺾이면 바로 응급실입니다."],
+    links: [
+      { label: "편두통", to: "/conditions/$slug", slug: "migraine" },
+    ],
+    related: [
+      { slug: "migraine", label: "편두통" },
+      { slug: "stroke", label: "뇌졸중" },
+    ],
+    group: "뇌",
     papers: [],
   },
 ];
