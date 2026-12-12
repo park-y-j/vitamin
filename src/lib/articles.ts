@@ -3,12 +3,12 @@ export type Article = {
   title: string;
   dek: string;
   related: {
-    href: "/vitamins/$slug" | "/minerals/$slug" | "/functions/$slug";
+    href: "/vitamins/$slug" | "/minerals/$slug" | "/functions/$slug" | "/conditions/$slug";
     slug: string;
     label: string;
   };
   links?: {
-    href: "/vitamins/$slug" | "/minerals/$slug" | "/functions/$slug";
+    href: "/vitamins/$slug" | "/minerals/$slug" | "/functions/$slug" | "/conditions/$slug";
     slug: string;
     label: string;
   }[];
@@ -446,6 +446,95 @@ export const articles: Article[] = [
         pmid: "11124756",
         source: "Cook JD, Reddy MB. Am J Clin Nutr. 2001.",
         finding: "12명, 하루 식사. 비타민 C가 평균 51–247 mg이어도 철 흡수 평균은 기간 사이에 의미 있는 차이가 없었습니다.",
+      },
+    ],
+  },
+  {
+    slug: "heart-what-helps",
+    title: "심장병에는 뭐가 좋은가",
+    dek: "건강한 사람에게 비타민 D나 생선기름 1 g을 더 줘도 심장병은 줄지 않았습니다. 줄었다고 말할 수 있는 경우는 약도, 사람도 다릅니다.",
+    related: { href: "/conditions/$slug", slug: "heart-disease", label: "심장병 기준 글" },
+    links: [
+      { href: "/functions/$slug", slug: "omega-3", label: "오메가3 기준 글" },
+      { href: "/vitamins/$slug", slug: "vitamin-d", label: "비타민 D 기준 글" },
+      { href: "/conditions/$slug", slug: "coronary", label: "관상동맥질환" },
+      { href: "/conditions/$slug", slug: "atrial-fibrillation", label: "심방세동" },
+      { href: "/conditions/$slug", slug: "heart-failure", label: "심부전" },
+    ],
+    facts: [
+      { label: "비타민 D 2,000 IU", value: "심장병 안 줄음" },
+      { label: "생선기름 1 g", value: "주된 사건 안 줄음" },
+      { label: "정제 EPA 4 g", value: "특정 환자에서만 줄음" },
+      { label: "심방세동", value: "영양제가 아니라 항응고제" },
+    ],
+    sections: [
+      {
+        heading: "심장병은 한 가지가 아니다",
+        paragraphs: [
+          "심장병에 뭐가 좋으냐는 질문은 범위가 너무 넓습니다. 혈관이 좁아 가슴이 조이는 병, 심근경색, 숨이 차는 심부전, 맥박이 불규칙한 심방세동은 좋은 것이 다릅니다.",
+          "광고의 오메가3 한 통이 이 전부를 낫게 하지는 않습니다. 아래 숫자는 누구에게 무엇을 줬는지를 나눈 것입니다.",
+        ],
+      },
+      {
+        heading: "건강한 사람에게 더 줘도 줄지 않았다",
+        paragraphs: [
+          "아직 심장병이 없는 사람 25,871명에게 비타민 D를 하루 2,000 IU, 중간 5.3년 줬습니다. 심장마비, 뇌졸중, 심장병으로 숨진 경우를 합치면 396명 대 409명이었습니다. 위험비 0.97이라 줄었다고 말할 수 없습니다.",
+          "같은 사람들에게 생선기름 1 g도 줬습니다. 그 안에 EPA 460 mg, DHA 380 mg이 있었습니다. 심장 사건은 386명 대 419명, 위험비 0.92로 의미 있는 감소가 아니었습니다. 통 앞의 1,000 mg이 전부 EPA와 DHA라는 뜻도 아닙니다.",
+        ],
+      },
+      {
+        heading: "줄었다고 말할 수 있는 경우는 좁다",
+        paragraphs: [
+          "콜레스테롤약(스타틴)을 이미 먹는데도 중성지방이 135–499 mg/dL인 8,179명에게, 정제된 EPA만 하루 4 g을 중간 4.9년 줬습니다. 총 허혈 사건은 1,000명당 1년에 61건 대 89건, 비율 0.70이었습니다. 이 세는 방법은 처음 발표한 주된 결과와 다릅니다.",
+          "같은 고위험이라도 EPA와 DHA를 섞은 고용량은 사건이 12.0% 대 12.2%로 줄지 않았습니다. 위험비 0.99입니다. 중성지방 숫자가 내려도 심장 사건은 그대로일 수 있습니다. 생선기름 1 g과 정제 EPA 4 g을 같은 약으로 읽지 않습니다.",
+        ],
+      },
+      {
+        heading: "심방세동과 심부전은 영양 이야기가 아니다",
+        paragraphs: [
+          "심방세동은 피가 고여 뇌졸중이 생길 수 있습니다. 뇌졸중 위험이 있는 18,113명, 중앙 2년입니다. 와파린은 뇌졸중이나 색전이 1년에 1.69%였고, 다비가트란 150 mg을 하루 두 번 먹은 쪽은 1.11%였습니다. 상대위험 0.66입니다. 큰 출혈은 3.11% 대 3.36%로 비슷했습니다. 비타민이 이 약을 대신하지 않습니다.",
+          "와파린을 먹는 사람이 비타민 K를 갑자기 늘리거나 끊으면 약 효과가 흔들립니다. 심부전은 숨이 차고 물이 차는 병입니다. 이 사이트에 코엔자임 Q10이 그 약을 대신했다고 확인한 시험은 없습니다.",
+        ],
+      },
+    ],
+    forWhom: [
+      "심장병에 좋은 영양제를 찾기 전에, 내 병이 혈관인지 맥박인지 숨참인지 나누려는 사람",
+      "스타틴을 먹는데 중성지방이 높아, 정제 EPA 4 g 연구가 내 경우인지 보려는 사람",
+    ],
+    limit: [
+      "건강한 사람에게 준 비타민 D 2,000 IU와 생선기름 1 g은 심장병을 의미 있게 줄이지 못했습니다.",
+      "사건이 준 0.70은 정제 EPA 하루 4 g, 중성지방이 높고 스타틴을 먹는 사람입니다.",
+      "심방세동에서 뇌졸중이 준 약은 항응고제입니다. 오메가3 숫자가 아닙니다.",
+    ],
+    caution: [
+      "지금 가슴이 조이고 식은땀이 나거나 팔·턱으로 퍼지면 이 글을 읽지 마세요.",
+      "이미 먹는 심장약, 와파린, 항응고제를 영양제로 바꾸거나 끊지 마세요.",
+    ],
+    papers: [
+      {
+        pmid: "30415629",
+        source: "Manson JE 등. VITAL 비타민 D. N Engl J Med. 2019.",
+        finding: "비타민 D 하루 2,000 IU, 25,871명, 중간 5.3년. 심장·뇌졸중 합계는 위험비 0.97로 줄지 않았습니다.",
+      },
+      {
+        pmid: "30415637",
+        source: "Manson JE 등. VITAL 오메가3. N Engl J Med. 2019.",
+        finding: "생선기름 1 g(EPA 460 mg, DHA 380 mg). 주된 심장 사건은 위험비 0.92로 의미 있게 줄지 않았습니다.",
+      },
+      {
+        pmid: "30898607",
+        source: "Bhatt DL 등. REDUCE-IT. J Am Coll Cardiol. 2019.",
+        finding: "정제 EPA 하루 4 g, 8,179명. 총 허혈 사건은 1,000명당 1년에 61건 대 89건, 비율 0.70. 일반 생선기름 연구가 아닙니다.",
+      },
+      {
+        pmid: "33190147",
+        source: "STRENGTH. JAMA. 2020.",
+        finding: "EPA와 DHA가 함께 있는 고용량. 사건은 12.0% 대 12.2%, 위험비 0.99로 줄지 않았습니다.",
+      },
+      {
+        pmid: "19717844",
+        source: "Connolly SJ 등. RE-LY. N Engl J Med. 2009.",
+        finding: "심방세동 18,113명. 다비가트란 150 mg은 뇌졸중·색전 1.11% 대 와파린 1.69%, 상대위험 0.66. 영양제 연구가 아닙니다.",
       },
     ],
   },
