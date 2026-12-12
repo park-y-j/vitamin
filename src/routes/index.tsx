@@ -2,7 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChartColumn, ChevronRight, Eye, HeartPulse, Leaf, Scale, Shield, Sparkles } from "lucide-react";
 import { Shell } from "@/components/shell";
 import { SearchField, TrustNote } from "@/components/pieces";
-import { guidePath } from "@/lib/content";
 import { articles } from "@/lib/articles";
 import { useLibrary } from "@/lib/catalog";
 import { pageMeta } from "@/lib/meta";
@@ -158,34 +157,6 @@ function Home() {
                 <ChevronRight className="size-5 shrink-0 text-muted" />
               </Link>
             ))}
-        </div>
-      </section>
-
-      <section className="mt-8">
-        <div className="mb-2 flex items-end justify-between">
-          <h2 className="text-base font-bold">먼저 읽을 가이드</h2>
-          <Link to="/vitamins" className="text-sm font-semibold text-green">
-            전체
-          </Link>
-        </div>
-        <div className="overflow-hidden rounded-3xl border border-line bg-surface">
-          {["vitamin-d", "vitamin-c", "vitamin-b12", "magnesium"]
-            .map((slug) => guides.find((guide) => guide.slug === slug))
-            .filter((guide) => guide !== undefined)
-            .map((guide) => (
-            <Link
-              key={guide.slug}
-              to={guidePath(guide.kind)}
-              params={{ slug: guide.slug }}
-              className="flex items-center justify-between gap-3 border-b border-line px-4 py-4 last:border-0"
-            >
-              <span>
-                <span className="block font-semibold">{guide.title}</span>
-                <span className="mt-1 block text-sm text-muted">{guide.summary}</span>
-              </span>
-              <ChevronRight className="size-5 shrink-0 text-muted" />
-            </Link>
-          ))}
         </div>
       </section>
 
