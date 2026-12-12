@@ -3,12 +3,12 @@ export type Article = {
   title: string;
   dek: string;
   related: {
-    href: "/vitamins/$slug" | "/minerals/$slug" | "/functions/$slug" | "/conditions/$slug";
+    href: "/vitamins/$slug" | "/minerals/$slug" | "/functions/$slug" | "/conditions/$slug" | "/articles/$slug";
     slug: string;
     label: string;
   };
   links?: {
-    href: "/vitamins/$slug" | "/minerals/$slug" | "/functions/$slug" | "/conditions/$slug";
+    href: "/vitamins/$slug" | "/minerals/$slug" | "/functions/$slug" | "/conditions/$slug" | "/articles/$slug";
     slug: string;
     label: string;
   }[];
@@ -752,6 +752,73 @@ export const articles: Article[] = [
         pmid: "20427778",
         source: "Sanyal AJ 등. PIVENS. N Engl J Med. 2010.",
         finding: "당뇨가 없는 지방간염 247명. 비타민 E 800 IU는 조직 호전 43% 대 19%. 피오글리타존은 1차 기준을 넘지 못했습니다.",
+      },
+    ],
+  },
+  {
+    slug: "smoker-vitamin-a",
+    title: "담배를 피우는 사람이 비타민 A를 많이 먹으면 왜 안 되나",
+    dek: "담배를 피우는 남자에게 베타카로틴을 많이 줬더니 폐암이 줄지 않고 18% 더 많았습니다. 당근을 먹는 일과는 다릅니다.",
+    related: { href: "/vitamins/$slug", slug: "vitamin-a", label: "비타민 A 기준 글" },
+    links: [
+      { href: "/conditions/$slug", slug: "lung-cancer", label: "폐암" },
+      { href: "/vitamins/$slug", slug: "vitamin-e", label: "비타민 E 기준 글" },
+      { href: "/articles/$slug", slug: "vitamin-a-high-dose", label: "레티놀을 많이 먹으면 안 되는 이유" },
+    ],
+    facts: [
+      { label: "누구", value: "담배 피우는 남자 29,133명" },
+      { label: "준 것", value: "베타카로틴 하루 20 mg" },
+      { label: "기간", value: "5년에서 8년" },
+      { label: "결과", value: "폐암이 18% 더 많음" },
+    ],
+    sections: [
+      {
+        heading: "비타민 A는 한 가지가 아닙니다",
+        paragraphs: [
+          "비타민 A라고 적힌 것에는 두 가지가 있습니다. 하나는 레티놀입니다. 이미 비타민 A로 만들어진 것입니다. 다른 하나는 베타카로틴입니다. 당근에 들어 있고, 몸속에서 일부만 비타민 A가 됩니다.",
+          "이 글은 레티놀 계산이 아닙니다. 그 계산은 따로 있습니다. 여기서 말하는 것은, 담배를 피우는 사람에게 베타카로틴을 많이 주면 왜 안 되느냐입니다.",
+        ],
+      },
+      {
+        heading: "누구에게 얼마를 줬나",
+        paragraphs: [
+          "핀란드에서 담배를 피우는 남자 29,133명을 모았습니다. 나이는 50세에서 69세였습니다. 폐암을 막는지 보려고, 5년에서 8년 동안 네 가지 중 하나를 줬습니다.",
+          "베타카로틴 하루 20 mg, 비타민 E 하루 50 mg, 둘 다, 또는 빈 약입니다. 음식에 들어 있는 양이 아닙니다. 보충제로 매일 넣은 양입니다.",
+        ],
+      },
+      {
+        heading: "폐암이 줄지 않고 늘었습니다",
+        paragraphs: [
+          "그 사이 새로 폐암이 생긴 사람은 876명이었습니다. 비타민 E를 받은 쪽은 폐암이 줄지 않았습니다. 받지 않은 쪽과 견주면 2% 적었고, 그 차이는 우연히도 나올 수 있는 범위였습니다.",
+          "베타카로틴을 받은 쪽은 달랐습니다. 받지 않은 쪽보다 폐암이 18% 더 많았습니다. 이 차이는 3%에서 36% 사이로 볼 수 있었습니다. 막으려고 준 것인데 오히려 늘었습니다. 몸속에서 왜 그렇게 됐는지는 이 연구가 한 가지 이유로 확정하지 않았습니다.",
+        ],
+      },
+      {
+        heading: "당근을 먹지 말라는 뜻이 아닙니다",
+        paragraphs: [
+          "밥에 들어 있는 베타카로틴과, 담배 피우는 사람에게 매일 20 mg을 준 것은 다릅니다. 이 연구 때문에 당근을 끊을 필요는 없습니다.",
+          "이미 폐암인 사람을 치료한 연구도 아닙니다. 담배를 피우지 않는 사람에게 같은 일이 생긴다고 이 숫자로 말할 수도 없습니다. 폐암이라는 질병 설명은 폐암 글에 있습니다. 여기 숫자를 그 글과 다른 결과로 읽지 마세요.",
+        ],
+      },
+    ],
+    forWhom: [
+      "담배를 피우면서 비타민 A나 베타카로틴이 많이 든 제품을 사려는 사람",
+      "항산화라서 많이 먹을수록 좋은지 궁금한 사람",
+    ],
+    limit: [
+      "폐암이 18% 늘었다는 결과는 담배 피우는 남자, 베타카로틴 하루 20 mg입니다.",
+      "비타민 E 50 mg은 폐암을 줄이지 못했습니다.",
+      "레티놀을 매일 많이 먹는 문제와, 음식 속 당근은 이 연구와 다릅니다.",
+    ],
+    caution: [
+      "가래에 피가 섞이거나 이유 없이 살이 빠지면 비타민을 고르기 전에 병원에 가세요.",
+      "담배를 피우는 사람이 베타카로틴을 많이 넣은 제품을 새로 시작하지 마세요.",
+    ],
+    papers: [
+      {
+        pmid: "8127329",
+        source: "ATBC. N Engl J Med. 1994.",
+        finding: "담배 피우는 남자 29,133명. 베타카로틴 하루 20 mg은 폐암이 18% 더 많았습니다. 비타민 E 50 mg은 줄이지 못했습니다. 폐암 치료 연구는 아닙니다.",
       },
     ],
   },
