@@ -63,6 +63,7 @@ function ConditionPage() {
         </div>
       </section>
 
+      {item.papers.length > 0 ? (
       <section className="mt-8">
         <h2 className="text-lg font-bold">확인한 논문</h2>
         <ul className="mt-3 space-y-3">
@@ -77,6 +78,7 @@ function ConditionPage() {
           ))}
         </ul>
       </section>
+      ) : null}
 
       <Link to="/disclaimer" className="mt-6 block text-center text-sm font-semibold text-green">
         진료나 처방이 아닙니다

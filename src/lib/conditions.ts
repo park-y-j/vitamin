@@ -1,6 +1,6 @@
 export type ConditionLink = {
   label: string;
-  to: "/vitamins/$slug" | "/minerals/$slug" | "/functions/$slug" | "/compare/$slug" | "/articles/$slug";
+  to: "/vitamins/$slug" | "/minerals/$slug" | "/functions/$slug" | "/compare/$slug" | "/articles/$slug" | "/conditions/$slug";
   slug: string;
 };
 
@@ -16,6 +16,7 @@ export type Condition = {
   links: ConditionLink[];
   related: { slug: string; label: string }[];
   papers: { pmid: string; source: string; finding: string }[];
+  group: string;
 };
 
 export const conditions: Condition[] = [
@@ -48,6 +49,7 @@ export const conditions: Condition[] = [
       { slug: "dyslipidemia", label: "고지혈증" },
       { slug: "stroke", label: "뇌졸중" },
     ],
+    group: "혈관",
     papers: [
       {
         pmid: "26551272",
@@ -85,6 +87,7 @@ export const conditions: Condition[] = [
       { slug: "dyslipidemia", label: "고지혈증" },
       { slug: "metabolic-syndrome", label: "대사증후군" },
     ],
+    group: "혈관",
     papers: [
       {
         pmid: "31173679",
@@ -126,6 +129,7 @@ export const conditions: Condition[] = [
       { slug: "coronary", label: "관상동맥질환" },
       { slug: "diabetes", label: "당뇨병" },
     ],
+    group: "혈관",
     papers: [
       {
         pmid: "22085343",
@@ -169,6 +173,7 @@ export const conditions: Condition[] = [
       { slug: "coronary", label: "관상동맥질환" },
       { slug: "pad", label: "말초동맥질환" },
     ],
+    group: "혈관",
     papers: [
       {
         pmid: "22085343",
@@ -206,6 +211,7 @@ export const conditions: Condition[] = [
       { slug: "atherosclerosis", label: "동맥경화" },
       { slug: "dyslipidemia", label: "고지혈증" },
     ],
+    group: "혈관",
     papers: [
       {
         pmid: "30415637",
@@ -237,6 +243,7 @@ export const conditions: Condition[] = [
       { slug: "coronary", label: "관상동맥질환" },
       { slug: "stroke", label: "뇌졸중" },
     ],
+    group: "혈관",
     papers: [
       {
         pmid: "30415637",
@@ -275,6 +282,7 @@ export const conditions: Condition[] = [
       { slug: "heart-attack", label: "심근경색" },
       { slug: "venous-thrombosis", label: "정맥혈전" },
     ],
+    group: "혈관",
     papers: [
       {
         pmid: "26551272",
@@ -307,6 +315,7 @@ export const conditions: Condition[] = [
       { slug: "diabetes", label: "당뇨병" },
       { slug: "coronary", label: "관상동맥질환" },
     ],
+    group: "혈관",
     papers: [
       {
         pmid: "33190147",
@@ -339,6 +348,7 @@ export const conditions: Condition[] = [
       { slug: "stroke", label: "뇌졸중" },
       { slug: "heart-attack", label: "심근경색" },
     ],
+    group: "혈관",
     papers: [
       {
         pmid: "17110451",
@@ -376,6 +386,7 @@ export const conditions: Condition[] = [
       { slug: "diabetes", label: "당뇨병" },
       { slug: "dyslipidemia", label: "고지혈증" },
     ],
+    group: "혈관",
     papers: [
       {
         pmid: "30415637",
@@ -383,6 +394,205 @@ export const conditions: Condition[] = [
         finding: "대사증후군만 모아 본 연구가 아닙니다. 건강한 성인 어유 1 g은 1차 심혈관 사건을 의미 있게 줄이지 못했습니다.",
       },
     ],
+  },
+  {
+    slug: "cataract",
+    title: "백내장",
+    english: "Cataract",
+    summary: "눈 속 수정체가 흐려져 시야가 뿌옇게 되는 병입니다. 영양제가 이미 흐려진 수정체를 맑게 되돌리지는 않습니다.",
+    about: [
+      "나이가 들면서 생기는 경우가 많습니다. 당뇨, 스테로이드를 오래 쓴 경우, 눈을 다친 경우에도 이야기됩니다.",
+      "치료로 확인된 방법은 혼탁해진 수정체를 바꾸는 수술입니다.",
+    ],
+    checked: ["시력이 실제로 떨어졌는지", "당뇨가 있는지", "한쪽만 갑자기 나빠졌는지"],
+    limit: [
+      "황반변성 연구에 들어온 3,159명에게 루테인 10 mg과 지아잔틴 2 mg을 줘도, 백내장 수술로 가는 위험비는 0.96으로 전체에서는 차이가 없었습니다.",
+      "그 조합을 백내장 예방약처럼 모든 사람에게 옮기지 않습니다.",
+    ],
+    caution: ["한눈에 갑자기 번개나 커튼이 쳐지면 백내장 글이 아니라 망막 쪽을 바로 봅니다."],
+    links: [
+      { label: "루테인", to: "/functions/$slug", slug: "lutein" },
+      { label: "지아잔틴", to: "/functions/$slug", slug: "zeaxanthin" },
+    ],
+    related: [
+      { slug: "amd", label: "황반변성" },
+      { slug: "glaucoma", label: "녹내장" },
+      { slug: "diabetic-retinopathy", label: "당뇨망막병증" },
+    ],
+    group: "눈",
+    papers: [
+      {
+        pmid: "23645227",
+        source: "AREDS2 백내장. JAMA Ophthalmol. 2013.",
+        finding: "수정체가 있는 3,159명. 루테인 10 mg과 지아잔틴 2 mg. 백내장 수술 위험비 0.96(P=0.54). 식사로 이 색소가 가장 적었던 집단만 따로 보면 0.68이었습니다. 전체 결론은 수술이 줄지 않았다는 쪽입니다.",
+      },
+    ],
+  },
+  {
+    slug: "glaucoma",
+    title: "녹내장",
+    english: "Glaucoma",
+    summary: "시신경이 손상되고 시야가 좁아지는 병입니다. 안압이 높은 경우가 많지만, 안압이 정상이어도 생깁니다.",
+    about: [
+      "한번 죽은 시신경은 영양제로 되돌린다고 확인된 이야기가 아닙니다.",
+      "안약을 꾸준히 넣는 것이 연구에서 확인된 방법입니다. 먹는 비타민과 다른 약입니다.",
+    ],
+    checked: ["안압", "시야 검사", "이미 안약을 쓰는지"],
+    limit: [
+      "녹내장이 아직 없는 1,636명, 안압이 높은 사람입니다. 안압 안약을 쓴 쪽은 60개월에 녹내장이 4.4%, 지켜본 쪽은 9.5%였습니다. 위험비 0.40. 루테인이나 오메가3 시험이 아닙니다.",
+      "이미 시야가 좁아진 사람에게 이 숫자를 그대로 적용하지 않습니다.",
+    ],
+    caution: ["눈이 아프고 불빛 주위에 무지개가 보이거나 구역이 나면 글을 읽는 상황이 아닙니다."],
+    links: [
+      { label: "루테인", to: "/functions/$slug", slug: "lutein" },
+      { label: "오메가3", to: "/functions/$slug", slug: "omega-3" },
+    ],
+    related: [
+      { slug: "cataract", label: "백내장" },
+      { slug: "amd", label: "황반변성" },
+    ],
+    group: "눈",
+    papers: [
+      {
+        pmid: "12049574",
+        source: "OHTS. Arch Ophthalmol. 2002.",
+        finding: "안압이 높고 아직 녹내장 손상이 없는 1,636명. 안약으로 안압을 낮추자 60개월 녹내장이 4.4% 대 9.5%, 위험비 0.40이었습니다. 영양제 연구가 아닙니다.",
+      },
+    ],
+  },
+  {
+    slug: "amd",
+    title: "황반변성",
+    english: "Age-related macular degeneration",
+    summary: "망막 한가운데가 나빠져 중심 시야가 흐려지거나 휘어 보이는 병입니다. 나이 든 사람에서 이야기됩니다.",
+    about: [
+      "초기와 진행된 단계는 다릅니다. 드루젠이라는 침착이 있어도 바로 실명하는 병은 아닙니다.",
+      "AREDS 조합은 중간 이상인 사람에게 진행을 늦춘 연구입니다. 눈이 건강한 사람의 영양제가 아닙니다.",
+    ],
+    checked: ["중심이 휘어 보이는지", "흡연", "한쪽 눈만 진행됐는지"],
+    limit: [
+      "55–80세 3,640명. 비타민 C 500 mg, 비타민 E 400 IU, 베타카로틴 15 mg, 아연 80 mg, 구리 2 mg을 같이 준 쪽은 진행된 황반변성 오즈비 0.72였습니다. 위험이 낮은 눈은 5년 진행이 1.3%라 이 조합의 대상이 아니었습니다.",
+      "그 조합에 루테인 10 mg과 지아잔틴 2 mg, 또는 DHA 350 mg과 EPA 650 mg을 더해도 1차 분석에서는 진행이 더 줄지 않았습니다. 위험비 0.90과 0.97.",
+      "베타카로틴은 흡연자에서 폐암 이야기가 있어, 나중에 루테인과 지아잔틴으로 바꾼 조합이 이야기됩니다. 일반 종합비타민 한 알과 같은 양이 아닙니다.",
+    ],
+    caution: ["곧은 선이 휘거나 중심이 가려지면 영양제를 시작하기 전에 안과 검사가 먼저입니다."],
+    links: [
+      { label: "루테인", to: "/functions/$slug", slug: "lutein" },
+      { label: "지아잔틴", to: "/functions/$slug", slug: "zeaxanthin" },
+      { label: "비타민 C", to: "/vitamins/$slug", slug: "vitamin-c" },
+      { label: "비타민 E", to: "/vitamins/$slug", slug: "vitamin-e" },
+      { label: "아연", to: "/minerals/$slug", slug: "zinc" },
+      { label: "오메가3", to: "/functions/$slug", slug: "omega-3" },
+    ],
+    related: [
+      { slug: "cataract", label: "백내장" },
+      { slug: "diabetic-retinopathy", label: "당뇨망막병증" },
+    ],
+    group: "눈",
+    papers: [
+      {
+        pmid: "11594942",
+        source: "AREDS 8. Arch Ophthalmol. 2001.",
+        finding: "3,640명, 평균 6.3년. 항산화제와 아연을 같이 주면 진행된 황반변성 오즈비 0.72. 아연만 0.75, 항산화제만 0.80으로 같이 준 쪽만 기준을 넘었습니다. 흡연은 베타카로틴의 금기입니다.",
+      },
+      {
+        pmid: "23644932",
+        source: "AREDS2. JAMA. 2013.",
+        finding: "루테인 10 mg과 지아잔틴 2 mg을 더해도 진행 위험비 0.90. DHA 350 mg과 EPA 650 mg은 0.97. 1차 분석에서는 추가 효과가 없었습니다.",
+      },
+    ],
+  },
+  {
+    slug: "diabetic-retinopathy",
+    title: "당뇨망막병증",
+    english: "Diabetic retinopathy",
+    summary: "당뇨로 망막 혈관이 상하는 병입니다. 눈 영양제보다 혈당 치료가 연구된 쪽입니다.",
+    about: [
+      "초기에는 증상이 없을 수 있습니다. 진행되면 출혈, 부종, 시력 저하가 옵니다.",
+      "레이저, 안구 안 주사, 혈당 조절은 진료의 내용입니다. 루테인 용량으로 바꾸지 않습니다.",
+    ],
+    checked: ["당뇨 기간과 당화혈색소", "마지막 안저 검사", "혈압과 지질약"],
+    limit: [
+      "2형 당뇨에서 혈당을 더 세게 맞춘 쪽은 4년 뒤 망막 진행이 7.3%, 보통으로 맞춘 쪽은 10.4%였습니다. 오즈비 0.67. 영양제 시험이 아닙니다.",
+      "페노피브레이트라는 지질약은 6.5% 대 10.2%, 오즈비 0.60이었습니다. 혈압을 더 낮춘 쪽은 10.4% 대 8.8%로 차이가 없었습니다.",
+    ],
+    caution: ["당뇨가 있는데 눈앞에 먼지나 먹구름이 갑자기 생기면 검사 날짜를 기다리지 않습니다."],
+    links: [
+      { label: "당뇨병", to: "/conditions/$slug", slug: "diabetes" },
+      { label: "루테인", to: "/functions/$slug", slug: "lutein" },
+    ],
+    related: [
+      { slug: "diabetes", label: "당뇨병" },
+      { slug: "amd", label: "황반변성" },
+      { slug: "cataract", label: "백내장" },
+    ],
+    group: "눈",
+    papers: [
+      {
+        pmid: "20587587",
+        source: "ACCORD Eye. N Engl J Med. 2010.",
+        finding: "4년. 강화 혈당은 망막 진행 7.3% 대 10.4%, 오즈비 0.67. 페노피브레이트는 6.5% 대 10.2%, 오즈비 0.60. 강화 혈압은 차이가 없었습니다.",
+      },
+    ],
+  },
+  {
+    slug: "dry-eye",
+    title: "안구건조",
+    english: "Dry eye disease",
+    summary: "눈물이 부족하거나 빨리 말라 눈이 시리고 뻑뻑한 병입니다. 화면과 건조한 공기가 흔한 이유입니다.",
+    about: [
+      "인공눈물, 눈 깜빡임, 화면 시간, 안검 염증을 먼저 봅니다.",
+      "오메가3를 많이 먹여도 증상 점수가 가짜 약보다 더 내려가지 않은 시험이 있습니다.",
+    ],
+    checked: ["화면을 얼마나 보는지", "안약을 이미 쓰는지", "자가면역이나 약 때문인지"],
+    limit: [
+      "안구건조 환자에게 오메가3 3,000 mg을 12개월 줬습니다. 증상 점수는 13.9점 대 12.5점 내려갔고, 차이는 1.9점으로 의미 있지 않았습니다.",
+      "일반 어유 1 g을 이 3,000 mg과 같은 결과로 읽지 않습니다. 둘 다 치료를 대신하지는 않습니다.",
+    ],
+    caution: ["눈이 충혈되고 아프며 시력이 떨어지면 건조로만 두지 않습니다."],
+    links: [
+      { label: "오메가3", to: "/functions/$slug", slug: "omega-3" },
+      { label: "비타민 A", to: "/vitamins/$slug", slug: "vitamin-a" },
+    ],
+    related: [
+      { slug: "cataract", label: "백내장" },
+      { slug: "amd", label: "황반변성" },
+    ],
+    group: "눈",
+    papers: [
+      {
+        pmid: "29652551",
+        source: "DREAM. N Engl J Med. 2018.",
+        finding: "오메가3 3,000 mg 대 가짜 약, 12개월. 증상 점수 변화는 차이 1.9점(P=0.21). 염색 점수, 눈물막, 쉬르머 검사도 차이가 없었습니다.",
+      },
+    ],
+  },
+  {
+    slug: "retinal-detachment",
+    title: "망막박리",
+    english: "Retinal detachment",
+    summary: "망막이 눈 벽에서 떨어지는 병입니다. 영양으로 붙이는 병이 아닙니다.",
+    about: [
+      "날파리와 번쩍임이 늘고, 시야 한쪽에 커튼이 쳐지는 증상이 알려져 있습니다.",
+      "떨어진 망막은 수술이나 시술로 붙입니다. 시간이 지나면 시야가 남지 않을 수 있습니다.",
+    ],
+    checked: ["언제부터 커튼처럼 가렸는지", "고도근시인지", "백내장 수술 뒤인지"],
+    limit: [
+      "이 사이트에 망막을 다시 붙였다고 확인한 비타민 시험은 없습니다.",
+      "루테인과 오메가3 연구는 황반변성과 안구건조 쪽입니다. 박리 치료로 옮기지 않습니다.",
+    ],
+    caution: ["커튼, 번개, 갑작스러운 시야 소실은 글을 더 읽지 않고 바로 안과로 갑니다."],
+    links: [
+      { label: "루테인", to: "/functions/$slug", slug: "lutein" },
+      { label: "백내장 글", to: "/conditions/$slug", slug: "cataract" },
+    ],
+    related: [
+      { slug: "cataract", label: "백내장" },
+      { slug: "amd", label: "황반변성" },
+      { slug: "diabetic-retinopathy", label: "당뇨망막병증" },
+    ],
+    group: "눈",
+    papers: [],
   },
 ];
 
