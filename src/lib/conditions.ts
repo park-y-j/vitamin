@@ -1543,6 +1543,274 @@ export const conditions: Condition[] = [
     group: "유방",
     papers: [],
   },
+  {
+    slug: "gastric-cancer",
+    title: "위암",
+    english: "Gastric cancer",
+    summary: "위 점막의 세포가 비정상으로 자라는 병입니다. 헬리코박터 감염이 잘 알려진 이유입니다.",
+    about: [
+      "체중 감소, 검은 변, 음식을 삼킨 뒤의 불편이 이야기됩니다. 초기에는 증상이 없을 수 있습니다.",
+      "내시경으로 보고 조직으로 확인합니다. 프로바이오틱스가 그 검사를 대신하지 않습니다.",
+    ],
+    checked: ["대변이 검은지", "헬리코박터 치료 병력", "가족 중 위암"],
+    limit: [
+      "동아시아의 건강한 헬리코박터 양성 8,323명을 모은 검토입니다. 제균 치료는 위암 발생 상대위험 0.54, 위암 사망 0.61이었습니다. 한 명을 위암에서 지키려면 약 72명을 치료한 계산입니다.",
+      "모든 원인 사망은 줄지 않았습니다. 항생제 연구이지 프로바이오틱스나 비타민 D 연구가 아닙니다. 이미 위암인 사람의 치료 결과도 아닙니다.",
+    ],
+    caution: ["검은 변, 피를 토함, 급격한 체중 감소는 영양 글을 보지 않습니다."],
+    links: [
+      { label: "헬리코박터", to: "/conditions/$slug", slug: "pylori" },
+      { label: "프로바이오틱스", to: "/functions/$slug", slug: "probiotics" },
+      { label: "비타민 D", to: "/vitamins/$slug", slug: "vitamin-d" },
+    ],
+    related: [
+      { slug: "pylori", label: "헬리코박터" },
+      { slug: "peptic-ulcer", label: "위궤양" },
+      { slug: "colorectal-cancer", label: "대장암" },
+    ],
+    group: "위장",
+    papers: [
+      {
+        pmid: "32205420",
+        source: "Ford AC 등. Gut. 2020.",
+        finding: "건강한 감염자 8,323명. 제균은 위암 상대위험 0.54, 위암 사망 0.61. 모든 사망은 줄지 않았습니다. 동아시아 항생제 연구입니다.",
+      },
+    ],
+  },
+  {
+    slug: "pylori",
+    title: "헬리코박터",
+    english: "Helicobacter pylori",
+    summary: "위에 사는 세균입니다. 위염, 위궤양, 위암과 연결됩니다. 치료는 항생제입니다.",
+    about: [
+      "감염돼도 증상이 없을 수 있습니다. 검사와 치료는 진료에서 정합니다.",
+      "유산균으로 없애는 균이 아닙니다.",
+    ],
+    checked: ["궤양이나 위암 가족력", "이미 제균 약을 먹었는지", "진통소염제를 오래 먹는지"],
+    limit: [
+      "동아시아 연구 7개, 건강한 감염자 8,323명에서 제균은 나중 위암을 상대위험 0.54로 낮췄습니다. 위암 사망은 0.61, 모든 사망은 차이가 없었습니다.",
+      "위 종양을 이미 뗀 1,841명에서는 이후 위암 상대위험 0.49였습니다. 한 명을 지키려면 약 21명을 치료한 계산입니다. 프로바이오틱스 용량이 아닙니다.",
+    ],
+    caution: ["제균 약을 먹다 말고 유산균으로 바꾸지 않습니다. 검은 변이면 글을 멈추고 진료입니다."],
+    links: [
+      { label: "위암", to: "/conditions/$slug", slug: "gastric-cancer" },
+      { label: "프로바이오틱스", to: "/functions/$slug", slug: "probiotics" },
+    ],
+    related: [
+      { slug: "gastric-cancer", label: "위암" },
+      { slug: "peptic-ulcer", label: "위궤양" },
+      { slug: "gerd", label: "역류성 식도염" },
+    ],
+    group: "위장",
+    papers: [
+      {
+        pmid: "32205420",
+        source: "Ford AC 등. Gut. 2020.",
+        finding: "제균 치료의 위암 예방 검토. 건강인 상대위험 0.54, 종양을 뗀 사람 0.49. 동아시아 항생제 연구이고 모든 사망은 줄지 않았습니다.",
+      },
+    ],
+  },
+  {
+    slug: "peptic-ulcer",
+    title: "위궤양",
+    english: "Peptic ulcer",
+    summary: "위나 십이지장 점막이 깊게 파인 병입니다. 헬리코박터와 진통소염제가 흔한 이유입니다.",
+    about: [
+      "윗배가 아프고, 쓰리며, 심하면 피가 납니다. 속쓰림만으로 궤양이라고 단정하지 않습니다.",
+      "구멍을 내거나 출혈하면 응급입니다. 영양으로 메우는 병이 아닙니다.",
+    ],
+    checked: ["검은 변이나 피를 토했는지", "소염진통제", "헬리코박터 검사"],
+    limit: [
+      "위암을 줄인 제균 연구를 궤양 통증 영양제로 읽지 않습니다. 그 치료는 항생제입니다.",
+      "이 사이트에 프로바이오틱스로 파인 점막이 아물었다고 확인한 시험은 없습니다.",
+    ],
+    caution: ["갑자기 배가 판자처럼 딱딱해지거나 어지러우면 글을 읽지 않습니다."],
+    links: [
+      { label: "헬리코박터", to: "/conditions/$slug", slug: "pylori" },
+      { label: "프로바이오틱스", to: "/functions/$slug", slug: "probiotics" },
+    ],
+    related: [
+      { slug: "pylori", label: "헬리코박터" },
+      { slug: "gastric-cancer", label: "위암" },
+      { slug: "gerd", label: "역류성 식도염" },
+    ],
+    group: "위장",
+    papers: [],
+  },
+  {
+    slug: "colorectal-cancer",
+    title: "대장암",
+    english: "Colorectal cancer",
+    summary: "대장 점막에서 생기는 암입니다. 직장암과 묶어 부르는 경우가 많고, 검사는 내시경입니다.",
+    about: [
+      "대변에 피, 굵기 변화, 빈혈, 이유가 없는 체중 감소가 이야기됩니다.",
+      "용종을 찾아 떼는 검사가 예방으로 이야기됩니다. 비타민이 그 검사를 대신하지 않습니다.",
+    ],
+    checked: ["대변에 피가 있는지", "나이와 가족력", "마지막 내시경"],
+    limit: [
+      "25,871명에게 비타민 D 2,000 IU를 중앙 5.3년 줬습니다. 대장암은 1차 목표가 아니었고, 위험비는 1.09로 줄지 않았습니다.",
+      "이미 대장암인 사람의 치료 연구가 아닙니다. 직장만 따로 본 숫자도 아닙니다.",
+    ],
+    caution: ["대변이 검거나 선홍빛이 반복되면 유산균을 먹기 전에 진료입니다."],
+    links: [
+      { label: "비타민 D", to: "/vitamins/$slug", slug: "vitamin-d" },
+      { label: "프로바이오틱스", to: "/functions/$slug", slug: "probiotics" },
+      { label: "직장암", to: "/conditions/$slug", slug: "rectal-cancer" },
+    ],
+    related: [
+      { slug: "rectal-cancer", label: "직장암" },
+      { slug: "ulcerative-colitis", label: "궤양성 대장염" },
+      { slug: "ibs", label: "과민대장증후군" },
+    ],
+    group: "위장",
+    papers: [
+      {
+        pmid: "30415629",
+        source: "VITAL 비타민 D. N Engl J Med. 2019.",
+        finding: "비타민 D 2,000 IU. 대장암은 2차 결과였고 위험비 1.09. 줄었다고 볼 수 없었습니다. 검사 대신도, 치료도 아닙니다.",
+      },
+    ],
+  },
+  {
+    slug: "rectal-cancer",
+    title: "직장암",
+    english: "Rectal cancer",
+    summary: "곧장 항문 앞, 직장의 암입니다. 대장암에 포함해 말하기도 하지만 치료가 다를 수 있습니다.",
+    about: [
+      "대변에 피, 잔변감, 변이 가늘어짐이 이야기됩니다.",
+      "위치에 따라 수술 전에 방사선이나 항암이 이야기됩니다. 결장 쪽 암과 같은 순서가 아닙니다.",
+    ],
+    checked: ["피의 색", "변 굵기", "내시경에서 위치가 직장인지"],
+    limit: [
+      "비타민 D 연구의 대장암 위험비 1.09는 결장과 직장을 합친 2차 결과입니다. 직장만의 숫자가 아닙니다.",
+      "이 사이트에 프로바이오틱스로 직장암이 줄었다고 확인한 시험은 없습니다.",
+    ],
+    caution: ["배변 뒤에도 남은 느낌과 피가 있으면 과민대장으로 두고 기다리지 않습니다."],
+    links: [
+      { label: "대장암", to: "/conditions/$slug", slug: "colorectal-cancer" },
+      { label: "비타민 D", to: "/vitamins/$slug", slug: "vitamin-d" },
+    ],
+    related: [
+      { slug: "colorectal-cancer", label: "대장암" },
+      { slug: "ibs", label: "과민대장증후군" },
+    ],
+    group: "위장",
+    papers: [
+      {
+        pmid: "30415629",
+        source: "VITAL 비타민 D. N Engl J Med. 2019.",
+        finding: "대장암 위험비 1.09는 직장만 따로 본 값이 아닙니다. 비타민 D 2,000 IU가 직장암을 줄였다는 뜻으로 쓰지 않습니다.",
+      },
+    ],
+  },
+  {
+    slug: "small-intestine",
+    title: "소장",
+    english: "Small intestine",
+    summary: "위와 대장 사이에서 영양을 흡수하는 장기입니다. 여기에 생기는 암은 대장암보다 드뭅니다.",
+    about: [
+      "이유 없는 빈혈, 체중 감소, 장이 막히는 통증이 있으면 소장도 봅니다.",
+      "크론병은 소장에 자주 생깁니다. 그 병의 치료는 면역 약이지 흡수 비타민이 아닙니다.",
+    ],
+    checked: ["빈혈과 체중", "혈변인지 검은 변인지", "설사가 만성인지"],
+    limit: [
+      "대장암 비타민 D 숫자와 위암 제균 숫자를 소장에 옮기지 않습니다.",
+      "소장이 상하면 철분과 비타민 B12 흡수가 줄어 부족해질 수 있습니다. 그 부족을 채우는 일과, 소장 병을 고치는 일은 다릅니다.",
+    ],
+    caution: ["배가 불러 오르고 가스가 안 나오거나 변을 못 보면 막힘을 영양제로 두지 않습니다."],
+    links: [
+      { label: "철분", to: "/minerals/$slug", slug: "iron" },
+      { label: "비타민 B12", to: "/vitamins/$slug", slug: "vitamin-b12" },
+      { label: "대장암", to: "/conditions/$slug", slug: "colorectal-cancer" },
+    ],
+    related: [
+      { slug: "colorectal-cancer", label: "대장암" },
+      { slug: "gastric-cancer", label: "위암" },
+      { slug: "ulcerative-colitis", label: "궤양성 대장염" },
+    ],
+    group: "위장",
+    papers: [],
+  },
+  {
+    slug: "ibs",
+    title: "과민대장증후군",
+    english: "Irritable bowel syndrome",
+    summary: "검사에서 궤양이나 암이 없어도 배 통증과 배변 변화가 반복되는 상태입니다.",
+    about: [
+      "설사형, 변비형, 둘 다가 있습니다. 스트레스와 식사에 따라 변합니다.",
+      "피가 나오거나 밤에 깨서 설사를 하거나 체중이 줄면 이 이름으로만 두지 않습니다.",
+    ],
+    checked: ["피가 있는지", "체중 감소", "증상과 배변의 관계"],
+    limit: [
+      "이 사이트에 프로바이오틱스 한 제품으로 과민대장이 치료됐다고 확인한 시험은 올려 두지 않았습니다.",
+      "대장암과 궤양성 대장염 연구를 이 증상에 옮기지 않습니다.",
+    ],
+    caution: ["50세 이후 새로 생겼거나 대변에 피가 있으면 과민으로 단정하지 않습니다."],
+    links: [
+      { label: "프로바이오틱스", to: "/functions/$slug", slug: "probiotics" },
+      { label: "대장암", to: "/conditions/$slug", slug: "colorectal-cancer" },
+    ],
+    related: [
+      { slug: "ulcerative-colitis", label: "궤양성 대장염" },
+      { slug: "colorectal-cancer", label: "대장암" },
+    ],
+    group: "위장",
+    papers: [],
+  },
+  {
+    slug: "ulcerative-colitis",
+    title: "궤양성 대장염",
+    english: "Ulcerative colitis",
+    summary: "대장 점막에 염증과 궤양이 생기는 병입니다. 혈변과 급박한 설사가 반복됩니다.",
+    about: [
+      "직장에서 시작해 대장으로 이어질 수 있습니다. 과민대장증후군처럼 피가 없는 통증과는 다릅니다.",
+      "오래되면 대장암 위험이 이야기됩니다. 염증을 가라앉히는 약이 진료입니다.",
+    ],
+    checked: ["혈변의 횟수", "열", "이미 면역 약을 먹는지"],
+    limit: [
+      "이 사이트에 프로바이오틱스가 이 염증 약을 대신했다고 확인한 시험은 없습니다.",
+      "비타민 D가 건강한 사람의 대장암을 줄이지 못한 연구를, 이 병의 치료로 읽지 않습니다.",
+    ],
+    caution: ["하루에도 혈변이 많고 열이 나면 유산균을 기다리지 않습니다."],
+    links: [
+      { label: "프로바이오틱스", to: "/functions/$slug", slug: "probiotics" },
+      { label: "대장암", to: "/conditions/$slug", slug: "colorectal-cancer" },
+    ],
+    related: [
+      { slug: "ibs", label: "과민대장증후군" },
+      { slug: "rectal-cancer", label: "직장암" },
+      { slug: "colorectal-cancer", label: "대장암" },
+    ],
+    group: "위장",
+    papers: [],
+  },
+  {
+    slug: "gerd",
+    title: "역류성 식도염",
+    english: "Gastroesophageal reflux",
+    summary: "위산이 식도로 올라와 가슴이 쓰린 병입니다. 위궤양, 그리고 심장 통증과 다릅니다.",
+    about: [
+      "누우면 더하고, 신물이 올라옵니다. 오래되면 식도 점막을 내시경으로 봅니다.",
+      "가슴이 조이고 팔이나 턱으로 퍼지면 역류가 아니라 관상동맥질환 쪽입니다.",
+    ],
+    checked: ["신물이 올라오는지", "누우면 심해지는지", "진통소염제와 헬리코박터"],
+    limit: [
+      "이 사이트에 프로바이오틱스나 칼슘으로 위산 역류가 치료된 시험은 없습니다.",
+      "위암 제균 연구는 산이 올라오는 증상의 치료가 아닙니다.",
+    ],
+    caution: ["삼키기 어렵거나 체중이 줄면 속쓰림으로만 두지 않습니다. 식은땀과 함께 조이면 심장입니다."],
+    links: [
+      { label: "관상동맥질환", to: "/conditions/$slug", slug: "coronary" },
+      { label: "위궤양", to: "/conditions/$slug", slug: "peptic-ulcer" },
+    ],
+    related: [
+      { slug: "peptic-ulcer", label: "위궤양" },
+      { slug: "pylori", label: "헬리코박터" },
+      { slug: "coronary", label: "관상동맥질환" },
+    ],
+    group: "위장",
+    papers: [],
+  },
 ];
 
 export function conditionBySlug(slug: string) {
