@@ -70,7 +70,7 @@ function SituationPage() {
         </section>
       ) : null}
       <section className="mt-4 rounded-3xl bg-warn-bg p-4">
-        <h2 className="font-bold text-warn">이렇게 쓰지 않기</h2>
+        <h2 className="font-bold text-warn">이렇게 사용하지 마세요</h2>
         <ul className="mt-3 space-y-2">
           {item.avoid.map((line) => (
             <li key={line} className="text-sm leading-relaxed text-warn">

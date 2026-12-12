@@ -660,7 +660,7 @@ function SituationEditor({
       <h2 className="font-bold">{item.title} 수정</h2>
       <Area label="요약" value={summary} onChange={setSummary} />
       <Area label="먼저 확인" value={first} onChange={setFirst} />
-      <Area label="이렇게 쓰지 않기" value={avoid} onChange={setAvoid} />
+      <Area label="이렇게 사용하지 마세요" value={avoid} onChange={setAvoid} />
       <Actions custom={custom} onCancel={onCancel} onReset={onReset} />
     </form>
   );
