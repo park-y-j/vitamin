@@ -1061,6 +1061,318 @@ export const conditions: Condition[] = [
     group: "목",
     papers: [],
   },
+  {
+    slug: "carpal-tunnel",
+    title: "손목터널증후군",
+    english: "Carpal tunnel syndrome",
+    summary: "손목의 좁은 통로에서 신경이 눌려 엄지와 두 번째, 세 번째 손가락이 저린 병입니다.",
+    about: [
+      "밤에 저려 깨는 경우가 많습니다. 손을 털면 잠깐 나아지기도 합니다.",
+      "류마티스 관절염처럼 관절이 붓는 병과 다릅니다. 목에서 신경이 눌리는 경우도 감별합니다.",
+    ],
+    checked: ["어느 손가락이 저린지", "밤에 깨는지", "목을 젖히면 같은 증상이 있는지"],
+    limit: [
+      "비타민 B6로 이 눌림이 풀렸다고 확인한 시험은 이 사이트에 없습니다.",
+      "부목, 주사, 수술은 진료의 내용입니다. 영양 용량으로 바꾸지 않습니다.",
+    ],
+    caution: ["저림과 함께 손힘이 빠지고 근육이 꺼지면 글을 더 읽지 않습니다."],
+    links: [
+      { label: "비타민 B6", to: "/vitamins/$slug", slug: "vitamin-b6" },
+      { label: "류마티스 관절염", to: "/conditions/$slug", slug: "rheumatoid" },
+    ],
+    related: [
+      { slug: "trigger-finger", label: "방아쇠수지" },
+      { slug: "rheumatoid", label: "류마티스 관절염" },
+      { slug: "spinal-stenosis", label: "척추관협착" },
+    ],
+    group: "손",
+    papers: [],
+  },
+  {
+    slug: "trigger-finger",
+    title: "방아쇠수지",
+    english: "Trigger finger",
+    summary: "손가락 힘줄이 걸리는 병입니다. 굽히면 딱 소리와 함께 펴지지 않기도 합니다.",
+    about: [
+      "아침이나 손을 많이 쓴 뒤에 더합니다. 엄지와 네 번째 손가락에 흔히 이야기됩니다.",
+      "손목이 저린 손목터널증후군과는 다른 자리입니다.",
+    ],
+    checked: ["어느 손가락이 걸리는지", "당뇨가 있는지", "손을 반복해서 쓰는지"],
+    limit: [
+      "이 사이트에 글루코사민이나 비타민으로 힘줄 걸림이 없어졌다고 확인한 시험은 없습니다.",
+      "국소 주사와 힘줄 통로를 여는 처치는 진료입니다.",
+    ],
+    caution: ["손가락이 완전히 펴지지 않은 채로 남으면 영양제를 기다리지 않습니다."],
+    links: [
+      { label: "글루코사민", to: "/functions/$slug", slug: "glucosamine" },
+    ],
+    related: [
+      { slug: "carpal-tunnel", label: "손목터널증후군" },
+      { slug: "osteoarthritis", label: "골관절염" },
+    ],
+    group: "손",
+    papers: [],
+  },
+  {
+    slug: "gout",
+    title: "통풍",
+    english: "Gout",
+    summary: "요산 결정이 관절에 쌓여 갑자기 빨갛게 붓고 아픈 병입니다. 엄지발가락에 오는 경우가 많습니다.",
+    about: [
+      "밤에 시작되어 이불만 스쳐도 아플 수 있습니다. 한 관절이 뜨겁고 부으면 통풍을 생각합니다.",
+      "아픈 며칠만의 병으로 끝나지 않습니다. 피 속 요산이 높으면 다시 옵니다.",
+    ],
+    checked: ["어느 관절인지", "요산 수치", "이뇨제나 술을 자주 쓰는지"],
+    limit: [
+      "비타민 C나 체리로 요산 약을 대신했다고 확인한 시험은 이 사이트에 없습니다.",
+      "요산을 낮추는 약은 급성으로 부은 날을 넘긴 뒤의 진료입니다. 영양 용량과 다릅니다.",
+    ],
+    caution: ["열이 나고 관절이 급히 붓면 통풍으로만 단정하지 않습니다. 세균 감염과 구분해야 합니다."],
+    links: [
+      { label: "비타민 C", to: "/vitamins/$slug", slug: "vitamin-c" },
+    ],
+    related: [
+      { slug: "osteoarthritis", label: "골관절염" },
+      { slug: "diabetic-foot", label: "당뇨발" },
+    ],
+    group: "발",
+    papers: [],
+  },
+  {
+    slug: "plantar-fasciitis",
+    title: "족저근막염",
+    english: "Plantar fasciitis",
+    summary: "발바닥 뒤꿈치 안쪽이 아픈 병입니다. 아침에 첫발을 디딜 때 심한 경우가 많습니다.",
+    about: [
+      "발바닥을 받치는 막이 반복해서 당겨져 생깁니다. 뼈가 부러진 것과는 다릅니다.",
+      "스트레칭, 신발, 체중이 먼저 이야기됩니다.",
+    ],
+    checked: ["아침 첫 걸음인지", "뒤꿈치 안쪽인지", "최근에 많이 걸었는지"],
+    limit: [
+      "칼슘이나 비타민 D를 먹어 이 통증이 줄었다고 확인한 시험은 이 사이트에 없습니다.",
+      "골다공증의 뼈 연구와 발바닥 통증을 같은 결과로 읽지 않습니다.",
+    ],
+    caution: ["붓고 뜨겁거나 열이 있으면 족저근막염으로 두고 기다리지 않습니다."],
+    links: [
+      { label: "칼슘", to: "/minerals/$slug", slug: "calcium" },
+      { label: "비타민 D", to: "/vitamins/$slug", slug: "vitamin-d" },
+    ],
+    related: [
+      { slug: "bunion", label: "무지외반증" },
+      { slug: "osteoporosis", label: "골다공증" },
+    ],
+    group: "발",
+    papers: [],
+  },
+  {
+    slug: "bunion",
+    title: "무지외반증",
+    english: "Hallux valgus",
+    summary: "엄지발가락이 바깥으로 휘고, 뿌리 관절이 튀어나오는 변형입니다. 건막류라고도 부릅니다.",
+    about: [
+      "좁은 신발이 악화시킬 수 있습니다. 뼈의 방향이 바뀐 상태라 영양으로 각도가 돌아가지 않습니다.",
+      "아프지 않으면 바로 수술하지 않는 경우도 있습니다. 통증과 신발이 기준입니다.",
+    ],
+    checked: ["신발을 신으면 아픈지", "엄지가 둘째 발가락 아래로 들어가는지", "관절염이 같이 있는지"],
+    limit: [
+      "칼슘을 더 먹어 휜 각도가 줄었다는 시험은 이 사이트에 없습니다.",
+      "골관절염 무릎 연구도 이 변형의 치료가 아닙니다.",
+    ],
+    caution: ["튀어나온 곳이 빨갛게 붓고 열이 나면 변형만의 문제로 두지 않습니다."],
+    links: [
+      { label: "칼슘", to: "/minerals/$slug", slug: "calcium" },
+    ],
+    related: [
+      { slug: "osteoarthritis", label: "골관절염" },
+      { slug: "plantar-fasciitis", label: "족저근막염" },
+    ],
+    group: "발",
+    papers: [],
+  },
+  {
+    slug: "diabetic-foot",
+    title: "당뇨발",
+    english: "Diabetic foot",
+    summary: "당뇨병으로 감각이 둔해지고 상처가 잘 낫지 않아 발에 문제가 생기는 상태입니다.",
+    about: [
+      "뜨거운 물이나 작은 상처를 못 느낄 수 있습니다. 감염이 뼈까지 가면 큰 치료가 됩니다.",
+      "혈당과 상처 관리가 먼저입니다. 발에 바르는 영양 이야기가 아닙니다.",
+    ],
+    checked: ["발의 감각", "상처가 며칠째인지", "열과 붉은 줄"],
+    limit: [
+      "비타민 D나 오메가3의 다른 연구를 당뇨 발 상처가 나은 결과로 옮기지 않습니다.",
+      "당뇨병 글의 혈당 연구가 발 상처 치료 용량은 아닙니다.",
+    ],
+    caution: ["발가죽이 검게 변하거나 고름과 열이 있으면 그날 진료입니다."],
+    links: [
+      { label: "당뇨병", to: "/conditions/$slug", slug: "diabetes" },
+      { label: "비타민 D", to: "/vitamins/$slug", slug: "vitamin-d" },
+    ],
+    related: [
+      { slug: "diabetes", label: "당뇨병" },
+      { slug: "gout", label: "통풍" },
+      { slug: "plantar-fasciitis", label: "족저근막염" },
+    ],
+    group: "발",
+    papers: [],
+  },
+  {
+    slug: "osteoporosis",
+    title: "골다공증",
+    english: "Osteoporosis",
+    summary: "뼈의 양이 줄어 작은 충격에도 부러지기 쉬운 상태입니다. 허리와 고관절, 손목이 흔한 자리입니다.",
+    about: [
+      "골밀도 검사로 이야기합니다. 아프기 전에 이미 진행된 경우가 있습니다.",
+      "넘어지지 않는 것, 기존 골절, 스테로이드를 오래 쓴 적이 있는지가 같이 봅니다.",
+    ],
+    checked: ["이미 부러진 적이 있는지", "골밀도", "칼슘과 비타민 D를 얼마나 먹는지"],
+    limit: [
+      "폐경 여성 36,282명에게 칼슘 1,000 mg과 비타민 D 400 IU를 평균 7년 줬습니다. 고관절 골밀도는 1.06% 높았지만, 고관절 골절 위험비는 0.88로 의미 있게 줄지 않았습니다. 척추 골절은 0.90, 전체 골절은 0.96이었습니다.",
+      "콩팥 돌은 위험비 1.17로 늘었습니다. 약을 잘 먹은 사람만 따로 보면 고관절 골절 위험비가 0.71이었지만, 그것은 전체를 배정한 결과가 아닙니다.",
+      "비타민 K는 응고와 뼈에 같이 이야기됩니다. 이 골절 숫자와 같은 시험이 아닙니다.",
+    ],
+    caution: ["허리 통증이 갑자기 생기고 키가 줄면 압박 골절을 영양제로 넘기지 않습니다."],
+    links: [
+      { label: "칼슘", to: "/minerals/$slug", slug: "calcium" },
+      { label: "비타민 D", to: "/vitamins/$slug", slug: "vitamin-d" },
+      { label: "비타민 K", to: "/vitamins/$slug", slug: "vitamin-k" },
+      { label: "마그네슘", to: "/minerals/$slug", slug: "magnesium" },
+    ],
+    related: [
+      { slug: "lumbar-disc", label: "허리 디스크" },
+      { slug: "osteoarthritis", label: "골관절염" },
+    ],
+    group: "뼈",
+    papers: [
+      {
+        pmid: "16481635",
+        source: "WHI. N Engl J Med. 2006.",
+        finding: "폐경 여성 36,282명. 칼슘 1,000 mg과 비타민 D 400 IU, 평균 7년. 고관절 골절 위험비 0.88로 의미 있지 않았고, 콩팥 돌은 1.17로 늘었습니다.",
+      },
+    ],
+  },
+  {
+    slug: "rheumatoid",
+    title: "류마티스 관절염",
+    english: "Rheumatoid arthritis",
+    summary: "면역이 관절을 공격해 손의 작은 관절이 붓고, 아침에 뻣뻣한 병입니다. 나이 들며 닳는 관절염과 다릅니다.",
+    about: [
+      "양쪽 손목과 손가락이 같이 아픈 경우가 많습니다. 일찍 관절이 상할 수 있습니다.",
+      "항류마티스 약이 치료를 늦추지 않게 하는 쪽입니다. 글루코사민이 그 약이 아닙니다.",
+    ],
+    checked: ["아침 뻣뻣함이 한 시간을 넘는지", "양쪽 손인지", "이미 면역 약을 먹는지"],
+    limit: [
+      "글루코사민 1,500 mg 연구는 무릎 골관절염입니다. 류마티스에 그 통증 숫자를 옮기지 않습니다.",
+      "오메가3의 심혈관 연구도 관절이 덜 망가진 결과가 아닙니다.",
+    ],
+    caution: ["열이 나고 관절이 갑자기 하나 뜨겁게 붓면 류마티스만으로 두지 않습니다."],
+    links: [
+      { label: "오메가3", to: "/functions/$slug", slug: "omega-3" },
+      { label: "글루코사민", to: "/functions/$slug", slug: "glucosamine" },
+    ],
+    related: [
+      { slug: "osteoarthritis", label: "골관절염" },
+      { slug: "carpal-tunnel", label: "손목터널증후군" },
+      { slug: "gout", label: "통풍" },
+    ],
+    group: "뼈",
+    also: ["손"],
+    papers: [],
+  },
+  {
+    slug: "lumbar-disc",
+    title: "허리 디스크",
+    english: "Lumbar disc herniation",
+    summary: "허리 디스크가 밀려 나와 다리로 가는 신경을 누르는 병입니다. 허리가 아니라 다리로 통증이 내려가기도 합니다.",
+    about: [
+      "앉아 있으면 더하고, 기침에 다리 통증이 쏘이면 신경이 눌린 쪽을 생각합니다.",
+      "대부분의 통증은 수술 없이도 시간이 지나며 줄어드는 경우가 있습니다. 누구나 그렇다는 뜻은 아닙니다.",
+    ],
+    checked: ["통증이 다리 어디까지인지", "발목이 위로 젖혀지는지", "대소변 느낌이 변했는지"],
+    limit: [
+      "다리가 아픈 디스크 환자 501명입니다. 수술과 수술 아닌 치료 모두 2년간 많이 좋아졌습니다. 미리 정한 결과의 차이는 작아서 의미 있지 않았습니다.",
+      "양쪽에서 치료를 바꾼 사람이 많아, 이 결과만으로 수술이 낫다거나 같다고 결론내지 못했습니다. 칼슘이나 글루코사민 시험이 아닙니다.",
+    ],
+    caution: ["다리 힘이 빠지거나 대소변이 새면 디스크 글을 읽지 않습니다."],
+    links: [
+      { label: "칼슘", to: "/minerals/$slug", slug: "calcium" },
+      { label: "글루코사민", to: "/functions/$slug", slug: "glucosamine" },
+    ],
+    related: [
+      { slug: "spinal-stenosis", label: "척추관협착" },
+      { slug: "osteoporosis", label: "골다공증" },
+    ],
+    group: "뼈",
+    papers: [
+      {
+        pmid: "17119140",
+        source: "SPORT. JAMA. 2006.",
+        finding: "허리 디스크 501명. 수술과 비수술 모두 2년간 좋아졌고, 1차 결과 차이는 의미 있지 않았습니다. 치료를 바꾼 사람이 많아 우열을 단정하지 못했습니다.",
+      },
+    ],
+  },
+  {
+    slug: "spinal-stenosis",
+    title: "척추관협착",
+    english: "Spinal stenosis",
+    summary: "척추 안의 통로가 좁아져 걸으면 다리가 아프고, 허리를 굽히면 덜한 병입니다.",
+    about: [
+      "허리를 펴고 오래 걸으면 종아리가 저리고, 카트를 잡거나 앉으면 나아지는 양상으로 이야기됩니다.",
+      "디스크가 갑자기 밀려 나온 허리 디스크와는 나이와 경과가 다릅니다.",
+    ],
+    checked: ["걸을 수 있는 거리", "허리를 숙이면 덜한지", "발의 감각과 힘"],
+    limit: [
+      "이 사이트에 비타민 D나 글루코사민으로 좁아진 통로가 넓어졌다고 확인한 시험은 없습니다.",
+      "허리 디스크 수술 연구를 협착의 결과로 읽지 않습니다.",
+    ],
+    caution: ["갑자기 양쪽 다리 힘이 빠지거나 대소변이 안 나오면 바로 진료입니다."],
+    links: [
+      { label: "비타민 D", to: "/vitamins/$slug", slug: "vitamin-d" },
+      { label: "허리 디스크", to: "/conditions/$slug", slug: "lumbar-disc" },
+    ],
+    related: [
+      { slug: "lumbar-disc", label: "허리 디스크" },
+      { slug: "osteoporosis", label: "골다공증" },
+    ],
+    group: "뼈",
+    papers: [],
+  },
+  {
+    slug: "osteoarthritis",
+    title: "골관절염",
+    english: "Osteoarthritis",
+    summary: "연골이 닳아 관절이 아프고 뻣뻣한 병입니다. 무릎, 손가락, 고관절에 많습니다. 류마티스 관절염과는 다릅니다.",
+    about: [
+      "아침에 뻣뻣함이 보통 한 시간을 넘지 않습니다. 많이 쓰면 더 아픕니다.",
+      "연골이 영양제로 다시 자랐다고 확인된 이야기는 아닙니다.",
+    ],
+    checked: ["어느 관절인지", "붓기가 뜨거운지", "류마티스처럼 양쪽 작은 관절이 동시에 아픈지"],
+    limit: [
+      "무릎이 아픈 1,583명에게 24주 줬습니다. 통증이 20% 이상 준 사람은 가짜 약 60.1%였습니다. 글루코사민 1,500 mg은 3.9%포인트, 콘드로이틴 1,200 mg은 5.3%포인트, 둘을 같이 준 쪽은 6.5%포인트 더 많았지만 의미 있지 않았습니다.",
+      "세레콕시브 200 mg은 10.0%포인트 많아 의미 있었습니다. 통증이 중등도 이상이었던 354명만 보면 병용은 79.2% 대 54.3%로 차이가 났습니다. 이것은 전체를 본 1차 결과가 아니라, 나중에 나눠 본 분석입니다.",
+      "손가락 관절과 무지외반증에 이 무릎 숫자를 그대로 쓰지 않습니다.",
+    ],
+    caution: ["한 관절이 갑자기 빨갛고 뜨거우면 골관절염으로 진통제만 먹지 않습니다."],
+    links: [
+      { label: "글루코사민", to: "/functions/$slug", slug: "glucosamine" },
+      { label: "콘드로이틴", to: "/functions/$slug", slug: "chondroitin" },
+      { label: "MSM", to: "/functions/$slug", slug: "msm" },
+    ],
+    related: [
+      { slug: "rheumatoid", label: "류마티스 관절염" },
+      { slug: "gout", label: "통풍" },
+      { slug: "osteoporosis", label: "골다공증" },
+    ],
+    group: "뼈",
+    also: ["손"],
+    papers: [
+      {
+        pmid: "16495392",
+        source: "GAIT. N Engl J Med. 2006.",
+        finding: "무릎 골관절염 1,583명, 24주. 글루코사민, 콘드로이틴, 병용 모두 전체에서는 가짜 약보다 의미 있게 낫지 않았습니다. 중등도 이상 통증의 병용 차이는 나눠 본 분석입니다.",
+      },
+    ],
+  },
 ];
 
 export function conditionBySlug(slug: string) {

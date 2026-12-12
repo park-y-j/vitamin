@@ -109,6 +109,7 @@ function Block({ title, items, warn, self }: { title: string; items: string[]; w
 const jumps: { label: string; href: string }[] = [
   { label: "코엔자임 Q10", href: "/functions/coq10" },
   { label: "비타민 B12", href: "/vitamins/vitamin-b12" },
+  { label: "비타민 B6", href: "/vitamins/vitamin-b6" },
   { label: "비타민 B3", href: "/vitamins/niacin" },
   { label: "비타민 B2", href: "/vitamins/riboflavin" },
   { label: "비타민 B7", href: "/vitamins/biotin" },
@@ -121,7 +122,10 @@ const jumps: { label: string; href: string }[] = [
   { label: "바나바잎", href: "/functions/banaba" },
   { label: "지아잔틴", href: "/functions/zeaxanthin" },
   { label: "오메가3", href: "/functions/omega-3" },
+  { label: "글루코사민", href: "/functions/glucosamine" },
+  { label: "콘드로이틴", href: "/functions/chondroitin" },
   { label: "마그네슘", href: "/minerals/magnesium" },
+  { label: "칼슘", href: "/minerals/calcium" },
   { label: "비오틴", href: "/vitamins/biotin" },
   { label: "루테인", href: "/functions/lutein" },
   { label: "셀레늄", href: "/minerals/selenium" },
@@ -130,6 +134,7 @@ const jumps: { label: string; href: string }[] = [
   { label: "홍국", href: "/functions/red-yeast-rice" },
   { label: "여주", href: "/functions/bitter-melon" },
   { label: "아연", href: "/minerals/zinc" },
+  { label: "MSM", href: "/functions/msm" },
   { label: "크롬", href: "/minerals/chromium" },
 ];
 
