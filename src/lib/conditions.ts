@@ -213,6 +213,7 @@ export const conditions: Condition[] = [
       { slug: "dyslipidemia", label: "고지혈증" },
     ],
     group: "혈관",
+    also: ["심장"],
     papers: [
       {
         pmid: "30415637",
@@ -245,6 +246,7 @@ export const conditions: Condition[] = [
       { slug: "stroke", label: "뇌졸중" },
     ],
     group: "혈관",
+    also: ["심장"],
     papers: [
       {
         pmid: "30415637",
@@ -1988,6 +1990,153 @@ export const conditions: Condition[] = [
       { slug: "liver-cancer", label: "간암" },
     ],
     group: "간",
+    papers: [],
+  },
+  {
+    slug: "heart-disease",
+    title: "심장병",
+    english: "Heart disease",
+    summary: "심장병이라는 말 안에는 혈관이 좁아진 병, 심근경색, 심부전, 판막, 부정맥이 따로 있습니다.",
+    about: [
+      "가슴이 조이는 것은 관상동맥질환 쪽, 맥박이 고르지 않은 것은 부정맥과 심방세동, 숨이 차고 다리가 붓는 것은 심부전 쪽입니다.",
+      "한 영양제가 이 전부를 치료하지 않습니다.",
+    ],
+    checked: ["통증이 움직일 때인지", "맥박이 불규칙한지", "숨이 차고 다리가 붓는지"],
+    limit: [
+      "건강한 사람에게 어유 1 g을 준 연구와, 심방세동에서 피를 묽게 하는 약 연구는 다른 병입니다.",
+      "코엔자임 Q10을 이 이름 전체에 해당하는 치료로 둔 시험은 이 사이트에 없습니다.",
+    ],
+    caution: ["지금 가슴이 조이고 식은땀이 나면 어느 심장병인지 글을 고르지 않습니다."],
+    links: [
+      { label: "관상동맥질환", to: "/conditions/$slug", slug: "coronary" },
+      { label: "심근경색", to: "/conditions/$slug", slug: "heart-attack" },
+      { label: "심방세동", to: "/conditions/$slug", slug: "atrial-fibrillation" },
+      { label: "심부전", to: "/conditions/$slug", slug: "heart-failure" },
+    ],
+    related: [
+      { slug: "coronary", label: "관상동맥질환" },
+      { slug: "atrial-fibrillation", label: "심방세동" },
+      { slug: "heart-failure", label: "심부전" },
+      { slug: "heart-valve", label: "심장판막" },
+    ],
+    group: "심장",
+    papers: [],
+  },
+  {
+    slug: "atrial-fibrillation",
+    title: "심방세동",
+    english: "Atrial fibrillation",
+    summary: "심방이 가늘게 떨려 맥박이 불규칙해지는 부정맥입니다. 피가 고이면 뇌졸중 위험이 있습니다.",
+    about: [
+      "두근거림, 숨참, 어지러움이 있을 수 있고, 증상이 없을 수도 있습니다.",
+      "맥박을 고르는 약과, 뇌졸중을 줄이려고 피를 묽게 하는 약은 다른 목적입니다.",
+    ],
+    checked: ["맥박이 불규칙한지", "이미 와파린이나 다른 항응고제를 먹는지", "뇌졸중을 겪은 적이 있는지"],
+    limit: [
+      "심방세동이고 뇌졸중 위험이 있는 18,113명, 중앙 2년입니다. 와파린은 뇌졸중이나 전신 색전이 1년에 1.69%였습니다. 다비가트란 150 mg을 하루 두 번 먹은 쪽은 1.11%, 상대위험 0.66이었습니다. 큰 출혈은 3.11% 대 3.36%로 차이가 분명하지 않았습니다.",
+      "110 mg을 하루 두 번 먹은 쪽은 1.53%로 와파린과 비슷했고, 큰 출혈은 2.71% 대 3.36%로 적었습니다. 영양제 연구가 아닙니다.",
+      "와파린을 먹는 사람이 비타민 K를 갑자기 늘리거나 끊으면 약 효과가 흔들립니다. 비타민 K가 심방세동을 치료하지는 않습니다.",
+    ],
+    caution: ["가슴이 아프고 숨이 심하게 차거나, 말이 어눌하면 부정맥 글을 읽지 않습니다. 항응고제를 영양제로 바꾸지 않습니다."],
+    links: [
+      { label: "비타민 K", to: "/vitamins/$slug", slug: "vitamin-k" },
+      { label: "비타민 상호작용", to: "/articles/$slug", slug: "vitamin-interactions" },
+      { label: "뇌졸중", to: "/conditions/$slug", slug: "stroke" },
+    ],
+    related: [
+      { slug: "arrhythmia", label: "부정맥" },
+      { slug: "stroke", label: "뇌졸중" },
+      { slug: "heart-failure", label: "심부전" },
+    ],
+    group: "심장",
+    papers: [
+      {
+        pmid: "19717844",
+        source: "RE-LY. N Engl J Med. 2009.",
+        finding: "심방세동 18,113명. 다비가트란 150 mg은 뇌졸중·색전 1.11% 대 와파린 1.69%, 상대위험 0.66. 110 mg은 출혈이 적고 사건은 비슷했습니다. 항응고제 연구입니다.",
+      },
+    ],
+  },
+  {
+    slug: "arrhythmia",
+    title: "부정맥",
+    english: "Arrhythmia",
+    summary: "맥박이 너무 빠르거나, 느리거나, 고르지 않은 상태입니다. 심방세동만 있는 것이 아닙니다.",
+    about: [
+      "가끔 한 박자 건너뛰는 것은 흔하고, 위험하지 않은 경우도 있습니다. 심전도로 이름을 정합니다.",
+      "심방세동은 뇌졸중과 연결되고, 심실에서 생기는 빠른 맥은 다른 응급입니다.",
+    ],
+    checked: ["느린지 빠른지 불규칙한지", "어지러워 쓰러지는지", "심장약이나 전해질 문제"],
+    limit: [
+      "마그네슘이 일부 중환자 맥에 쓰인다는 이야기와, 두근거림에 마그네슘을 먹는 것은 같은 연구가 아닙니다.",
+      "심방세동의 항응고제 숫자를 모든 부정맥에 옮기지 않습니다. 느린 맥에는 그 약이 해가 될 수 있습니다.",
+    ],
+    caution: ["가슴이 아프면서 실신하거나, 맥박이 매우 빠르고 식은땀이 나면 글을 읽지 않습니다."],
+    links: [
+      { label: "마그네슘", to: "/minerals/$slug", slug: "magnesium" },
+      { label: "심방세동", to: "/conditions/$slug", slug: "atrial-fibrillation" },
+    ],
+    related: [
+      { slug: "atrial-fibrillation", label: "심방세동" },
+      { slug: "heart-disease", label: "심장병" },
+      { slug: "coronary", label: "관상동맥질환" },
+    ],
+    group: "심장",
+    papers: [],
+  },
+  {
+    slug: "heart-failure",
+    title: "심부전",
+    english: "Heart failure",
+    summary: "심장이 몸에 필요한 만큼 피를 보내지 못하는 상태입니다. 숨이 차고 다리와 폐에 물이 찹니다.",
+    about: [
+      "박출량이 줄어든 경우와 그렇지 않은 경우가 있습니다. 약이 다릅니다.",
+      "심근경색 뒤에 오기도 하고, 혈압이 오래 높아서 오기도 합니다.",
+    ],
+    checked: ["누우면 숨이 더 찬지", "다리가 붓는지", "이미 이뇨제나 심장약을 먹는지"],
+    limit: [
+      "이 사이트에 코엔자임 Q10이 심부전 약을 대신했다고 확인한 시험은 없습니다.",
+      "심방세동에서 뇌졸중을 줄인 항응고제 연구를, 숨참을 줄인 결과로 읽지 않습니다.",
+    ],
+    caution: ["밤에 숨이 차서 앉아야 하거나 거품 가래가 나오면 영양 용량을 조절할 상황이 아닙니다. 심장약을 끊지 않습니다."],
+    links: [
+      { label: "코엔자임 Q10", to: "/functions/$slug", slug: "coq10" },
+      { label: "심근경색", to: "/conditions/$slug", slug: "heart-attack" },
+      { label: "고혈압", to: "/conditions/$slug", slug: "hypertension" },
+    ],
+    related: [
+      { slug: "heart-attack", label: "심근경색" },
+      { slug: "atrial-fibrillation", label: "심방세동" },
+      { slug: "hypertension", label: "고혈압" },
+    ],
+    group: "심장",
+    papers: [],
+  },
+  {
+    slug: "heart-valve",
+    title: "심장판막",
+    english: "Valvular heart disease",
+    summary: "심장 문이 좁아지거나 잘 닫히지 않는 병입니다. 승모판과 대동맥판이 자주 이야기됩니다.",
+    about: [
+      "숨참, 가슴 불편, 심잡음으로 발견되기도 합니다. 초음파로 좁은 정도와 새는 정도를 봅니다.",
+      "기계 판막을 넣은 사람은 와파린을 오래 먹습니다. 비타민 K를 임의로 더하거나 끊는 문제가 생깁니다.",
+    ],
+    checked: ["어느 판막인지", "기계 판막인지", "와파린을 먹는지"],
+    limit: [
+      "심방세동의 다비가트란 연구를 기계 판막에 옮기지 않습니다. 그 시험은 판막이 없는 심방세동이 대상이었습니다.",
+      "이 사이트에 코엔자임 Q10이나 오메가3로 좁아진 판막이 넓어진 시험은 없습니다.",
+    ],
+    caution: ["기계 판막을 가진 사람이 비타민 K나 녹즙을 갑자기 많이 먹으면 항응고가 흔들립니다. 숨이 갑자기 차면 진료입니다."],
+    links: [
+      { label: "비타민 K", to: "/vitamins/$slug", slug: "vitamin-k" },
+      { label: "심방세동", to: "/conditions/$slug", slug: "atrial-fibrillation" },
+    ],
+    related: [
+      { slug: "atrial-fibrillation", label: "심방세동" },
+      { slug: "heart-failure", label: "심부전" },
+      { slug: "heart-disease", label: "심장병" },
+    ],
+    group: "심장",
     papers: [],
   },
 ];
