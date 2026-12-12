@@ -811,6 +811,256 @@ export const conditions: Condition[] = [
     group: "뇌",
     papers: [],
   },
+  {
+    slug: "androgenetic-alopecia",
+    title: "남성형 탈모",
+    english: "Androgenetic alopecia",
+    summary: "이마와 정수리 머리가 얇아지는 탈모입니다. 대머리로 부르는 경우가 많습니다. 비오틴 결핍과는 다른 병입니다.",
+    about: [
+      "남성 호르몬에 민감한 모낭이 점점 작아집니다. 가족력이 있는 경우가 많습니다.",
+      "확인된 치료는 바르는 약과 먹는 약입니다. 영양제로 모낭을 되돌린 연구는 아래에 없습니다.",
+    ],
+    checked: ["이마 선이 올라갔는지 정수리인지", "갑자기 듬성듬성 빠진 것은 아닌지", "철분 부족이나 갑상선기능저하가 같이 있는지"],
+    limit: [
+      "18–41세 남자 1,553명에게 피나스테리드 1 mg을 줬습니다. 지름 2.5 cm 원의 머리카락은 시작할 때 876개였고, 1년에 가짜 약보다 107개, 2년에 138개 많았습니다.",
+      "이 숫자는 비오틴, 아연, 철분의 용량이 아닙니다. 여자에게 같은 알을 권한 연구도 아닙니다.",
+    ],
+    caution: ["둥근 조각으로 갑자기 빠지면 남성형 탈모가 아니라 원형 탈모 쪽을 봅니다."],
+    links: [
+      { label: "비오틴", to: "/vitamins/$slug", slug: "biotin" },
+      { label: "아연", to: "/minerals/$slug", slug: "zinc" },
+      { label: "철분", to: "/minerals/$slug", slug: "iron" },
+    ],
+    related: [
+      { slug: "female-pattern-hair", label: "여성형 탈모" },
+      { slug: "alopecia-areata", label: "원형 탈모" },
+      { slug: "telogen-effluvium", label: "휴지기 탈모" },
+    ],
+    group: "머리카락",
+    papers: [
+      {
+        pmid: "9777765",
+        source: "Kaufman KD 등. J Am Acad Dermatol. 1998.",
+        finding: "남자 1,553명, 피나스테리드 1 mg. 1년 모발 수 차이 107개, 2년 138개. 영양제 시험이 아닙니다.",
+      },
+    ],
+  },
+  {
+    slug: "female-pattern-hair",
+    title: "여성형 탈모",
+    english: "Female pattern hair loss",
+    summary: "가르마와 정수리가 넓어 보이는 탈모입니다. 남자 대머리 약의 숫자를 그대로 쓰지 않습니다.",
+    about: [
+      "이마가 M자로 파이는 남자 형태와 다를 수 있습니다. 머리 전체가 빠지는 휴지기 탈모와도 다릅니다.",
+      "철분 부족, 갑상선기능저하가 같이 있는지는 진료에서 나눕니다. 비오틴을 먼저 결론으로 두지 않습니다.",
+    ],
+    checked: ["정수리인지 전체인지", "생리량과 빈혈", "갑상선 증상"],
+    limit: [
+      "피나스테리드 1 mg으로 모발이 107개 늘었다는 연구는 18–41세 남자입니다.",
+      "비오틴 충분섭취량 30 μg는 결핍을 채우는 양입니다. 그 양을 정수리 탈모 치료 용량으로 둔 시험이 이 사이트에는 없습니다.",
+    ],
+    caution: ["산후나 열병 뒤에 한꺼번에 빠지면 여성형 탈모로 단정하지 않습니다."],
+    links: [
+      { label: "비오틴", to: "/vitamins/$slug", slug: "biotin" },
+      { label: "철분", to: "/minerals/$slug", slug: "iron" },
+      { label: "갑상선기능저하", to: "/conditions/$slug", slug: "hypothyroidism" },
+    ],
+    related: [
+      { slug: "androgenetic-alopecia", label: "남성형 탈모" },
+      { slug: "telogen-effluvium", label: "휴지기 탈모" },
+      { slug: "hypothyroidism", label: "갑상선기능저하" },
+    ],
+    group: "머리카락",
+    papers: [
+      {
+        pmid: "9777765",
+        source: "Kaufman KD 등. J Am Acad Dermatol. 1998.",
+        finding: "대상은 남자였습니다. 여자 정수리 탈모에 이 알 수를 옮기지 않습니다.",
+      },
+    ],
+  },
+  {
+    slug: "alopecia-areata",
+    title: "원형 탈모",
+    english: "Alopecia areata",
+    summary: "머리카락이 동전 모양으로 빠지는 병입니다. 면역이 모낭을 공격하는 쪽으로 설명됩니다.",
+    about: [
+      "두피만 빠지기도 하고, 심하면 머리 전체나 눈썹까지 갑니다.",
+      "남성형 탈모처럼 천천히 얇아지는 병과 다릅니다. 비오틴으로 설명하지 않습니다.",
+    ],
+    checked: ["빠진 모양이 둥근지", "눈썹과 손톱", "다른 자가면역이 있는지"],
+    limit: [
+      "심한 원형 탈모, 두피의 절반 이상이 빠진 성인입니다. 바리시티닙 4 mg은 36주에 80% 이상 덮인 사람이 BRAVE-AA1에서 38.8%, 가짜 약은 6.2%였습니다. 2 mg은 22.8%였습니다.",
+      "BRAVE-AA2에서는 4 mg 35.9%, 2 mg 19.4%, 가짜 약 3.3%였습니다. 먹는 면역 약이지 비타민이 아닙니다.",
+    ],
+    caution: ["한 군데만 빠졌다고 이 약 용량을 찾아 시작하지 않습니다. 진단이 먼저입니다."],
+    links: [
+      { label: "비오틴", to: "/vitamins/$slug", slug: "biotin" },
+      { label: "아연", to: "/minerals/$slug", slug: "zinc" },
+    ],
+    related: [
+      { slug: "androgenetic-alopecia", label: "남성형 탈모" },
+      { slug: "telogen-effluvium", label: "휴지기 탈모" },
+    ],
+    group: "머리카락",
+    papers: [
+      {
+        pmid: "35334197",
+        source: "BRAVE-AA. N Engl J Med. 2022.",
+        finding: "심한 원형 탈모. 36주. 바리시티닙 4 mg은 38.8%와 35.9%, 가짜 약은 6.2%와 3.3%가 두피의 80% 이상을 덮었습니다. 영양제 연구가 아닙니다.",
+      },
+    ],
+  },
+  {
+    slug: "telogen-effluvium",
+    title: "휴지기 탈모",
+    english: "Telogen effluvium",
+    summary: "쉬던 모발이 한꺼번에 빠지는 탈모입니다. 열, 출산, 큰 병, 부족한 영양 뒤에 오는 경우가 있습니다.",
+    about: [
+      "감기는 지난 뒤 2–3개월에 빠지기 시작합니다. 모낭이 죽은 것이 아니라 쉬는 쪽으로 넘어간 경우가 많습니다.",
+      "원인은 하나가 아닙니다. 철분, 갑상선, 약, 체중 감소를 나눠 봅니다.",
+    ],
+    checked: ["언제 많이 빠졌는지", "그 2–3개월 전에 열이나 출산이 있었는지", "빈혈과 갑상선"],
+    limit: [
+      "이 사이트에 비오틴을 줘서 휴지기 탈모가 줄었다고 확인한 시험은 없습니다.",
+      "철분이 정말 부족하면 그 부족을 채우는 문제이고, 정상 수치에서 더 먹는 문제와 다릅니다.",
+    ],
+    caution: ["둥근 판으로 빠지거나 이마 선이 계속 올라가면 휴지기 탈모만으로 두지 않습니다."],
+    links: [
+      { label: "철분", to: "/minerals/$slug", slug: "iron" },
+      { label: "비오틴", to: "/vitamins/$slug", slug: "biotin" },
+      { label: "아연", to: "/minerals/$slug", slug: "zinc" },
+    ],
+    related: [
+      { slug: "androgenetic-alopecia", label: "남성형 탈모" },
+      { slug: "female-pattern-hair", label: "여성형 탈모" },
+      { slug: "hypothyroidism", label: "갑상선기능저하" },
+    ],
+    group: "머리카락",
+    papers: [],
+  },
+  {
+    slug: "hypothyroidism",
+    title: "갑상선기능저하",
+    english: "Hypothyroidism",
+    summary: "갑상선 호르몬이 부족해 대사가 느려지는 병입니다. 목 앞의 갑상선이 일을 덜 합니다.",
+    about: [
+      "추위, 피로, 체중 증가, 변비가 같이 이야기됩니다. 사람마다 같지 않습니다.",
+      "치료는 부족한 호르몬을 약으로 채웁니다. 요오드나 셀레늄이 그 알을 대신하지 않습니다.",
+    ],
+    checked: ["TSH와 갑상선 호르몬 수치", "이미 호르몬 약을 먹는지", "목이 커졌는지"],
+    limit: [
+      "요오드는 호르몬의 재료입니다. 이미 기능이 떨어진 사람에게 요오드를 더 먹는 것이 약을 대체했다는 시험은 이 사이트에 없습니다.",
+      "하시모토에서 셀레늄이 항체 숫자만 낮춘 연구와, 호르몬 기능을 고친 연구는 다릅니다.",
+    ],
+    caution: ["호르몬 약을 영양제로 바꾸거나, 용량을 스스로 줄이지 않습니다."],
+    links: [
+      { label: "요오드", to: "/minerals/$slug", slug: "iodine" },
+      { label: "셀레늄", to: "/minerals/$slug", slug: "selenium" },
+      { label: "하시모토", to: "/conditions/$slug", slug: "hashimoto" },
+    ],
+    related: [
+      { slug: "hashimoto", label: "하시모토" },
+      { slug: "hyperthyroidism", label: "갑상선기능항진" },
+      { slug: "thyroid-nodule", label: "갑상선결절" },
+    ],
+    group: "목",
+    papers: [
+      {
+        pmid: "20883174",
+        source: "Toulis KA 등. Thyroid. 2010.",
+        finding: "하시모토에서 셀레늄 3개월은 항체는 낮췄습니다. 호르몬 약 필요량은 그대로이거나 보고가 부족했습니다. 기능저하 자체를 영양제로 치료한 결과가 아닙니다.",
+      },
+    ],
+  },
+  {
+    slug: "hashimoto",
+    title: "하시모토",
+    english: "Hashimoto thyroiditis",
+    summary: "면역이 갑상선을 공격해 염증이 생기고, 나중에는 기능이 떨어지는 병입니다.",
+    about: [
+      "피가 나오는 항체 검사가 이야기됩니다. 항체가 있다고 모두 당장 호르몬이 부족한 것은 아닙니다.",
+      "목이 커지거나 단단해 보일 수 있습니다. 결절과는 다른 이야기입니다.",
+    ],
+    checked: ["항체와 TSH", "호르몬 약을 이미 먹는지", "목의 크기"],
+    limit: [
+      "호르몬 약을 먹는 하시모토에서 셀레늄을 3개월 주면 과산화효소 항체가 평균 271만큼 낮았습니다. 컨디션이 나아졌다고 한 비율은 2.79배였습니다.",
+      "호르몬 약 용량과 초음파 모습은 달라지지 않았거나 보고가 적었습니다. 항체가 내려갔다고 약을 끊는 근거가 아닙니다.",
+    ],
+    caution: ["셀레늄을 상한 없이 오래 겹치지 않습니다. 호르몬 약이 우선입니다."],
+    links: [
+      { label: "셀레늄", to: "/minerals/$slug", slug: "selenium" },
+      { label: "요오드", to: "/minerals/$slug", slug: "iodine" },
+      { label: "갑상선기능저하", to: "/conditions/$slug", slug: "hypothyroidism" },
+    ],
+    related: [
+      { slug: "hypothyroidism", label: "갑상선기능저하" },
+      { slug: "hyperthyroidism", label: "갑상선기능항진" },
+      { slug: "thyroid-nodule", label: "갑상선결절" },
+    ],
+    group: "목",
+    papers: [
+      {
+        pmid: "20883174",
+        source: "Toulis KA 등. Thyroid. 2010.",
+        finding: "레보티록신을 먹는 하시모토. 셀레늄 3개월에 항체 평균차 −271. 기분이나 컨디션이 좋아졌다고 한 위험비 2.79. 약 용량과 초음파는 확인되지 않았습니다.",
+      },
+    ],
+  },
+  {
+    slug: "hyperthyroidism",
+    title: "갑상선기능항진",
+    english: "Hyperthyroidism",
+    summary: "갑상선 호르몬이 너무 많이 나오는 병입니다. 심장이 빠르고 더위를 타며 체중이 줄 수 있습니다.",
+    about: [
+      "그레이브스가 흔한 이유입니다. 눈이 튀어나오거나 목이 커 보일 수 있습니다.",
+      "치료를 늦추면 심장에 부담이 됩니다. 요오드를 더 먹는 병이 아닙니다.",
+    ],
+    checked: ["맥박", "TSH가 낮고 호르몬이 높은지", "다시마나 요오드 제품을 먹는지"],
+    limit: [
+      "요오드는 호르몬의 재료라, 이미 많이 만드는 갑상선에 더하면 나빠질 수 있습니다.",
+      "이 사이트에 셀레늄이나 요오드로 기능항진을 약처럼 잠재운 시험은 없습니다.",
+    ],
+    caution: ["가슴이 뛰고 손이 떨리며 체중이 줄면 영양제부터 찾지 않습니다. 요오드가 든 제품을 새로 시작하지 않습니다."],
+    links: [
+      { label: "요오드", to: "/minerals/$slug", slug: "iodine" },
+      { label: "셀레늄", to: "/minerals/$slug", slug: "selenium" },
+    ],
+    related: [
+      { slug: "hypothyroidism", label: "갑상선기능저하" },
+      { slug: "hashimoto", label: "하시모토" },
+      { slug: "thyroid-nodule", label: "갑상선결절" },
+    ],
+    group: "목",
+    papers: [],
+  },
+  {
+    slug: "thyroid-nodule",
+    title: "갑상선결절",
+    english: "Thyroid nodule",
+    summary: "갑상선 안에 혹이 만져지거나 검사에서 보이는 상태입니다. 대부분이 암은 아닙니다.",
+    about: [
+      "목 앞이 불룩하거나, 삼킬 때 따라 움직입니다. 초음파로 모양을 봅니다.",
+      "암이 의심되는 모양만 세포 검사를 합니다. 영양제의 크기 변화가 그 검사를 대신하지 않습니다.",
+    ],
+    checked: ["삼킬 때 움직이는지", "목소리가 변했는지", "요오드 제품을 많이 먹는지"],
+    limit: [
+      "이 사이트에 셀레늄이나 요오드로 결절이 사라졌다고 확인한 시험은 없습니다.",
+      "요오드를 많이 먹는 것이 결절을 좋게 만든다는 뜻도 아닙니다.",
+    ],
+    caution: ["목이 빨리 커지거나 숨이 차거나 목소리가 쉬면 글을 더 보지 않습니다."],
+    links: [
+      { label: "요오드", to: "/minerals/$slug", slug: "iodine" },
+      { label: "셀레늄", to: "/minerals/$slug", slug: "selenium" },
+    ],
+    related: [
+      { slug: "hypothyroidism", label: "갑상선기능저하" },
+      { slug: "hyperthyroidism", label: "갑상선기능항진" },
+      { slug: "hashimoto", label: "하시모토" },
+    ],
+    group: "목",
+    papers: [],
+  },
 ];
 
 export function conditionBySlug(slug: string) {
