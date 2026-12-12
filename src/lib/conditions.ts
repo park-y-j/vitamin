@@ -1373,6 +1373,176 @@ export const conditions: Condition[] = [
       },
     ],
   },
+  {
+    slug: "breast-cancer",
+    title: "유방암",
+    english: "Breast cancer",
+    summary: "유방의 세포가 비정상으로 자라 덩어리를 만드는 병입니다. 영양제가 검사를 대신하지 않습니다.",
+    about: [
+      "멍울, 유두에서 피가 나옴, 피부 함몰, 한쪽 유방 모양 변화가 알려진 신호입니다. 아프지 않은 멍울도 있습니다.",
+      "남자에게도 생깁니다. 드물다고 넘기지 않습니다.",
+    ],
+    checked: ["언제 만져졌는지", "유두 분비물", "이미 검진이나 조직 검사가 있는지"],
+    limit: [
+      "남자 50세 이상, 여자 55세 이상 25,871명에게 비타민 D 2,000 IU를 중앙 5.3년 줬습니다. 침습암은 위험비 0.96으로 줄지 않았습니다.",
+      "유방암만 따로 본 2차 결과는 위험비 1.02였습니다. 유방암을 막거나 치료한 연구가 아니고, 이미 유방암인 사람이 대상도 아니었습니다.",
+    ],
+    caution: ["새로 만져지는 멍울은 비타민 D를 먹기 전에 진료입니다. 항암이나 호르몬 약을 영양제로 바꾸지 않습니다."],
+    links: [
+      { label: "비타민 D", to: "/vitamins/$slug", slug: "vitamin-d" },
+      { label: "오메가3", to: "/functions/$slug", slug: "omega-3" },
+    ],
+    related: [
+      { slug: "breast-pain", label: "유방통" },
+      { slug: "breast-cyst", label: "유방낭종" },
+      { slug: "fibroadenoma", label: "섬유선종" },
+    ],
+    group: "유방",
+    papers: [
+      {
+        pmid: "30415629",
+        source: "VITAL 비타민 D. N Engl J Med. 2019.",
+        finding: "25,871명, 비타민 D 2,000 IU, 중앙 5.3년. 침습암 위험비 0.96. 유방암은 2차 결과로 1.02. 예방도 치료도 확인되지 않았습니다.",
+      },
+    ],
+  },
+  {
+    slug: "breast-pain",
+    title: "유방통",
+    english: "Mastalgia",
+    summary: "유방이 아픈 증상입니다. 생리 주기에 따라 양쪽이 아픈 경우와, 한쪽만 아픈 경우는 다릅니다.",
+    about: [
+      "생리 전에 양쪽이 붓고 아픈 쪽이 흔합니다. 한쪽만, 생리와 상관없이 아프면 따로 봅니다.",
+      "가슴 한가운데가 조이고 팔이나 턱으로 퍼지면 유방통이 아니라 관상동맥질환 쪽입니다.",
+    ],
+    checked: ["생리 전인지", "한쪽인지 양쪽인지", "움직일 때 가슴이 조이는지"],
+    limit: [
+      "유방통 연구 13개, 1,752명을 모았습니다. 달맞이꽃 종자유는 가짜 약, 바르는 소염제, 다나졸, 비타민 E와 통증 차이가 없었습니다.",
+      "비타민 E가 낫다는 뜻이 아닙니다. 서로 비슷했다는 결과입니다.",
+    ],
+    caution: ["멍울이 같이 만져지거나, 식은땀과 함께 가슴이 조이면 유방 영양 글을 보지 않습니다."],
+    links: [
+      { label: "비타민 E", to: "/vitamins/$slug", slug: "vitamin-e" },
+      { label: "관상동맥질환", to: "/conditions/$slug", slug: "coronary" },
+    ],
+    related: [
+      { slug: "breast-cancer", label: "유방암" },
+      { slug: "breast-cyst", label: "유방낭종" },
+      { slug: "coronary", label: "관상동맥질환" },
+    ],
+    group: "유방",
+    papers: [
+      {
+        pmid: "34200727",
+        source: "달맞이꽃 종자유 메타분석. Int J Environ Res Public Health. 2021.",
+        finding: "13개 시험, 1,752명. 달맞이꽃 종자유는 가짜 약이나 비타민 E보다 유방통을 더 줄이지 못했습니다.",
+      },
+    ],
+  },
+  {
+    slug: "breast-cyst",
+    title: "유방낭종",
+    english: "Breast cyst",
+    summary: "유방 안에 액체가 찬 주머니입니다. 대부분 암이 아닙니다. 만져지는 혹을 낭종이라고 스스로 정하지 않습니다.",
+    about: [
+      "생리 전에 커졌다가 작아지기도 합니다. 초음파로 물이 찬 것인지 봅니다.",
+      "딱딱하고 액체가 아니면 섬유선종이나 유방암과 구분합니다.",
+    ],
+    checked: ["말랑한지 딱딱한지", "생리에 따라 변하는지", "초음파를 봤는지"],
+    limit: [
+      "이 사이트에 비타민 E나 달맞이꽃 종자유로 낭종이 없어졌다고 확인한 시험은 없습니다.",
+      "유방통이 줄었다는 연구와, 물혹이 사라졌다는 연구는 다릅니다.",
+    ],
+    caution: ["혹이 빨리 커지거나 유두에서 피가 나면 낭종 글을 더 읽지 않습니다."],
+    links: [
+      { label: "비타민 E", to: "/vitamins/$slug", slug: "vitamin-e" },
+      { label: "유방암", to: "/conditions/$slug", slug: "breast-cancer" },
+    ],
+    related: [
+      { slug: "breast-pain", label: "유방통" },
+      { slug: "fibroadenoma", label: "섬유선종" },
+      { slug: "breast-cancer", label: "유방암" },
+    ],
+    group: "유방",
+    papers: [],
+  },
+  {
+    slug: "fibroadenoma",
+    title: "섬유선종",
+    english: "Fibroadenoma",
+    summary: "젊은 여성에게 많은, 경계가 매끈한 양성 혹입니다. 암이라는 뜻은 아닙니다.",
+    about: [
+      "손으로 밀면 잘 움직이는 덩어리로 이야기됩니다. 조직이나 초음파 없이 이름만으로 확정하지 않습니다.",
+      "커지거나 모양이 바뀌면 다시 봅니다. 그대로 두자는 판단도 진료에서 합니다.",
+    ],
+    checked: ["나이", "크기 변화", "가족 중 유방암"],
+    limit: [
+      "이 사이트에 영양제로 섬유선종이 줄어든 시험은 없습니다.",
+      "유방암 예방으로 비타민 D를 본 연구와도 대상이 다릅니다.",
+    ],
+    caution: ["혹이 갑자기 커지거나 피부가 함몰되면 양성으로 두고 기다리지 않습니다."],
+    links: [
+      { label: "비타민 D", to: "/vitamins/$slug", slug: "vitamin-d" },
+      { label: "유방암", to: "/conditions/$slug", slug: "breast-cancer" },
+    ],
+    related: [
+      { slug: "breast-cyst", label: "유방낭종" },
+      { slug: "breast-cancer", label: "유방암" },
+    ],
+    group: "유방",
+    papers: [],
+  },
+  {
+    slug: "mastitis",
+    title: "유방염",
+    english: "Mastitis",
+    summary: "유방이 빨갛게 달아오르고 아픈 염증입니다. 수유 중에 흔하고, 열이 나면 감염을 먼저 봅니다.",
+    about: [
+      "모유가 잘 비워지지 않아 시작되는 경우가 많습니다. 수유가 아닌 때에도 생깁니다.",
+      "고름이 차면 빼는 치료가 필요할 수 있습니다. 영양으로 식히는 병이 아닙니다.",
+    ],
+    checked: ["열이 있는지", "수유 중인지", "한곳에 말랑한 고름 주머니가 있는지"],
+    limit: [
+      "이 사이트에 비타민이나 오메가3로 유방염을 치료한 시험은 없습니다.",
+      "유방통의 달맞이꽃 연구는 열이 없는 주기적 통증입니다.",
+    ],
+    caution: ["열과 함께 유방이 딱딱하고 빨개지면 그날 진료입니다. 수유를 임의로 끊는 문제도 진료에서 정합니다."],
+    links: [
+      { label: "유방통", to: "/conditions/$slug", slug: "breast-pain" },
+    ],
+    related: [
+      { slug: "breast-pain", label: "유방통" },
+      { slug: "breast-cancer", label: "유방암" },
+    ],
+    group: "유방",
+    papers: [],
+  },
+  {
+    slug: "gynecomastia",
+    title: "여성형유방",
+    english: "Gynecomastia",
+    summary: "남성 유방이 커지는 상태입니다. 여유증이라고도 부릅니다. 살이 찐 것과 유선이 커진 것은 다릅니다.",
+    about: [
+      "사춘기와 나이 든 남성에서 흔히 이야기됩니다. 약, 간 질환, 호르몬이 이유인 경우가 있습니다.",
+      "한쪽만 딱딱하게 만져지면 남성의 유방암을 감별합니다. 드물지만 넘기지 않습니다.",
+    ],
+    checked: ["유선이 만져지는지 살인지", "최근 약이나 보충제", "한쪽만 딱딱한지"],
+    limit: [
+      "이 사이트에 아연이나 비타민으로 커진 유선이 줄었다고 확인한 시험은 없습니다.",
+      "여성의 유방암 예방 연구를 남성 유방에 옮기지 않습니다.",
+    ],
+    caution: ["유두에서 피가 나거나 딱딱한 혹이 한쪽만 있으면 여유증으로 두지 않습니다."],
+    links: [
+      { label: "아연", to: "/minerals/$slug", slug: "zinc" },
+      { label: "유방암", to: "/conditions/$slug", slug: "breast-cancer" },
+    ],
+    related: [
+      { slug: "breast-cancer", label: "유방암" },
+      { slug: "breast-pain", label: "유방통" },
+    ],
+    group: "유방",
+    papers: [],
+  },
 ];
 
 export function conditionBySlug(slug: string) {
