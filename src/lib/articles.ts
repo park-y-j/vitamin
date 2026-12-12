@@ -541,7 +541,7 @@ export const articles: Article[] = [
   {
     slug: "liver-and-fatigue",
     title: "간은 왜 피로와 관계가 있을까",
-    dek: "‘간이 피로해서 피곤하다’는 말은 병 이름이 아닙니다. 피곤한 이유가 간인 사람도 있고, 잠이 모자라서 피곤한 사람도 있습니다. 영양제 하나로 바로 없어지지는 않습니다.",
+    dek: "‘간이 피로해서 피곤하다’는 말은 질병 이름이 아닙니다. 피곤한 이유가 간인 사람도 있고, 잠이 모자라서 피곤한 사람도 있습니다. 영양제 하나로 바로 없어지지는 않습니다.",
     related: { href: "/conditions/$slug", slug: "fatty-liver", label: "지방간 기준 글" },
     links: [
       { href: "/conditions/$slug", slug: "cirrhosis", label: "간경변" },
@@ -550,7 +550,7 @@ export const articles: Article[] = [
       { href: "/vitamins/$slug", slug: "thiamin", label: "비타민 B1 기준 글" },
     ],
     facts: [
-      { label: "간 피로", value: "병원 병 이름이 아님" },
+      { label: "간 피로", value: "질병 이름이 아님" },
       { label: "피곤한 다른 이유", value: "잠, 피 부족, 갑상선, 심장" },
       { label: "밀크씨슬", value: "피곤함을 없앤 연구 없음" },
       { label: "간 연구", value: "간을 본 것. 피곤함은 아님" },
@@ -559,7 +559,7 @@ export const articles: Article[] = [
       {
         heading: "간은 다리처럼 지치지 않습니다",
         paragraphs: [
-          "사람들이 ‘간이 피로하다’고 말합니다. 이 말은 많이 쓰이지만, 병원 병 이름은 아닙니다.",
+          "사람들이 ‘간이 피로하다’고 말합니다. 이 말은 많이 쓰이지만, 질병 이름은 아닙니다.",
           "다리는 많이 걸으면 지칩니다. 간은 그렇게 지치는 부위가 아닙니다. ‘해독이 안 돼서 피곤하다’는 말도, 영양제 하나를 먹으면 피곤함이 사라진다는 뜻은 아닙니다.",
         ],
       },
