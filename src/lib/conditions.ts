@@ -1811,6 +1811,185 @@ export const conditions: Condition[] = [
     group: "위장",
     papers: [],
   },
+  {
+    slug: "cirrhosis",
+    title: "간경변",
+    english: "Cirrhosis",
+    summary: "간이 오래 상해 딱딱해지고 기능이 떨어지는 병입니다. 간경화라고도 부릅니다.",
+    about: [
+      "술, B형 간염, C형 간염, 지방간이 오래되면 여기까지 올 수 있습니다.",
+      "복수, 노란 눈, 토혈, 의식이 흐려짐이 진행된 신호입니다. 밀크씨슬로 딱딱해진 간을 되돌리지는 않습니다.",
+    ],
+    checked: ["술", "간염 바이러스", "이미 복수나 황달이 있는지"],
+    limit: [
+      "비타민 E 800 IU가 간 조직을 좋게 한 연구는 당뇨가 없는 지방간염입니다. 간경변 결과가 아닙니다.",
+      "이 사이트에 밀크씨슬로 간경변이 풀렸다고 확인한 시험은 없습니다.",
+    ],
+    caution: ["피를 토하거나 배가 갑자기 불러 오르면 영양 글을 보지 않습니다."],
+    links: [
+      { label: "밀크씨슬", to: "/functions/$slug", slug: "milk-thistle" },
+      { label: "지방간", to: "/conditions/$slug", slug: "fatty-liver" },
+      { label: "비타민 E", to: "/vitamins/$slug", slug: "vitamin-e" },
+    ],
+    related: [
+      { slug: "fatty-liver", label: "지방간" },
+      { slug: "liver-cancer", label: "간암" },
+      { slug: "hepatitis-b", label: "B형 간염" },
+      { slug: "alcoholic-liver", label: "알코올 간질환" },
+    ],
+    group: "간",
+    papers: [
+      {
+        pmid: "20427778",
+        source: "PIVENS. N Engl J Med. 2010.",
+        finding: "당뇨가 없는 지방간염 247명. 비타민 E 800 IU는 조직 호전 43% 대 19%. 간경변이나 간암 시험이 아닙니다.",
+      },
+    ],
+  },
+  {
+    slug: "liver-cancer",
+    title: "간암",
+    english: "Liver cancer",
+    summary: "간세포에서 생기는 암이 흔합니다. 간경변과 B형 간염이 있는 사람에게 더 이야기됩니다.",
+    about: [
+      "초기에는 증상이 없을 수 있습니다. 간경변이 있으면 초음파로 지켜보는 검사가 진료입니다.",
+      "오른쪽 윗배 통증, 체중 감소, 황달이 진행된 뒤에 나타나기도 합니다.",
+    ],
+    checked: ["간경변이나 B형 간염", "C형 간염", "술을 계속 마시는지"],
+    limit: [
+      "지방간염에 비타민 E를 쓴 연구를 간암 예방이나 치료로 옮기지 않습니다.",
+      "이 사이트에 밀크씨슬로 간암이 줄었다고 확인한 시험은 없습니다.",
+    ],
+    caution: ["간이 이미 나쁜데 배가 불러 오고 체중이 줄면 밀크씨슬부터 찾지 않습니다."],
+    links: [
+      { label: "간경변", to: "/conditions/$slug", slug: "cirrhosis" },
+      { label: "B형 간염", to: "/conditions/$slug", slug: "hepatitis-b" },
+      { label: "밀크씨슬", to: "/functions/$slug", slug: "milk-thistle" },
+    ],
+    related: [
+      { slug: "cirrhosis", label: "간경변" },
+      { slug: "hepatitis-b", label: "B형 간염" },
+      { slug: "hepatitis-c", label: "C형 간염" },
+    ],
+    group: "간",
+    papers: [],
+  },
+  {
+    slug: "fatty-liver",
+    title: "지방간",
+    english: "Fatty liver",
+    summary: "간세포에 지방이 쌓인 상태입니다. 술과 관계없는 경우가 많고, 그중 염증이 있으면 지방간염이라고 나눕니다.",
+    about: [
+      "초음파의 지방과, 조직에서 염증과 간세포 손상이 있는 지방간염은 다릅니다.",
+      "체중, 혈당, 술이 먼저입니다. 간경변으로 가기도 합니다.",
+    ],
+    checked: ["술을 마시는지", "당뇨가 있는지", "간 수치가 올랐는지"],
+    limit: [
+      "당뇨가 없는 지방간염 247명에게 96주 줬습니다. 비타민 E 800 IU는 조직이 좋아진 비율이 43%, 가짜 약은 19%였습니다. P=0.001.",
+      "피오글리타존 30 mg은 34%로, 미리 정한 더 엄격한 기준(P<0.025)은 넘지 못했습니다.",
+      "당뇨가 있는 사람, 지방만 있고 염증이 없는 사람, 간경변, 간암은 이 결과가 아닙니다. 800 IU는 보통 영양 용량이 아닙니다.",
+    ],
+    caution: ["비타민 E를 전립선 문제가 있는 사람이 임의로 고용량 시작하지 않습니다. 밀크씨슬을 이 800 IU와 같은 결과로 읽지 않습니다."],
+    links: [
+      { label: "비타민 E", to: "/vitamins/$slug", slug: "vitamin-e" },
+      { label: "밀크씨슬", to: "/functions/$slug", slug: "milk-thistle" },
+      { label: "당뇨병", to: "/conditions/$slug", slug: "diabetes" },
+    ],
+    related: [
+      { slug: "cirrhosis", label: "간경변" },
+      { slug: "diabetes", label: "당뇨병" },
+      { slug: "alcoholic-liver", label: "알코올 간질환" },
+    ],
+    group: "간",
+    papers: [
+      {
+        pmid: "20427778",
+        source: "PIVENS. N Engl J Med. 2010.",
+        finding: "당뇨가 없는 지방간염. 비타민 E 800 IU, 96주. 조직 호전 43% 대 19%. 피오글리타존은 1차 기준을 넘지 못했습니다.",
+      },
+    ],
+  },
+  {
+    slug: "hepatitis-b",
+    title: "B형 간염",
+    english: "Hepatitis B",
+    summary: "B형 간염 바이러스가 간에 염증을 만드는 병입니다. 오래가면 간경변과 간암으로 이어질 수 있습니다.",
+    about: [
+      "피를 통해, 출생 때, 성접촉으로 옮습니다. 예방접종이 있습니다.",
+      "바이러스를 누르는 항바이러스제가 치료입니다. 간 영양제가 그 약이 아닙니다.",
+    ],
+    checked: ["항원과 바이러스 양", "간 수치", "가족 감염"],
+    limit: [
+      "지방간염의 비타민 E 연구를 B형 간염 치료로 옮기지 않습니다.",
+      "이 사이트에 밀크씨슬이 바이러스를 없앴다고 확인한 시험은 없습니다.",
+    ],
+    caution: ["항바이러스제를 영양제로 바꾸거나 끊지 않습니다. 황달과 복통이 갑자기 오면 진료입니다."],
+    links: [
+      { label: "밀크씨슬", to: "/functions/$slug", slug: "milk-thistle" },
+      { label: "간경변", to: "/conditions/$slug", slug: "cirrhosis" },
+    ],
+    related: [
+      { slug: "cirrhosis", label: "간경변" },
+      { slug: "liver-cancer", label: "간암" },
+      { slug: "hepatitis-c", label: "C형 간염" },
+    ],
+    group: "간",
+    papers: [],
+  },
+  {
+    slug: "hepatitis-c",
+    title: "C형 간염",
+    english: "Hepatitis C",
+    summary: "C형 간염 바이러스가 간에 남는 병입니다. 지금은 항바이러스 약으로 치료하는 병입니다.",
+    about: [
+      "혈액으로 옮습니다. 증상이 없다가 수십 년 뒤 간경변이 되기도 합니다.",
+      "약으로 바이러스를 없애는 치료가 있습니다. 밀크씨슬 기간과 다른 치료입니다.",
+    ],
+    checked: ["항체와 실제 바이러스", "간경변 여부", "술을 같이 마시는지"],
+    limit: [
+      "이 사이트에 밀크씨슬이나 비타민 E로 C형 간염 바이러스가 사라진 시험은 없습니다.",
+      "지방간 조직 연구를 이 바이러스 치료 결과로 읽지 않습니다.",
+    ],
+    caution: ["민간 간 영양제를 먹으면서 항바이러스 약을 미루지 않습니다."],
+    links: [
+      { label: "밀크씨슬", to: "/functions/$slug", slug: "milk-thistle" },
+      { label: "간경변", to: "/conditions/$slug", slug: "cirrhosis" },
+    ],
+    related: [
+      { slug: "hepatitis-b", label: "B형 간염" },
+      { slug: "cirrhosis", label: "간경변" },
+      { slug: "liver-cancer", label: "간암" },
+    ],
+    group: "간",
+    papers: [],
+  },
+  {
+    slug: "alcoholic-liver",
+    title: "알코올 간질환",
+    english: "Alcohol-associated liver disease",
+    summary: "술로 간에 지방이 끼고, 염증이 생기고, 간경변까지 가는 병입니다.",
+    about: [
+      "술을 끊는 것이 확인된 방향입니다. 영양제가 술을 상쇄하지 않습니다.",
+      "심한 알코올 간염은 황달과 함께 빨리 나빠질 수 있습니다.",
+    ],
+    checked: ["하루 술의 양", "황달", "이미 간경변인지"],
+    limit: [
+      "당뇨가 없는 비알코올 지방간염의 비타민 E 결과를 술로 생긴 간에 옮기지 않습니다.",
+      "이 사이트에 밀크씨슬을 먹으면서 술을 계속 마셔도 간이 회복된 시험은 없습니다.",
+    ],
+    caution: ["눈이 노랗고 혼돈이 오거나 피를 토하면 글을 읽지 않습니다. 술을 끊는 문제는 진료와 함께 봅니다."],
+    links: [
+      { label: "밀크씨슬", to: "/functions/$slug", slug: "milk-thistle" },
+      { label: "지방간", to: "/conditions/$slug", slug: "fatty-liver" },
+    ],
+    related: [
+      { slug: "fatty-liver", label: "지방간" },
+      { slug: "cirrhosis", label: "간경변" },
+      { slug: "liver-cancer", label: "간암" },
+    ],
+    group: "간",
+    papers: [],
+  },
 ];
 
 export function conditionBySlug(slug: string) {

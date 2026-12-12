@@ -123,6 +123,7 @@ const jumps: { label: string; href: string }[] = [
   { label: "지아잔틴", href: "/functions/zeaxanthin" },
   { label: "오메가3", href: "/functions/omega-3" },
   { label: "프로바이오틱스", href: "/functions/probiotics" },
+  { label: "밀크씨슬", href: "/functions/milk-thistle" },
   { label: "글루코사민", href: "/functions/glucosamine" },
   { label: "콘드로이틴", href: "/functions/chondroitin" },
   { label: "마그네슘", href: "/minerals/magnesium" },
