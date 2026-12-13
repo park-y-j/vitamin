@@ -30,6 +30,7 @@ import { Route as ConditionsIndexRouteImport } from './routes/conditions/index'
 import { Route as ConditionsSlugRouteImport } from './routes/conditions/$slug'
 import { Route as FunctionsIndexRouteImport } from './routes/functions/index'
 import { Route as FunctionsSlugRouteImport } from './routes/functions/$slug'
+import { Route as IngredientsIndexRouteImport } from './routes/ingredients/index'
 import { Route as IngredientsSlugRouteImport } from './routes/ingredients/$slug'
 import { Route as MineralsIndexRouteImport } from './routes/minerals/index'
 import { Route as MineralsSlugRouteImport } from './routes/minerals/$slug'
@@ -145,6 +146,11 @@ const FunctionsSlugRoute = FunctionsSlugRouteImport.update({
   path: '/functions/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const IngredientsIndexRoute = IngredientsIndexRouteImport.update({
+  id: '/ingredients/',
+  path: '/ingredients/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IngredientsSlugRoute = IngredientsSlugRouteImport.update({
   id: '/ingredients/$slug',
   path: '/ingredients/$slug',
@@ -218,6 +224,7 @@ export interface FileRoutesByFullPath {
   '/compare/': typeof CompareIndexRoute
   '/conditions/': typeof ConditionsIndexRoute
   '/functions/': typeof FunctionsIndexRoute
+  '/ingredients/': typeof IngredientsIndexRoute
   '/minerals/': typeof MineralsIndexRoute
   '/products/': typeof ProductsIndexRoute
   '/situations/': typeof SituationsIndexRoute
@@ -250,6 +257,7 @@ export interface FileRoutesByTo {
   '/compare': typeof CompareIndexRoute
   '/conditions': typeof ConditionsIndexRoute
   '/functions': typeof FunctionsIndexRoute
+  '/ingredients': typeof IngredientsIndexRoute
   '/minerals': typeof MineralsIndexRoute
   '/products': typeof ProductsIndexRoute
   '/situations': typeof SituationsIndexRoute
@@ -283,6 +291,7 @@ export interface FileRoutesById {
   '/compare/': typeof CompareIndexRoute
   '/conditions/': typeof ConditionsIndexRoute
   '/functions/': typeof FunctionsIndexRoute
+  '/ingredients/': typeof IngredientsIndexRoute
   '/minerals/': typeof MineralsIndexRoute
   '/products/': typeof ProductsIndexRoute
   '/situations/': typeof SituationsIndexRoute
@@ -317,6 +326,7 @@ export interface FileRouteTypes {
     | '/compare/'
     | '/conditions/'
     | '/functions/'
+    | '/ingredients/'
     | '/minerals/'
     | '/products/'
     | '/situations/'
@@ -349,6 +359,7 @@ export interface FileRouteTypes {
     | '/compare'
     | '/conditions'
     | '/functions'
+    | '/ingredients'
     | '/minerals'
     | '/products'
     | '/situations'
@@ -381,6 +392,7 @@ export interface FileRouteTypes {
     | '/compare/'
     | '/conditions/'
     | '/functions/'
+    | '/ingredients/'
     | '/minerals/'
     | '/products/'
     | '/situations/'
@@ -414,6 +426,7 @@ export interface RootRouteChildren {
   CompareIndexRoute: typeof CompareIndexRoute
   ConditionsIndexRoute: typeof ConditionsIndexRoute
   FunctionsIndexRoute: typeof FunctionsIndexRoute
+  IngredientsIndexRoute: typeof IngredientsIndexRoute
   MineralsIndexRoute: typeof MineralsIndexRoute
   ProductsIndexRoute: typeof ProductsIndexRoute
   SituationsIndexRoute: typeof SituationsIndexRoute
@@ -569,6 +582,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FunctionsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ingredients/': {
+      id: '/ingredients/'
+      path: '/ingredients'
+      fullPath: '/ingredients/'
+      preLoaderRoute: typeof IngredientsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ingredients/$slug': {
       id: '/ingredients/$slug'
       path: '/ingredients/$slug'
@@ -662,6 +682,7 @@ const rootRouteChildren: RootRouteChildren = {
   CompareIndexRoute: CompareIndexRoute,
   ConditionsIndexRoute: ConditionsIndexRoute,
   FunctionsIndexRoute: FunctionsIndexRoute,
+  IngredientsIndexRoute: IngredientsIndexRoute,
   MineralsIndexRoute: MineralsIndexRoute,
   ProductsIndexRoute: ProductsIndexRoute,
   SituationsIndexRoute: SituationsIndexRoute,

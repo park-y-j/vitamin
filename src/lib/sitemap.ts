@@ -22,6 +22,7 @@ export function publicPaths() {
     "/compare",
     "/situations",
     "/conditions",
+    "/ingredients",
     "/contents",
     "/about",
     "/contact",

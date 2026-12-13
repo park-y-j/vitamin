@@ -38,7 +38,7 @@ function SearchPage() {
   const conditionHits = query ? conditions.filter((item) => hit(item.slug, item.title, item.english, item.summary)) : conditions;
   const articleHits = query ? articles.filter((item) => hit(item.related.slug, item.title, item.dek)) : articles;
   const groups = [
-    { title: "병", nodes: conditionHits.map((item) => (
+    { title: "질병", nodes: conditionHits.map((item) => (
       <Link key={item.slug} to="/conditions/$slug" params={{ slug: item.slug }} className="block border-b border-line py-3 last:border-0">
         <span className="font-semibold">{item.title}</span>
         <span className="mt-1 block text-sm text-muted">{item.summary}</span>
@@ -62,7 +62,7 @@ function SearchPage() {
         <span className="mt-1 block text-sm text-muted">{item.english}</span>
       </Link>
     )) },
-    { title: "성분", nodes: ingredientHits.map((item) => (
+    { title: "성분심층", nodes: ingredientHits.map((item) => (
       <Link key={item.slug} to="/ingredients/$slug" params={{ slug: item.slug }} className="block border-b border-line py-3 last:border-0">
         <span className="font-semibold">{item.title}</span>
         <span className="mt-1 block text-sm text-muted">{item.category}</span>

@@ -8,7 +8,7 @@ import { pageMeta } from "@/lib/meta";
 export const Route = createFileRoute("/conditions/$slug")({
   head: ({ params }) => {
     const item = conditionBySlug(params.slug);
-    return pageMeta(item?.title ?? "병", item?.summary ?? "병 글을 찾지 못했습니다.", `/conditions/${params.slug}`);
+    return pageMeta(item?.title ?? "질병", item?.summary ?? "질병 글을 찾지 못했습니다.", `/conditions/${params.slug}`);
   },
   component: ConditionPage,
 });
@@ -16,7 +16,7 @@ export const Route = createFileRoute("/conditions/$slug")({
 function ConditionPage() {
   const { slug } = Route.useParams();
   const item = conditionBySlug(slug);
-  if (!item) return <Missing label="병" />;
+  if (!item) return <Missing label="질병" />;
 
   return (
     <Shell back title={item.title}>
@@ -26,7 +26,7 @@ function ConditionPage() {
         <Linked text={item.summary} self={item.slug} />
       </p>
       <Byline />
-      <p className="mt-2 text-xs leading-relaxed text-muted">병의 설명과 연구 범위입니다. 진단과 약을 대신하지 않습니다.</p>
+      <p className="mt-2 text-xs leading-relaxed text-muted">질병의 설명과 연구 범위입니다. 진단과 약을 대신하지 않습니다.</p>
 
       <Block title="어떤 병인가" items={item.about} self={item.slug} />
       <Block title="진료에서 먼저 보는 것" items={item.checked} self={item.slug} />
