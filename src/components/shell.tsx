@@ -39,8 +39,17 @@ function Header({ back, title }: { back?: boolean; title?: string }) {
           </button>
         ) : (
           <Link to="/" className="flex items-center gap-2 px-2">
-            <span className="grid size-8 place-items-center rounded-lg bg-green text-sm font-bold text-white">V</span>
-            <span className="text-lg font-bold tracking-tight text-green-deep">비타민.kr</span>
+            <svg viewBox="0 0 32 32" className="size-8 shrink-0" aria-hidden="true">
+              <rect width="32" height="32" rx="10" fill="#146B38" />
+              <path
+                fill="#F4FBF7"
+                d="M16 6.2c.5 3.6 2.6 6 6.2 7.2-3.5 1-5.5 3.5-6.2 7.6-.6-4.1-2.6-6.6-6.2-7.6C13.4 12.2 15.5 9.8 16 6.2z"
+              />
+              <path d="M16 21.2c0 2.2-.2 3.8-.8 5" stroke="#D7F0E2" strokeWidth="1.15" strokeLinecap="round" fill="none" />
+            </svg>
+            <span className="text-[17px] leading-none font-semibold tracking-[-0.04em] text-ink">
+              비타민<span className="text-[15px] font-medium tracking-normal text-green">.kr</span>
+            </span>
           </Link>
         )}
         {title ? <p className="min-w-0 flex-1 truncate text-base font-semibold">{title}</p> : <span className="flex-1" />}
