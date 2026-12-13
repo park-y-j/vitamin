@@ -51,6 +51,7 @@ function ArticlePage() {
         <Block title="주의" items={article.caution} />
       </section>
 
+      {article.papers.length > 0 ? (
       <section className="mt-8">
         <h2 className="text-lg font-bold">확인한 논문</h2>
         <ul className="mt-3 space-y-3">
@@ -65,6 +66,7 @@ function ArticlePage() {
           ))}
         </ul>
       </section>
+      ) : null}
 
       <div className="mt-6 space-y-3">
         <Link
