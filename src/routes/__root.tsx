@@ -16,6 +16,7 @@ export const Route = createRootRoute({
         content: "과학적 근거로 보는 비타민·영양소 정보와 아이허브 제품 성분 분석",
       },
       { name: "theme-color", content: "#1f8a4c" },
+      { name: "naver-site-verification", content: "7f87e1d3f40197624a17aa5883e07a61c6168a32" },
     ],
     links: [
       { rel: "icon", type: "image/png", href: "/favicon.png" },
