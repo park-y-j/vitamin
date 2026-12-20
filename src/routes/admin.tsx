@@ -7,6 +7,8 @@ import { guidePath, seedProducts, type Guide, type Ingredient, type Product } fr
 import type { CompareBoard } from "@/lib/compares";
 import type { Situation } from "@/lib/situations";
 import { noIndexMeta } from "@/lib/meta";
+import { SignedIn, SignedOut } from "@/lib/auth/gates";
+import { signIn } from "@/lib/auth/client";
 
 export const Route = createFileRoute("/admin")({
   head: () => noIndexMeta("콘텐츠 관리", "/admin"),
@@ -49,6 +51,28 @@ function AdminPage() {
 
   return (
     <Shell title="콘텐츠 관리">
+      <SignedOut>
+        <div className="mt-8 rounded-3xl border border-line bg-surface p-6 text-center">
+          <p className="text-sm text-muted">관리자 화면은 로그인 후 이용할 수 있습니다.</p>
+          <div className="mt-4 flex justify-center gap-2">
+            <button
+              type="button"
+              onClick={() => signIn("grok-google")}
+              className="rounded-full bg-green px-5 py-2 text-sm font-bold text-white"
+            >
+              Google로 로그인
+            </button>
+            <button
+              type="button"
+              onClick={() => signIn("grok-x")}
+              className="rounded-full border border-line px-5 py-2 text-sm font-bold"
+            >
+              X로 로그인
+            </button>
+          </div>
+        </div>
+      </SignedOut>
+      <SignedIn>
       <h1 className="mt-4 text-2xl font-extrabold">콘텐츠 관리</h1>
       <p className="mt-2 text-sm leading-relaxed text-muted">
         이 브라우저에 저장됩니다. 샘플을 고치면 그 기기에서만 바뀌고, 샘플로 되돌릴 수 있습니다.
@@ -340,6 +364,7 @@ function AdminPage() {
           </Block>
         </>
       )}
+      </SignedIn>
     </Shell>
   );
 }
