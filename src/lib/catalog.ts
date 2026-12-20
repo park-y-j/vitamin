@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { listProducts, saveProduct as saveProductServer, deleteProduct as deleteProductServer } from "@/lib/products.server";
 import { compareBoards, type CompareBoard } from "@/lib/compares";
 import {
   mergeBySlug,
@@ -32,6 +33,7 @@ type CatalogState = {
   saveCompare: (item: CompareBoard) => void;
   saveSituation: (item: Situation) => void;
   remove: (bucket: keyof Extras, slug: string) => void;
+  loadProductsFromServer: () => Promise<void>;
 };
 
 export function normalizeExtras(extras: Partial<Extras> | undefined): Extras {
@@ -67,11 +69,14 @@ export const useCatalog = create<CatalogState>()(
           const extras = normalizeExtras(state.extras);
           return { extras: { ...extras, ingredients: mergeBySlug(extras.ingredients, [item]) } };
         }),
-      saveProduct: (product) =>
+      saveProduct: (product) => {
         set((state) => {
           const extras = normalizeExtras(state.extras);
           return { extras: { ...extras, products: mergeBySlug(extras.products, [product]) } };
-        }),
+        });
+        // fire-and-forget server save
+        saveProductServer({ data: product }).catch(() => {});
+      },
       saveCompare: (item) =>
         set((state) => {
           const extras = normalizeExtras(state.extras);
@@ -82,7 +87,7 @@ export const useCatalog = create<CatalogState>()(
           const extras = normalizeExtras(state.extras);
           return { extras: { ...extras, situations: mergeBySlug(extras.situations, [item]) } };
         }),
-      remove: (bucket, slug) =>
+      remove: (bucket, slug) => {
         set((state) => {
           const extras = normalizeExtras(state.extras);
           return {
@@ -91,7 +96,22 @@ export const useCatalog = create<CatalogState>()(
               [bucket]: extras[bucket].filter((item) => item.slug !== slug),
             },
           };
-        }),
+        });
+        if (bucket === "products") {
+          deleteProductServer({ data: slug }).catch(() => {});
+        }
+      },
+      loadProductsFromServer: async () => {
+        try {
+          const remote = await listProducts();
+          set((state) => {
+            const extras = normalizeExtras(state.extras);
+            return { extras: { ...extras, products: mergeBySlug(extras.products, remote) } };
+          });
+        } catch {
+          // ignore, keep local
+        }
+      },
     }),
     { name: "vitamin-kr-catalog" },
   ),
