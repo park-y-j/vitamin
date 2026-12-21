@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
 import { useCatalog, useLibrary } from "@/lib/catalog";
+import { SignedIn } from "@/lib/auth/gates";
 import { seedProducts } from "@/lib/content";
 import { pageMeta } from "@/lib/meta";
 
@@ -20,9 +21,11 @@ function ProductList() {
       <p className="mt-2 text-sm leading-relaxed text-muted">
         아이허브 제품을 성분 단위로 분해합니다. 가격과 재고는 링크에서 확인하세요. 직접 올린 글만 삭제할 수 있습니다.
       </p>
-      <Link to="/admin" className="mt-4 grid h-12 place-items-center rounded-full bg-green text-sm font-bold text-white">
-        주제나 링크로 글 추가
-      </Link>
+      <SignedIn>
+        <Link to="/admin" className="mt-4 grid h-12 place-items-center rounded-full bg-green text-sm font-bold text-white">
+          주제나 링크로 글 추가
+        </Link>
+      </SignedIn>
       <div className="mt-4 grid gap-3">
         {products.map((product) => {
           const uploaded = !samples.has(product.slug);

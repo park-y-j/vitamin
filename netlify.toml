@@ -6,3 +6,23 @@
 
   [redirects.conditions]
     Host = ["vitamin-kr.netlify.app"]
+
+[[redirects]]
+  from = "/diseases"
+  to = "/conditions"
+  status = 301
+
+[[redirects]]
+  from = "/diseases/*"
+  to = "/conditions/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/nutrients"
+  to = "/ingredients"
+  status = 301
+
+[[redirects]]
+  from = "/nutrients/*"
+  to = "/ingredients/:splat"
+  status = 301

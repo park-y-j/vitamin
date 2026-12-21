@@ -75,7 +75,7 @@ function AdminPage() {
       <SignedIn>
       <h1 className="mt-4 text-2xl font-extrabold">콘텐츠 관리</h1>
       <p className="mt-2 text-sm leading-relaxed text-muted">
-        이 브라우저에 저장됩니다. 샘플을 고치면 그 기기에서만 바뀌고, 샘플로 되돌릴 수 있습니다.
+        상품은 서버에 저장되어 모든 방문자에게 보입니다. 가이드·성분 등은 이 브라우저에 저장됩니다.
       </p>
       <div className="mt-4 grid grid-cols-3 gap-2 text-center">
         <Count n={library.guides.length} label="가이드" />

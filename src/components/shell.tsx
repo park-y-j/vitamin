@@ -1,4 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router";
+import { SignedIn } from "@/lib/auth/gates";
 import { Bookmark, ChevronLeft, Menu, Search, X } from "lucide-react";
 import { useState } from "react";
 
@@ -57,7 +58,7 @@ function Header({ back, title }: { back?: boolean; title?: string }) {
         </button>
       </div>
       {open ? (
-        <div className="fixed inset-0 z-40 bg-ink/40" onClick={() => setOpen(false)}>
+        <div className="fixed inset-0 z-40 bg-ink/80" onClick={() => setOpen(false)}>
           <nav
             className="ml-auto flex h-full w-72 flex-col bg-surface p-5"
             onClick={(event) => event.stopPropagation()}
@@ -86,7 +87,7 @@ function Header({ back, title }: { back?: boolean; title?: string }) {
             <MenuLink to="/compare" label="비교" />
             <MenuLink to="/situations" label="상황별" />
             <MenuLink to="/saved" label="저장한 글" />
-            <MenuLink to="/admin" label="콘텐츠 관리" />
+            <SignedIn><MenuLink to="/admin" label="콘텐츠 관리" /></SignedIn>
           </nav>
         </div>
       ) : null}
@@ -128,7 +129,7 @@ function TabBar() {
     { to: "/", label: "홈" },
     { to: "/contents", label: "목록" },
     { to: "/products", label: "제품" },
-    { to: "/admin", label: "관리" },
+    // admin hidden for public
   ] as const;
 
   return (
