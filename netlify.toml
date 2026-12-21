@@ -26,3 +26,294 @@
   from = "/nutrients/*"
   to = "/ingredients/:splat"
   status = 301
+
+# Guide -> Ingredient canonical redirects
+[[redirects]]
+  from = "/functions/alpha-lipoic-acid"
+  to = "/ingredients/alpha-lipoic-acid"
+  status = 301
+
+[[redirects]]
+  from = "/functions/astaxanthin"
+  to = "/ingredients/astaxanthin"
+  status = 301
+
+[[redirects]]
+  from = "/functions/banaba"
+  to = "/ingredients/banaba"
+  status = 301
+
+[[redirects]]
+  from = "/functions/beta-glucan"
+  to = "/ingredients/beta-glucan"
+  status = 301
+
+[[redirects]]
+  from = "/vitamins/biotin"
+  to = "/ingredients/biotin"
+  status = 301
+
+[[redirects]]
+  from = "/functions/bitter-melon"
+  to = "/ingredients/bitter-melon"
+  status = 301
+
+[[redirects]]
+  from = "/minerals/calcium"
+  to = "/ingredients/calcium"
+  status = 301
+
+[[redirects]]
+  from = "/functions/ceramide"
+  to = "/ingredients/ceramide"
+  status = 301
+
+[[redirects]]
+  from = "/functions/chondroitin"
+  to = "/ingredients/chondroitin"
+  status = 301
+
+[[redirects]]
+  from = "/minerals/chromium"
+  to = "/ingredients/chromium"
+  status = 301
+
+[[redirects]]
+  from = "/functions/collagen"
+  to = "/ingredients/collagen"
+  status = 301
+
+[[redirects]]
+  from = "/minerals/copper"
+  to = "/ingredients/copper"
+  status = 301
+
+[[redirects]]
+  from = "/functions/coq10"
+  to = "/ingredients/coq10"
+  status = 301
+
+[[redirects]]
+  from = "/functions/ecklonia"
+  to = "/ingredients/ecklonia"
+  status = 301
+
+[[redirects]]
+  from = "/minerals/fluoride"
+  to = "/ingredients/fluoride"
+  status = 301
+
+[[redirects]]
+  from = "/vitamins/folate"
+  to = "/ingredients/folate"
+  status = 301
+
+[[redirects]]
+  from = "/functions/garcinia"
+  to = "/ingredients/garcinia"
+  status = 301
+
+[[redirects]]
+  from = "/functions/ginkgo"
+  to = "/ingredients/ginkgo"
+  status = 301
+
+[[redirects]]
+  from = "/functions/glucosamine"
+  to = "/ingredients/glucosamine"
+  status = 301
+
+[[redirects]]
+  from = "/functions/glutathione"
+  to = "/ingredients/glutathione"
+  status = 301
+
+[[redirects]]
+  from = "/functions/green-tea-extract"
+  to = "/ingredients/green-tea-extract"
+  status = 301
+
+[[redirects]]
+  from = "/functions/hyaluronic-acid"
+  to = "/ingredients/hyaluronic-acid"
+  status = 301
+
+[[redirects]]
+  from = "/minerals/iodine"
+  to = "/ingredients/iodine"
+  status = 301
+
+[[redirects]]
+  from = "/minerals/iron"
+  to = "/ingredients/iron"
+  status = 301
+
+[[redirects]]
+  from = "/functions/lactium"
+  to = "/ingredients/lactium"
+  status = 301
+
+[[redirects]]
+  from = "/functions/lactoferrin"
+  to = "/ingredients/lactoferrin"
+  status = 301
+
+[[redirects]]
+  from = "/functions/lutein"
+  to = "/ingredients/lutein"
+  status = 301
+
+[[redirects]]
+  from = "/minerals/manganese"
+  to = "/ingredients/manganese"
+  status = 301
+
+[[redirects]]
+  from = "/functions/milk-thistle"
+  to = "/ingredients/milk-thistle"
+  status = 301
+
+[[redirects]]
+  from = "/minerals/molybdenum"
+  to = "/ingredients/molybdenum"
+  status = 301
+
+[[redirects]]
+  from = "/functions/msm"
+  to = "/ingredients/msm"
+  status = 301
+
+[[redirects]]
+  from = "/vitamins/niacin"
+  to = "/ingredients/niacin"
+  status = 301
+
+[[redirects]]
+  from = "/functions/octacosanol"
+  to = "/ingredients/octacosanol"
+  status = 301
+
+[[redirects]]
+  from = "/functions/omega-3"
+  to = "/ingredients/omega-3"
+  status = 301
+
+[[redirects]]
+  from = "/vitamins/pantothenic-acid"
+  to = "/ingredients/pantothenic-acid"
+  status = 301
+
+[[redirects]]
+  from = "/functions/phosphatidylserine"
+  to = "/ingredients/phosphatidylserine"
+  status = 301
+
+[[redirects]]
+  from = "/functions/policosanol"
+  to = "/ingredients/policosanol"
+  status = 301
+
+[[redirects]]
+  from = "/functions/pomegranate"
+  to = "/ingredients/pomegranate"
+  status = 301
+
+[[redirects]]
+  from = "/functions/postbiotics"
+  to = "/ingredients/postbiotics"
+  status = 301
+
+[[redirects]]
+  from = "/functions/prebiotics"
+  to = "/ingredients/prebiotics"
+  status = 301
+
+[[redirects]]
+  from = "/functions/probiotics"
+  to = "/ingredients/probiotics"
+  status = 301
+
+[[redirects]]
+  from = "/functions/propolis"
+  to = "/ingredients/propolis"
+  status = 301
+
+[[redirects]]
+  from = "/functions/red-yeast-rice"
+  to = "/ingredients/red-yeast-rice"
+  status = 301
+
+[[redirects]]
+  from = "/vitamins/riboflavin"
+  to = "/ingredients/riboflavin"
+  status = 301
+
+[[redirects]]
+  from = "/functions/saw-palmetto"
+  to = "/ingredients/saw-palmetto"
+  status = 301
+
+[[redirects]]
+  from = "/minerals/selenium"
+  to = "/ingredients/selenium"
+  status = 301
+
+[[redirects]]
+  from = "/functions/sophora-fruit"
+  to = "/ingredients/sophora-fruit"
+  status = 301
+
+[[redirects]]
+  from = "/functions/theanine"
+  to = "/ingredients/theanine"
+  status = 301
+
+[[redirects]]
+  from = "/vitamins/thiamin"
+  to = "/ingredients/thiamin"
+  status = 301
+
+[[redirects]]
+  from = "/functions/udca"
+  to = "/ingredients/udca"
+  status = 301
+
+[[redirects]]
+  from = "/vitamins/vitamin-a"
+  to = "/ingredients/vitamin-a"
+  status = 301
+
+[[redirects]]
+  from = "/vitamins/vitamin-b12"
+  to = "/ingredients/vitamin-b12"
+  status = 301
+
+[[redirects]]
+  from = "/vitamins/vitamin-b6"
+  to = "/ingredients/vitamin-b6"
+  status = 301
+
+[[redirects]]
+  from = "/vitamins/vitamin-c"
+  to = "/ingredients/vitamin-c"
+  status = 301
+
+[[redirects]]
+  from = "/vitamins/vitamin-e"
+  to = "/ingredients/vitamin-e"
+  status = 301
+
+[[redirects]]
+  from = "/vitamins/vitamin-k"
+  to = "/ingredients/vitamin-k"
+  status = 301
+
+[[redirects]]
+  from = "/functions/zeaxanthin"
+  to = "/ingredients/zeaxanthin"
+  status = 301
+
+[[redirects]]
+  from = "/minerals/zinc"
+  to = "/ingredients/zinc"
+  status = 301

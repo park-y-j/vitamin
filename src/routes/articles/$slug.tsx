@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
 import { Missing } from "@/components/guide-view";
 import { Byline } from "@/components/pieces";
-import { articleBySlug } from "@/lib/articles";
+import { articleBySlug, articles } from "@/lib/articles";
 import { pageMeta } from "@/lib/meta";
 
 export const Route = createFileRoute("/articles/$slug")({
@@ -67,6 +67,22 @@ function ArticlePage() {
         </ul>
       </section>
       ) : null}
+
+      <section className="mt-8">
+        <h2 className="text-lg font-bold">관련 글</h2>
+        <ul className="mt-3 space-y-2">
+          {articles
+            .filter((a) => a.slug !== article.slug)
+            .slice(0, 4)
+            .map((a) => (
+              <li key={a.slug}>
+                <Link to="/articles/$slug" params={{ slug: a.slug }} className="block rounded-2xl border border-line bg-surface p-3 text-sm font-semibold leading-snug">
+                  {a.title}
+                </Link>
+              </li>
+            ))}
+        </ul>
+      </section>
 
       <div className="mt-6 space-y-3">
         <Link

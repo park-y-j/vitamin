@@ -26,7 +26,7 @@ function ConditionPage() {
         <Linked text={item.summary} self={item.slug} />
       </p>
       <Byline />
-      <p className="mt-2 text-xs leading-relaxed text-muted">질병의 설명과 연구 범위입니다. 진단과 약을 대신하지 않습니다.</p>
+      <p className="mt-2 rounded-2xl bg-leaf/40 px-3 py-2 text-xs font-semibold text-green-deep">진료를 대신하지 않습니다. 진단·치료·약 복용은 의사와 상의하세요.</p>
 
       <Block title="어떤 병인가" items={item.about} self={item.slug} />
       <Block title="진료에서 먼저 보는 것" items={item.checked} self={item.slug} />
