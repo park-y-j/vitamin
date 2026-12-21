@@ -67,6 +67,61 @@ function ProductPage() {
         <Byline />
       </article>
 
+      {product.elemental || product.papers?.length ? (
+        <section className="mt-5 space-y-4">
+          <p className="text-sm leading-relaxed">
+            {product.notes[0] ?? ""}
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-sm">
+              <tbody>
+                <tr className="border-b border-line"><td className="py-2 font-medium">브랜드</td><td>{product.brand}</td></tr>
+                <tr className="border-b border-line"><td className="py-2 font-medium">형태</td><td>{product.formNote ?? product.category}</td></tr>
+                <tr className="border-b border-line"><td className="py-2 font-medium">1회 섭취량</td><td>{product.serving}</td></tr>
+                {product.elemental ? <tr className="border-b border-line"><td className="py-2 font-medium">원소/활성 함량</td><td>{product.elemental}</td></tr> : null}
+                {product.totalCount ? <tr className="border-b border-line"><td className="py-2 font-medium">총량</td><td>{product.totalCount}</td></tr> : null}
+                {product.labelUse ? <tr className="border-b border-line"><td className="py-2 font-medium">복용법(라벨)</td><td>{product.labelUse}</td></tr> : null}
+              </tbody>
+            </table>
+          </div>
+          {product.cautionNote ? (
+            <p className="rounded-2xl bg-amber-50 px-3 py-2 text-sm leading-relaxed text-amber-900">{product.cautionNote}</p>
+          ) : null}
+          {product.situationNotes?.length ? (
+            <div>
+              <h2 className="font-bold">이 성분, 상황별로 보면</h2>
+              <ul className="mt-2 space-y-2">
+                {product.situationNotes.map((s) => (
+                  <li key={s.situation} className="text-sm leading-relaxed"><strong>{s.situation}:</strong> {s.note}</li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+          {product.relatedArticles?.length ? (
+            <div>
+              {product.relatedArticles.map((a) => (
+                <Link key={a.href} to={a.href} className="block text-sm font-semibold text-green">→ 관련 글: {a.label}</Link>
+              ))}
+            </div>
+          ) : null}
+          {product.papers?.length ? (
+            <div>
+              <h2 className="font-bold">확인한 논문</h2>
+              <ul className="mt-2 space-y-2">
+                {product.papers.map((p) => (
+                  <li key={p.pmid} className="text-sm">
+                    <a href={p.url} target="_blank" rel="noreferrer" className="font-semibold">{p.title}</a>
+                    <span className="text-muted"> · {p.year} · PMID {p.pmid}</span>
+                    <p className="mt-1 text-muted">{p.finding}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+          <p className="text-xs text-muted">이미지 출처: {product.imageSource === "affiliate" ? "아이허브 제휴 프로그램 제공" : product.imageSource === "photo" ? "직접 촬영" : "미표기"}</p>
+        </section>
+      ) : null}
+
       {tab === "성분 분석" ? (
         <section className="mt-5">
           <h2 className="text-lg font-bold">성분 분석</h2>

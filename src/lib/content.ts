@@ -48,9 +48,18 @@ export type Product = {
   name: string;
   sku: string;
   image: string;
+  imageSource?: "affiliate" | "photo";
   category: string;
   affiliateUrl: string;
   serving: string;
+  elemental?: string;
+  totalCount?: string;
+  labelUse?: string;
+  formNote?: string;
+  cautionNote?: string;
+  situationNotes?: { situation: string; note: string }[];
+  relatedArticles?: { href: string; label: string }[];
+  papers?: { title: string; year: string; pmid: string; url: string; finding: string }[];
   lines: IngredientLine[];
   pros: string[];
   cons: string[];
@@ -2416,6 +2425,51 @@ export const seedIngredients: Ingredient[] = [
 ];
 
 export const seedProducts: Product[] = [
+  {
+    slug: "now-magnesium-glycinate-180",
+    brand: "NOW Foods",
+    name: "마그네슘 글리시네이트 180정",
+    sku: "NOW-MAG-GLYC-180",
+    image: "/images/product-mag.jpg",
+    imageSource: "affiliate",
+    category: "마그네슘",
+    affiliateUrl: "https://kr.iherb.com/pr/now-foods-magnesium-glycinate-180-tablets-100-mg-per-tablet/88819?rcode=AEB6838",
+    serving: "2정",
+    elemental: "200mg (미국 기준치 48%)",
+    totalCount: "180정 = 90회분",
+    labelUse: "음식과 함께 1일 1~2회 2정",
+    formNote: "마그네슘 비스글리시네이트 정제. 산화마그네슘 없음 (버퍼드 형태 아님)",
+    cautionNote: "라벨대로 하루 2회 먹으면 400mg으로 미국 보충제 상한 350mg을 넘습니다. 종합비타민과 함께 먹으면 중복 섭취도 확인하세요.",
+    situationNotes: [
+      { situation: "수면", note: "글리시네이트가 수면에 낫다는 근거는 아직 약합니다. 형태 간 우열은 입증되지 않았습니다." },
+      { situation: "근경련", note: "2020년 코크란 리뷰는 고령자 다리 경련 예방에 임상적으로 의미 있는 효과가 있을 가능성이 낮다고 결론냈습니다. \"경련에 좋다\"고 쓰면 안 됩니다." },
+      { situation: "부족 신호", note: "식사가 부실하거나 이뇨제 복용 중이면 부족 가능성을 먼저 확인하세요." },
+    ],
+    relatedArticles: [
+      { href: "/articles/magnesium-symptoms", label: "마그네슘 효능과 부족 증상, 영양제는 어디서 멈추나" },
+    ],
+    papers: [
+      {
+        title: "Magnesium for skeletal muscle cramps",
+        year: "2020",
+        pmid: "32956536",
+        url: "https://pubmed.ncbi.nlm.nih.gov/32956536/",
+        finding: "고령자 다리 경련 예방에 임상적으로 의미 있는 효과가 있을 가능성이 낮음.",
+      },
+    ],
+    lines: [
+      { name: "원소 마그네슘", amount: "200mg", note: "1회 2정 기준. 원료 무게 2,000mg과 구분.", ingredientSlug: "magnesium" },
+    ],
+    pros: ["비스글리시네이트 형태로 위장 부담이 적다고 알려져 있음", "산화마그네슘이 섞여 있지 않음"],
+    cons: ["라벨 상한 복용 시 미국 보충제 상한 350mg 초과", "수면·경련 효능은 근거가 약함"],
+    who: ["원소 마그네슘 함량을 명확히 보고 싶은 사람", "산화마그네슘이 맞지 않았던 사람"],
+    notes: [
+      "한 알에 원소 마그네슘 100mg, 1회 2알이면 200mg입니다.",
+      "라벨의 원료량 2,000mg은 비스글리시네이트 원료 무게입니다. 몸이 쓰는 마그네슘은 200mg입니다.",
+    ],
+    guideSlug: "magnesium",
+  },
+
   {
     slug: "doctors-best-d3-5000",
     brand: "Doctor's Best",
