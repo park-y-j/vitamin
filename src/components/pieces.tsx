@@ -125,3 +125,11 @@ export function AffiliateNote() {
     </p>
   );
 }
+
+export function ThinNotice() {
+  return (
+    <p className="mt-3 rounded-2xl bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900">
+      발행 보류: 이 글은 아직 논문 수치·표본 수·용량이 충분히 채워지지 않았습니다. 참고용으로만 보세요.
+    </p>
+  );
+}

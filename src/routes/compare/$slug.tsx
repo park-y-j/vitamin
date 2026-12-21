@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
 import { Missing } from "@/components/guide-view";
-import { Byline } from "@/components/pieces";
+import { Byline, ThinNotice } from "@/components/pieces";
 import { useLibrary } from "@/lib/catalog";
 import { compareBoards } from "@/lib/compares";
 import { pageMeta } from "@/lib/meta";
@@ -25,6 +25,31 @@ function ComparePage() {
       <h1 className="mt-4 text-2xl font-extrabold tracking-tight">{board.title}</h1>
       <p className="mt-3 text-sm leading-relaxed text-muted">{board.summary}</p>
       <Byline />
+      <ThinNotice />
+      <div className="mt-5 overflow-x-auto">
+        <table className="w-full min-w-[480px] border-collapse text-sm">
+          <thead>
+            <tr className="border-b border-line bg-surface">
+              <th className="p-2 text-left font-semibold">항목</th>
+              {board.columns.map((col) => (
+                <th key={col.title} className="p-2 text-left font-semibold">{col.title}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {Array.from(new Set(board.columns.flatMap((col) => col.points.map((p) => p.label)))).map((label) => (
+              <tr key={label} className="border-b border-line">
+                <td className="p-2 font-medium text-muted">{label}</td>
+                {board.columns.map((col) => {
+                  const point = col.points.find((p) => p.label === label);
+                  return <td key={col.title} className="p-2">{point?.value ?? "-"}</td>;
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
       <div className="mt-5 grid gap-3">
         {board.columns.map((column) => (
           <article key={column.title} className="rounded-3xl border border-line bg-surface p-4">

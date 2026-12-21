@@ -23,7 +23,7 @@ export type Condition = {
 export const conditions: Condition[] = [
   {
     slug: "hypertension",
-    title: "고혈압",
+    title: "고혈압이 있으면 심장과 뇌가 나빠지나",
     english: "Hypertension",
     summary: "혈압이 계속 높은 상태입니다. 영양제가 혈압약을 대신한 연구는 아래에 없습니다.",
     about: [
@@ -61,7 +61,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "diabetes",
-    title: "당뇨병",
+    title: "당뇨병이 있으면 혈관과 눈이 나빠지나",
     english: "Diabetes",
     summary: "피 속 포도당이 높게 유지되는 병입니다. 혈관이 망가지는 이유가 되기도 합니다.",
     about: [
@@ -104,7 +104,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "dyslipidemia",
-    title: "고지혈증",
+    title: "고지혈증이 있으면 혈관이 좁아지나요",
     english: "Dyslipidemia",
     summary: "피 속 지질이 기준과 다른 상태입니다. LDL, 중성지방, HDL은 같은 숫자가 아닙니다.",
     about: [
@@ -151,7 +151,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "atherosclerosis",
-    title: "동맥경화",
+    title: "동맥경화가 있으면 심장 혈관이 좁아지나요",
     english: "Atherosclerosis",
     summary: "동맥 벽에 지질이 쌓여 통로가 좁아지는 변화입니다. 콜레스테롤 숫자와 같은 말은 아닙니다.",
     about: [
@@ -1220,7 +1220,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "osteoporosis",
-    title: "골다공증",
+    title: "골다공증이 있으면 허리가 아픈가요",
     english: "Osteoporosis",
     summary: "뼈의 양이 줄어 작은 충격에도 부러지기 쉬운 상태입니다. 허리와 고관절, 손목이 흔한 자리입니다.",
     about: [
@@ -1878,7 +1878,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "fatty-liver",
-    title: "지방간",
+    title: "지방간이 있으면 배가 아프거나 피로한가요",
     english: "Fatty liver",
     summary: "간세포에 지방이 쌓인 상태입니다. 술과 관계없는 경우가 많고, 그중 염증이 있으면 지방간염이라고 나눕니다.",
     about: [

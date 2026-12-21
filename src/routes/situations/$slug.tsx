@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
 import { Missing } from "@/components/guide-view";
-import { Byline } from "@/components/pieces";
+import { Byline, ThinNotice } from "@/components/pieces";
 import { useLibrary } from "@/lib/catalog";
 import { productsForSituation } from "@/lib/related";
 import { pageMeta } from "@/lib/meta";
@@ -27,6 +27,7 @@ function SituationPage() {
       <h1 className="mt-4 text-3xl font-extrabold tracking-tight">{item.title}</h1>
       <p className="mt-3 text-sm leading-relaxed text-muted">{item.summary}</p>
       <Byline />
+      <ThinNotice />
       <section className="mt-6 rounded-3xl border border-line bg-surface p-4">
         <h2 className="font-bold">먼저 확인</h2>
         <ul className="mt-3 space-y-2">

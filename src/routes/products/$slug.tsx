@@ -161,6 +161,20 @@ function ProductPage() {
         </section>
       ) : null}
 
+      <section className="mt-8 rounded-3xl border border-line bg-surface p-4">
+        <h2 className="font-bold">제품 점수 기준</h2>
+        <p className="mt-2 text-sm leading-relaxed text-muted">
+          현재 이 사이트는 숫자 점수를 매기지 않습니다. 점수를 표시할 경우 아래 기준을 공개합니다.
+        </p>
+        <ul className="mt-3 space-y-1 text-sm leading-relaxed">
+          <li>· 라벨에 적힌 성분·함량·형태가 연구 용량과 얼마나 가까운지</li>
+          <li>· 상한 섭취량을 넘는지, 다른 제품과 겹치는지</li>
+          <li>· 근거가 있는 대상(결핍, 특정 질환)과 일반인 유지가 구분되는지</li>
+          <li>· 과장된 효능 표현이 없는 제품 설명인지</li>
+        </ul>
+        <p className="mt-2 text-xs text-muted">기준이 명확하지 않으면 점수를 표시하지 않습니다.</p>
+      </section>
+
       <div className="mt-6 space-y-3">
         <AffiliateNote />
         {guide ? (
