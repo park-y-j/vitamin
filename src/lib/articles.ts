@@ -18,11 +18,15 @@ export type Article = {
   limit: string[];
   caution: string[];
   papers: { pmid: string; source: string; finding: string }[];
+  written?: string;
+  checked?: string;
 };
 
 export const articles: Article[] = [
   {
     slug: "vitamin-d-who",
+    written: "2026-12-01",
+    checked: "2026-12-21",
     title: "비타민 D는 누구에게 의미가 있나",
     dek: "건강한 성인 2만 명에게 2,000 IU를 줘도 암과 심장병은 줄지 않았습니다. 피검사에서 부족한 사람을 채우는 일과는 다릅니다.",
     related: { href: "/vitamins/$slug", slug: "vitamin-d", label: "비타민 D 기준 글" },
@@ -85,6 +89,8 @@ export const articles: Article[] = [
   },
   {
     slug: "omega-3-trials",
+    written: "2026-12-02",
+    checked: "2026-12-21",
     title: "오메가3, 심장 연구가 서로 다른 이유",
     dek: "생선기름 1통, 정제된 EPA만 4 g, EPA와 DHA를 섞은 고용량은 같은 약이 아닙니다. 중성지방이 내려도 심장병이 준 것은 아닙니다.",
     related: { href: "/functions/$slug", slug: "omega-3", label: "오메가3 기준 글" },
@@ -164,6 +170,8 @@ export const articles: Article[] = [
   },
   {
     slug: "vitamin-a-high-dose",
+    written: "2026-12-03",
+    checked: "2026-12-21",
     title: "비타민 A를 많이 매일 먹으면 안 되는 이유",
     dek: "레티놀 25,000 IU는 하루 상한의 두 배가 넘습니다. 베타카로틴과 같은 비타민 A가 아닙니다.",
     related: { href: "/vitamins/$slug", slug: "vitamin-a", label: "비타민 A 기준 글" },
@@ -226,6 +234,8 @@ export const articles: Article[] = [
   },
   {
     slug: "folate-who",
+    written: "2026-12-04",
+    checked: "2026-12-21",
     title: "엽산은 누가 먹는지, 연구가 말해 주는 것",
     dek: "재발을 줄인 연구는, 이미 한 번 그런 임신을 한 여성에게 엽산 4 mg을 준 것입니다. 흔히 말하는 400 μg의 10배입니다.",
     related: { href: "/vitamins/$slug", slug: "folate", label: "엽산 기준 글" },
@@ -288,6 +298,8 @@ export const articles: Article[] = [
   },
   {
     slug: "magnesium-elemental",
+    written: "2026-12-05",
+    checked: "2026-12-21",
     title: "마그네슘은 통에 적힌 mg을 그대로 보면 안 된다",
     dek: "산화마그네슘 400 mg과 글리시네이트 400 mg은 같은 마그네슘이 아닙니다. 비교할 숫자는 그 안의 실제 마그네슘입니다.",
     related: { href: "/minerals/$slug", slug: "magnesium", label: "마그네슘 기준 글" },
@@ -350,6 +362,8 @@ export const articles: Article[] = [
   },
   {
     slug: "vitamin-interactions",
+    written: "2026-12-06",
+    checked: "2026-12-21",
     title: "비타민을 같이 먹으면 서로 영향이 있나",
     dek: "같이 먹는다고 효과가 커진다는 뜻은 아닙니다. 확인된 것은 약과 겹치는 경우, 그리고 한 비타민이 다른 비타민의 부족을 가리는 경우입니다.",
     related: { href: "/vitamins/$slug", slug: "vitamin-k", label: "비타민 K 기준 글" },
@@ -451,6 +465,8 @@ export const articles: Article[] = [
   },
   {
     slug: "heart-what-helps",
+    written: "2026-12-07",
+    checked: "2026-12-21",
     title: "심장병에는 뭐가 좋은가",
     dek: "건강한 사람에게 비타민 D나 생선기름 1 g을 더 줘도 심장병은 줄지 않았습니다. 줄었다고 말할 수 있는 경우는 약도, 사람도 다릅니다.",
     related: { href: "/conditions/$slug", slug: "heart-disease", label: "심장병 기준 글" },
@@ -540,6 +556,8 @@ export const articles: Article[] = [
   },
   {
     slug: "liver-and-fatigue",
+    written: "2026-12-08",
+    checked: "2026-12-21",
     title: "간은 왜 피로와 관계가 있을까",
     dek: "‘간이 피로해서 피곤하다’는 말은 질병 이름이 아닙니다. 피곤한 이유가 간인 사람도 있고, 잠이 모자라서 피곤한 사람도 있습니다. 영양제 하나로 바로 없어지지는 않습니다.",
     related: { href: "/conditions/$slug", slug: "fatty-liver", label: "지방간 기준 글" },
@@ -614,6 +632,8 @@ export const articles: Article[] = [
   },
   {
     slug: "why-b-vitamins",
+    written: "2026-12-09",
+    checked: "2026-12-21",
     title: "비타민 B군은 왜 여러 종류로 나뉠까",
     dek: "비타민 B는 하나의 성분이 아닙니다. 번호마다 하는 일, 하루 양, 모자라면 생기는 일이 다릅니다.",
     related: { href: "/vitamins/$slug", slug: "vitamin-b12", label: "비타민 B12 기준 글" },
@@ -683,6 +703,8 @@ export const articles: Article[] = [
   },
   {
     slug: "fatty-liver-care",
+    written: "2026-12-10",
+    checked: "2026-12-21",
     title: "지방간은 왜 생기고 어떻게 관리할까",
     dek: "간에 지방이 쌓인 상태입니다. 체중을 줄인 사람과, 비타민 E 800 IU를 받은 사람은 대상이 다릅니다.",
     related: { href: "/conditions/$slug", slug: "fatty-liver", label: "지방간 기준 글" },
@@ -757,6 +779,8 @@ export const articles: Article[] = [
   },
   {
     slug: "smoker-vitamin-a",
+    written: "2026-12-11",
+    checked: "2026-12-21",
     title: "담배를 피우는 사람이 비타민 A를 많이 먹으면 왜 안 되나",
     dek: "담배를 피우는 남자에게 베타카로틴을 많이 줬더니 폐암이 줄지 않고 18% 더 많았습니다. 당근을 먹는 일과는 다릅니다.",
     related: { href: "/vitamins/$slug", slug: "vitamin-a", label: "비타민 A 기준 글" },
@@ -824,6 +848,8 @@ export const articles: Article[] = [
   },
   {
     slug: "magnesium-symptoms",
+    written: "2026-12-12",
+    checked: "2026-12-21",
     title: "마그네슘 효능과 부족 증상, 영양제는 어디서 멈추나",
     dek: "눈이 떨린다고 마그네슘이 모자란 것은 아닙니다. 나이 든 사람의 다리 쥐는 영양제로 의미 있게 줄지 않았습니다.",
     related: { href: "/minerals/$slug", slug: "magnesium", label: "마그네슘 기준 글" },
@@ -894,6 +920,8 @@ export const articles: Article[] = [
   },
   {
     slug: "flu-a-b",
+    written: "2026-12-13",
+    checked: "2026-12-21",
     title: "독감 증상은 어떤 순서로 오고, A형과 B형은 어떻게 다른가",
     dek: "독감은 보통 갑자기 시작됩니다. 열, 기침, 몸살의 순서는 사람마다 다릅니다. 느끼는 증상만으로 A형과 B형을 가르지 않습니다.",
     related: { href: "/conditions/$slug", slug: "pneumonia", label: "폐렴 기준 글" },
@@ -959,6 +987,8 @@ export const articles: Article[] = [
   },
   {
     slug: "mounjaro-wegovy",
+    written: "2026-12-14",
+    checked: "2026-12-21",
     title: "마운자로 가격과 위고비 처방, 확인된 것은 어디까지인가",
     dek: "둘 다 영양제가 아닙니다. 가격은 병원과 용량마다 다르고, 체중이 준 숫자는 당뇨가 없는 사람에게 약과 생활을 같이 한 연구입니다.",
     related: { href: "/conditions/$slug", slug: "diabetes", label: "당뇨병 기준 글" },
@@ -1039,6 +1069,8 @@ export const articles: Article[] = [
   },
   {
     slug: "magnesium-foods",
+    written: "2026-12-15",
+    checked: "2026-12-21",
     title: "마그네슘 많은 음식 7가지, 한 번에 얼마인가",
     dek: "100g에 많다는 말과, 실제로 한 번 먹는 양은 다릅니다. 아래 숫자는 미국 식품 자료의 평균이고, 영양제 연구는 아닙니다.",
     related: { href: "/minerals/$slug", slug: "magnesium", label: "마그네슘 기준 글" },
@@ -1101,6 +1133,8 @@ export const articles: Article[] = [
 
 {
     slug: "diabetes-vision",
+    written: "2026-12-16",
+    checked: "2026-12-21",
     title: "당뇨가 있으면 시력이 저하 되나요?",
     dek: "모든 당뇨 환자가 바로 시력이 떨어지는 것은 아닙니다. 혈당이 오래 높으면 망막 혈관이 손상되어 시력이 떨어질 수 있습니다.",
     related: { href: "/conditions/$slug", slug: "diabetes", label: "당뇨병 기준 글" },
@@ -1159,6 +1193,8 @@ export const articles: Article[] = [
   },
   {
     slug: "hypertension-stroke",
+    written: "2026-12-17",
+    checked: "2026-12-21",
     title: "고혈압이 있으면 뇌졸중 위험이 높아지나요?",
     dek: "고혈압은 뇌졸중의 가장 큰 수정 가능한 위험 요인 중 하나입니다. 혈압을 관리하면 위험이 줄어듭니다.",
     related: { href: "/conditions/$slug", slug: "hypertension", label: "고혈압 기준 글" },
@@ -1217,6 +1253,8 @@ export const articles: Article[] = [
   },
   {
     slug: "pylori-cancer",
+    written: "2026-12-18",
+    checked: "2026-12-21",
     title: "헬리코박터가 있으면 위암에 걸리나요?",
     dek: "헬리코박터 파일로리 감염은 위암의 주요 위험 요인입니다. 제균 치료를 하면 위험이 줄어듭니다.",
     related: { href: "/conditions/$slug", slug: "gastric-cancer", label: "위암" },
@@ -1273,6 +1311,8 @@ export const articles: Article[] = [
   },
   {
     slug: "diabetes-feet",
+    written: "2026-12-19",
+    checked: "2026-12-21",
     title: "당뇨가 있으면 발이 저리고 아프나요?",
     dek: "당뇨 환자의 상당수에서 말초신경병증이 생깁니다. 발의 저림, 화끈거림, 통증으로 나타날 수 있습니다.",
     related: { href: "/conditions/$slug", slug: "diabetes", label: "당뇨병 기준 글" },
@@ -1331,6 +1371,8 @@ export const articles: Article[] = [
   },
   {
     slug: "fatty-liver-pain",
+    written: "2026-12-20",
+    checked: "2026-12-21",
     title: "지방간이 있으면 배가 아프나요?",
     dek: "단순 지방간은 보통 증상이 없습니다. 염증이 동반되거나 진행되면 오른쪽 윗배 불편감이 생길 수 있습니다.",
     related: { href: "/conditions/$slug", slug: "fatty-liver", label: "지방간 기준 글" },
@@ -1381,6 +1423,8 @@ export const articles: Article[] = [
   },
   {
     slug: "osteoporosis-pain",
+    written: "2026-12-21",
+    checked: "2026-12-21",
     title: "골다공증이 있으면 허리가 아프나요?",
     dek: "골다공증 자체는 보통 통증이 없습니다. 골절이 생기면 허리나 등이 아플 수 있습니다.",
     related: { href: "/conditions/$slug", slug: "osteoporosis", label: "골다공증" },
@@ -1431,6 +1475,8 @@ export const articles: Article[] = [
   },
   {
     slug: "thyroid-weight",
+    written: "2026-12-22",
+    checked: "2026-12-21",
     title: "갑상선 기능이 이상하면 체중이 변하나요?",
     dek: "기능 항진이면 체중이 줄고, 저하이면 늘 수 있습니다. 다른 원인도 많으니 검사로 확인합니다.",
     related: { href: "/conditions/$slug", slug: "hypothyroidism", label: "갑상선기능저하" },
@@ -1483,6 +1529,8 @@ export const articles: Article[] = [
   },
   {
     slug: "glaucoma-pain",
+    written: "2026-12-23",
+    checked: "2026-12-21",
     title: "녹내장이 있으면 눈이 아프나요?",
     dek: "개방각 녹내장은 대부분 통증이 없습니다. 급성 폐쇄각 녹내장은 심한 통증과 시력 저하가 옵니다.",
     related: { href: "/conditions/$slug", slug: "glaucoma", label: "녹내장" },
@@ -1533,6 +1581,8 @@ export const articles: Article[] = [
   },
   {
     slug: "gout-beer",
+    written: "2026-12-24",
+    checked: "2026-12-21",
     title: "통풍이 있으면 맥주를 마시면 안 되나요?",
     dek: "맥주 등 알코올은 요산 수치를 올리고 통풍 발작을 유발할 수 있습니다. 피하는 것이 권장됩니다.",
     related: { href: "/conditions/$slug", slug: "gout", label: "통풍" },
@@ -1583,6 +1633,8 @@ export const articles: Article[] = [
   },
   {
     slug: "gerd-supplement",
+    written: "2026-12-25",
+    checked: "2026-12-21",
     title: "역류성 식도염에 영양제가 도움이 되나요?",
     dek: "역류성 식도염의 기본 치료는 생활 습관과 위산 억제제입니다. 영양제가 증상을 없앤다는 강력한 근거는 없습니다.",
     related: { href: "/conditions/$slug", slug: "gerd", label: "역류성 식도염" },
@@ -1633,6 +1685,8 @@ export const articles: Article[] = [
   },
   {
     slug: "diabetes-kidney",
+    written: "2026-12-26",
+    checked: "2026-12-21",
     title: "당뇨가 있으면 신장이 나빠지나요?",
     dek: "모든 당뇨 환자가 바로 콩팥이 나빠지는 것은 아닙니다. 혈당이 오래 높으면 단백뇨가 생기고 콩팥 기능이 떨어질 수 있습니다.",
     related: { href: "/conditions/$slug", slug: "diabetes", label: "당뇨병 기준 글" },
@@ -1691,6 +1745,8 @@ export const articles: Article[] = [
   },
   {
     slug: "hypertension-heart",
+    written: "2026-12-27",
+    checked: "2026-12-21",
     title: "고혈압이 있으면 심장이 나빠지나요?",
     dek: "혈압이 오래 높으면 심장 근육이 두꺼워지고, 나중에 심부전이 생길 위험이 높아집니다. 모든 고혈압 환자가 바로 심부전에 걸리는 것은 아닙니다.",
     related: { href: "/conditions/$slug", slug: "hypertension", label: "고혈압 기준 글" },
@@ -1749,6 +1805,8 @@ export const articles: Article[] = [
   },
   {
     slug: "dyslipidemia-atherosclerosis",
+    written: "2026-12-28",
+    checked: "2026-12-21",
     title: "고지혈증이 있으면 혈관이 좁아지나요?",
     dek: "피 속 LDL 콜레스테롤이 높으면 동맥 벽에 지질이 쌓여 혈관이 좁아질 수 있습니다. 모든 고지혈증이 바로 막히는 것은 아닙니다.",
     related: { href: "/conditions/$slug", slug: "dyslipidemia", label: "고지혈증 기준 글" },
@@ -1807,6 +1865,8 @@ export const articles: Article[] = [
   },
   {
     slug: "atherosclerosis-coronary",
+    written: "2026-12-29",
+    checked: "2026-12-21",
     title: "동맥경화가 있으면 심장 혈관이 좁아지나요?",
     dek: "동맥 벽에 지질이 쌓이면 심장으로 가는 혈관도 좁아질 수 있습니다. 모든 동맥경화가 바로 심근경색으로 가는 것은 아닙니다.",
     related: { href: "/conditions/$slug", slug: "atherosclerosis", label: "동맥경화 기준 글" },
@@ -1865,6 +1925,8 @@ export const articles: Article[] = [
   },
   {
     slug: "coronary-angina",
+    written: "2026-12-30",
+    checked: "2026-12-21",
     title: "관상동맥질환이 있으면 가슴이 아프나요?",
     dek: "관상동맥이 좁아지면 가슴이 아플 수 있습니다. 하지만 모든 환자가 가슴 통증을 느끼는 것은 아닙니다.",
     related: { href: "/conditions/$slug", slug: "coronary", label: "관상동맥질환 기준 글" },

@@ -23,7 +23,7 @@ function ArticlePage() {
       <p className="mt-4 text-xs font-semibold text-green">누구에게, 얼마를, 어디까지</p>
       <h1 className="mt-2 text-2xl font-extrabold leading-snug tracking-tight">{article.title}</h1>
       <p className="mt-3 text-sm leading-relaxed text-muted">{article.dek}</p>
-      <Byline />
+      <Byline written={article.written} checked={article.checked} />
 
       <dl className="mt-5 grid grid-cols-2 gap-2">
         {article.facts.map((fact) => (

@@ -19,10 +19,12 @@ export function SearchField({ initial = "" }: { initial?: string }) {
   );
 }
 
-export function Byline() {
+export function Byline({ written, checked }: { written?: string; checked?: string } = {}) {
+  const w = written ?? site.checked;
+  const k = checked ?? site.checked;
   return (
     <p className="mt-3 text-sm leading-relaxed">
-      작성 {site.author} · 확인 {site.checked}
+      작성 {site.author} · 작성일 {w} · 확인 {k}
       <span className="mt-1 block">
         <Link to="/about" className="font-semibold text-green">
           작성자

@@ -190,7 +190,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "coronary",
-    title: "관상동맥질환",
+    title: "관상동맥질환이 있으면 가슴이 아프나요",
     english: "Coronary artery disease",
     summary: "심장 근육에 피를 보내는 혈관이 좁아지거나 막히는 병입니다. 협심증이 그 증상인 경우가 있습니다.",
     about: [
@@ -224,7 +224,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "heart-attack",
-    title: "심근경색",
+    title: "심근경색이 오면 영양제로 예방할 수 있나요",
     english: "Myocardial infarction",
     summary: "심장 근육에 가는 피가 막혀 그 부위가 상하는 일입니다. 지난 뒤의 약과, 예방으로 검색하는 영양제는 다릅니다.",
     about: [
@@ -262,7 +262,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "stroke",
-    title: "뇌졸중",
+    title: "뇌졸중이 있으면 다시 올 위험이 있나요",
     english: "Stroke",
     summary: "뇌 혈관이 막히거나 터져 뇌 기능이 갑자기 떨어지는 병입니다. 중풍이라고 부르기도 합니다.",
     about: [
@@ -298,7 +298,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "pad",
-    title: "말초동맥질환",
+    title: "말초동맥질환이 있으면 걸을 때 다리가 아프나요",
     english: "Peripheral artery disease",
     summary: "다리로 가는 동맥이 좁아져 걸을 때 종아리가 아픈 병이 대표적입니다.",
     about: [
@@ -331,7 +331,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "venous-thrombosis",
-    title: "정맥혈전",
+    title: "정맥혈전이 있으면 다리나 폐에 문제가 생기나요",
     english: "Venous thromboembolism",
     summary: "정맥에 피가 엉겨 붙는 병입니다. 다리 깊이 생기면 심부정맥혈전, 폐로 가면 폐색전이라고 부릅니다.",
     about: [
@@ -369,7 +369,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "metabolic-syndrome",
-    title: "대사증후군",
+    title: "대사증후군이 있으면 심장병 위험이 높아지나요",
     english: "Metabolic syndrome",
     summary: "배 둘레, 혈압, 혈당, 중성지방, HDL이 여러 개 겹친 상태입니다. 병 이름 하나가 치료 하나인 것은 아닙니다.",
     about: [
@@ -402,7 +402,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "cataract",
-    title: "백내장",
+    title: "백내장이 있으면 시력이 떨어지나요",
     english: "Cataract",
     summary: "눈 속 수정체가 흐려져 시야가 뿌옇게 되는 병입니다. 영양제가 이미 흐려진 수정체를 맑게 되돌리지는 않습니다.",
     about: [
@@ -435,7 +435,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "glaucoma",
-    title: "녹내장",
+    title: "녹내장이 있으면 눈이 아프나요",
     english: "Glaucoma",
     summary: "시신경이 손상되고 시야가 좁아지는 병입니다. 안압이 높은 경우가 많지만, 안압이 정상이어도 생깁니다.",
     about: [
@@ -467,7 +467,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "amd",
-    title: "황반변성",
+    title: "황반변성이 있으면 시력이 떨어지나요",
     english: "Age-related macular degeneration",
     summary: "망막 한가운데가 나빠져 중심 시야가 흐려지거나 휘어 보이는 병입니다. 나이 든 사람에서 이야기됩니다.",
     about: [
@@ -509,7 +509,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "diabetic-retinopathy",
-    title: "당뇨망막병증",
+    title: "당뇨망막병증이 있으면 시력이 떨어지나요",
     english: "Diabetic retinopathy",
     summary: "당뇨로 망막 혈관이 상하는 병입니다. 눈 영양제보다 혈당 치료가 연구된 쪽입니다.",
     about: [
@@ -542,7 +542,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "dry-eye",
-    title: "안구건조",
+    title: "안구건조가 있으면 눈이 아프거나 침침한가요",
     english: "Dry eye disease",
     summary: "눈물이 부족하거나 빨리 말라 눈이 시리고 뻑뻑한 병입니다. 화면과 건조한 공기가 흔한 이유입니다.",
     about: [
@@ -574,7 +574,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "retinal-detachment",
-    title: "망막박리",
+    title: "망막박리가 있으면 시력이 갑자기 떨어지나요",
     english: "Retinal detachment",
     summary: "망막이 눈 벽에서 떨어지는 병입니다. 영양으로 붙이는 병이 아닙니다.",
     about: [
@@ -601,7 +601,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "cerebral-infarct",
-    title: "뇌경색",
+    title: "뇌경색이 있으면 마비나 언어 장애가 오나요",
     english: "Ischemic stroke",
     summary: "뇌 혈관이 막혀 그 부위의 뇌가 상하는 뇌졸중입니다. 피가 터진 뇌출혈과 약이 다릅니다.",
     about: [
@@ -634,7 +634,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "brain-hemorrhage",
-    title: "뇌출혈",
+    title: "뇌출혈이 있으면 갑자기 의식이 떨어지나요",
     english: "Intracerebral hemorrhage",
     summary: "뇌 안에서 혈관이 터져 피가 고이는 병입니다. 피를 묽게 하는 약은 이 상황에서 해가 될 수 있습니다.",
     about: [
@@ -700,7 +700,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "alzheimer",
-    title: "알츠하이머",
+    title: "알츠하이머가 있으면 기억이 떨어지나요",
     english: "Alzheimer disease",
     summary: "기억이 점점 나빠지는 치매의 한 종류입니다. 아직 병이 없는 사람의 영양제 결과는 아닙니다.",
     about: [
@@ -732,7 +732,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "parkinson",
-    title: "파킨슨병",
+    title: "파킨슨병이 있으면 손이 떨리나요",
     english: "Parkinson disease",
     summary: "손이 떨리고 움직임이 느려지는 병입니다. 도파민을 만드는 신경이 줄어듭니다.",
     about: [
@@ -764,7 +764,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "migraine",
-    title: "편두통",
+    title: "편두통이 있으면 한쪽 머리가 아프나요",
     english: "Migraine",
     summary: "한쪽 머리가 아프고, 빛이나 소리에 예민해지거나 속이 메스꺼운 두통입니다. 긴장으로 묵직한 두통과는 다릅니다.",
     about: [
@@ -790,7 +790,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "meningitis",
-    title: "뇌수막염",
+    title: "뇌수막염이 있으면 열이 나고 목이 뻣뻣한가요",
     english: "Meningitis",
     summary: "뇌와 척수를 감싼 막에 염증이 생기는 병입니다. 영양으로 보는 병이 아닙니다.",
     about: [
@@ -943,7 +943,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "hypothyroidism",
-    title: "갑상선기능저하",
+    title: "갑상선기능저하가 있으면 체중이 늘거나 피곤한가요",
     english: "Hypothyroidism",
     summary: "갑상선 호르몬이 부족해 대사가 느려지는 병입니다. 목 앞의 갑상선이 일을 덜 합니다.",
     about: [
@@ -977,7 +977,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "hashimoto",
-    title: "하시모토",
+    title: "하시모토가 있으면 갑상선 기능이 떨어지나요",
     english: "Hashimoto thyroiditis",
     summary: "면역이 갑상선을 공격해 염증이 생기고, 나중에는 기능이 떨어지는 병입니다.",
     about: [
@@ -1011,7 +1011,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "hyperthyroidism",
-    title: "갑상선기능항진",
+    title: "갑상선기능항진이 있으면 체중이 줄고 심장이 빠른가요",
     english: "Hyperthyroidism",
     summary: "갑상선 호르몬이 너무 많이 나오는 병입니다. 심장이 빠르고 더위를 타며 체중이 줄 수 있습니다.",
     about: [
@@ -1038,7 +1038,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "thyroid-nodule",
-    title: "갑상선결절",
+    title: "갑상선결절이 있으면 암인가요",
     english: "Thyroid nodule",
     summary: "갑상선 안에 혹이 만져지거나 검사에서 보이는 상태입니다. 대부분이 암은 아닙니다.",
     about: [
@@ -1065,7 +1065,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "carpal-tunnel",
-    title: "손목터널증후군",
+    title: "손목터널증후군이 있으면 손이 저린가요",
     english: "Carpal tunnel syndrome",
     summary: "손목의 좁은 통로에서 신경이 눌려 엄지와 두 번째, 세 번째 손가락이 저린 병입니다.",
     about: [
@@ -1092,7 +1092,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "trigger-finger",
-    title: "방아쇠수지",
+    title: "방아쇠수지가 있으면 손가락이 잘 안 펴지나요",
     english: "Trigger finger",
     summary: "손가락 힘줄이 걸리는 병입니다. 굽히면 딱 소리와 함께 펴지지 않기도 합니다.",
     about: [
@@ -1117,7 +1117,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "gout",
-    title: "통풍",
+    title: "통풍이 있으면 엄지발가락이 아프나요",
     english: "Gout",
     summary: "요산 결정이 관절에 쌓여 갑자기 빨갛게 붓고 아픈 병입니다. 엄지발가락에 오는 경우가 많습니다.",
     about: [
@@ -1142,7 +1142,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "plantar-fasciitis",
-    title: "족저근막염",
+    title: "족저근막염이 있으면 아침에 발바닥이 아프나요",
     english: "Plantar fasciitis",
     summary: "발바닥 뒤꿈치 안쪽이 아픈 병입니다. 아침에 첫발을 디딜 때 심한 경우가 많습니다.",
     about: [
@@ -1168,7 +1168,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "bunion",
-    title: "무지외반증",
+    title: "무지외반증이 있으면 엄지발가락이 휘나요",
     english: "Hallux valgus",
     summary: "엄지발가락이 바깥으로 휘고, 뿌리 관절이 튀어나오는 변형입니다. 건막류라고도 부릅니다.",
     about: [
@@ -1193,7 +1193,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "diabetic-foot",
-    title: "당뇨발",
+    title: "당뇨발이 있으면 발에 상처가 잘 안 낫나요",
     english: "Diabetic foot",
     summary: "당뇨병으로 감각이 둔해지고 상처가 잘 낫지 않아 발에 문제가 생기는 상태입니다.",
     about: [
@@ -1315,7 +1315,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "spinal-stenosis",
-    title: "척추관협착",
+    title: "척추관협착이 있으면 걸을 때 다리가 아프나요",
     english: "Spinal stenosis",
     summary: "척추 안의 통로가 좁아져 걸으면 다리가 아프고, 허리를 굽히면 덜한 병입니다.",
     about: [
@@ -1341,7 +1341,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "osteoarthritis",
-    title: "골관절염",
+    title: "골관절염이 있으면 관절이 아프고 붓나요",
     english: "Osteoarthritis",
     summary: "연골이 닳아 관절이 아프고 뻣뻣한 병입니다. 무릎, 손가락, 고관절에 많습니다. 류마티스 관절염과는 다릅니다.",
     about: [
@@ -1377,7 +1377,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "breast-cancer",
-    title: "유방암",
+    title: "유방암이 있으면 영양제로 예방하거나 치료할 수 있나요",
     english: "Breast cancer",
     summary: "유방의 세포가 비정상으로 자라 덩어리를 만드는 병입니다. 영양제가 검사를 대신하지 않습니다.",
     about: [
@@ -1410,7 +1410,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "breast-pain",
-    title: "유방통",
+    title: "유방통이 있으면 암이 의심되나요",
     english: "Mastalgia",
     summary: "유방이 아픈 증상입니다. 생리 주기에 따라 양쪽이 아픈 경우와, 한쪽만 아픈 경우는 다릅니다.",
     about: [
@@ -1443,7 +1443,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "breast-cyst",
-    title: "유방낭종",
+    title: "유방낭종이 있으면 암인가요",
     english: "Breast cyst",
     summary: "유방 안에 액체가 찬 주머니입니다. 대부분 암이 아닙니다. 만져지는 혹을 낭종이라고 스스로 정하지 않습니다.",
     about: [
@@ -1470,7 +1470,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "fibroadenoma",
-    title: "섬유선종",
+    title: "섬유선종이 있으면 암으로 진행하나요",
     english: "Fibroadenoma",
     summary: "젊은 여성에게 많은, 경계가 매끈한 양성 혹입니다. 암이라는 뜻은 아닙니다.",
     about: [
@@ -1496,7 +1496,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "mastitis",
-    title: "유방염",
+    title: "유방염이 있으면 열이 나고 아프나요",
     english: "Mastitis",
     summary: "유방이 빨갛게 달아오르고 아픈 염증입니다. 수유 중에 흔하고, 열이 나면 감염을 먼저 봅니다.",
     about: [
@@ -1521,7 +1521,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "gynecomastia",
-    title: "여성형유방",
+    title: "여성형유방이 있으면 남자에게도 생기나요",
     english: "Gynecomastia",
     summary: "남성 유방이 커지는 상태입니다. 여유증이라고도 부릅니다. 살이 찐 것과 유선이 커진 것은 다릅니다.",
     about: [
@@ -1547,7 +1547,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "gastric-cancer",
-    title: "위암",
+    title: "위암이 있으면 헬리코박터와 관련이 있나요",
     english: "Gastric cancer",
     summary: "위 점막의 세포가 비정상으로 자라는 병입니다. 헬리코박터 감염이 잘 알려진 이유입니다.",
     about: [
@@ -1581,7 +1581,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "pylori",
-    title: "헬리코박터",
+    title: "헬리코박터가 있으면 위암에 걸리나요",
     english: "Helicobacter pylori",
     summary: "위에 사는 세균입니다. 위염, 위궤양, 위암과 연결됩니다. 치료는 항생제입니다.",
     about: [
@@ -1614,7 +1614,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "peptic-ulcer",
-    title: "위궤양",
+    title: "위궤양이 있으면 속이 아프나요",
     english: "Peptic ulcer",
     summary: "위나 십이지장 점막이 깊게 파인 병입니다. 헬리코박터와 진통소염제가 흔한 이유입니다.",
     about: [
@@ -1641,7 +1641,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "colorectal-cancer",
-    title: "대장암",
+    title: "대장암이 있으면 변에 피가 나오나요",
     english: "Colorectal cancer",
     summary: "대장 점막에서 생기는 암입니다. 직장암과 묶어 부르는 경우가 많고, 검사는 내시경입니다.",
     about: [
@@ -1675,7 +1675,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "rectal-cancer",
-    title: "직장암",
+    title: "직장암이 있으면 배변 습관이 변하나요",
     english: "Rectal cancer",
     summary: "곧장 항문 앞, 직장의 암입니다. 대장암에 포함해 말하기도 하지만 치료가 다를 수 있습니다.",
     about: [
@@ -1707,7 +1707,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "small-intestine",
-    title: "소장",
+    title: "소장에 문제가 있으면 영양 흡수가 떨어지나요",
     english: "Small intestine",
     summary: "위와 대장 사이에서 영양을 흡수하는 장기입니다. 여기에 생기는 암은 대장암보다 드뭅니다.",
     about: [
@@ -1735,7 +1735,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "ibs",
-    title: "과민대장증후군",
+    title: "과민대장증후군이 있으면 배가 아프고 설사가 나오나요",
     english: "Irritable bowel syndrome",
     summary: "검사에서 궤양이나 암이 없어도 배 통증과 배변 변화가 반복되는 상태입니다.",
     about: [
@@ -1815,7 +1815,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "cirrhosis",
-    title: "간경변",
+    title: "간경변이 있으면 피로하거나 배가 부르나요",
     english: "Cirrhosis",
     summary: "간이 오래 상해 딱딱해지고 기능이 떨어지는 병입니다. 간경화라고도 부릅니다.",
     about: [
@@ -1850,7 +1850,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "liver-cancer",
-    title: "간암",
+    title: "간암이 있으면 영양제로 예방할 수 있나요",
     english: "Liver cancer",
     summary: "간세포에서 생기는 암이 흔합니다. 간경변과 B형 간염이 있는 사람에게 더 이야기됩니다.",
     about: [
@@ -1994,7 +1994,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "heart-disease",
-    title: "심장병",
+    title: "심장병이 있으면 영양제가 도움이 되나요",
     english: "Heart disease",
     summary: "심장병이라는 말 안에는 혈관이 좁아진 병, 심근경색, 심부전, 판막, 부정맥이 따로 있습니다.",
     about: [
@@ -2024,7 +2024,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "atrial-fibrillation",
-    title: "심방세동",
+    title: "심방세동이 있으면 심장이 불규칙하게 뛰나요",
     english: "Atrial fibrillation",
     summary: "심방이 가늘게 떨려 맥박이 불규칙해지는 부정맥입니다. 피가 고이면 뇌졸중 위험이 있습니다.",
     about: [
@@ -2059,7 +2059,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "arrhythmia",
-    title: "부정맥",
+    title: "부정맥이 있으면 가슴이 두근거리나요",
     english: "Arrhythmia",
     summary: "맥박이 너무 빠르거나, 느리거나, 고르지 않은 상태입니다. 심방세동만 있는 것이 아닙니다.",
     about: [
@@ -2086,7 +2086,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "heart-failure",
-    title: "심부전",
+    title: "심부전이 있으면 숨이 차고 다리가 붓나요",
     english: "Heart failure",
     summary: "심장이 몸에 필요한 만큼 피를 보내지 못하는 상태입니다. 숨이 차고 다리와 폐에 물이 찹니다.",
     about: [
@@ -2114,7 +2114,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "heart-valve",
-    title: "심장판막",
+    title: "심장판막에 문제가 있으면 숨이 차나요",
     english: "Valvular heart disease",
     summary: "심장 문이 좁아지거나 잘 닫히지 않는 병입니다. 승모판과 대동맥판이 자주 이야기됩니다.",
     about: [
@@ -2141,7 +2141,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "lung-cancer",
-    title: "폐암",
+    title: "폐암이 있으면 기침이나 피가 나오나요",
     english: "Lung cancer",
     summary: "폐에서 생기는 암입니다. 담배가 가장 잘 알려진 이유이고, 피운 적이 없는 사람에게도 생깁니다.",
     about: [
@@ -2175,7 +2175,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "tuberculosis",
-    title: "폐결핵",
+    title: "폐결핵이 있으면 기침과 열이 오래 가나요",
     english: "Pulmonary tuberculosis",
     summary: "결핵균이 폐에 염증을 만드는 감염병입니다. 치료는 여러 항생제를 정해진 기간 먹는 것입니다.",
     about: [
@@ -2201,7 +2201,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "pneumonia",
-    title: "폐렴",
+    title: "폐렴이 있으면 열과 기침이 생기나요",
     english: "Pneumonia",
     summary: "세균이나 바이러스 등으로 폐에 염증이 생겨 열이 나고 기침과 가래가 나오는 병입니다.",
     about: [
@@ -2228,7 +2228,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "copd",
-    title: "만성폐쇄성폐질환",
+    title: "만성폐쇄성폐질환이 있으면 숨이 차나요",
     english: "COPD",
     summary: "기도가 좁아져 숨이 자꾸 차는 병입니다. 담배와 관련이 많고, 폐기종과 만성 기관지염이 여기 들어갑니다.",
     about: [
@@ -2261,7 +2261,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "asthma",
-    title: "천식",
+    title: "천식이 있으면 숨이 차고 쌕쌕거리나요",
     english: "Asthma",
     summary: "기도가 예민해 쌕쌕거리고 숨이 차는 병입니다. 알레르기와 찬 공기, 운동에 나빠지기도 합니다.",
     about: [
@@ -2287,7 +2287,7 @@ export const conditions: Condition[] = [
   },
   {
     slug: "pneumothorax",
-    title: "기흉",
+    title: "기흉이 있으면 갑자기 가슴이 아프고 숨이 차나요",
     english: "Pneumothorax",
     summary: "폐 밖으로 공기가 새어 폐가 쪼그라드는 병입니다. 갑작스러운 가슴 통증과 숨참으로 옵니다.",
     about: [
