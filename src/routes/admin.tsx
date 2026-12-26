@@ -28,7 +28,7 @@ function AdminPage() {
   const [pwError, setPwError] = useState("");
   // Simple password gate that works even when auth is disabled (dev user).
   // Change this value if you want a different password.
-  const ADMIN_PASSWORD = "vitamin2026";
+  const ADMIN_PASSWORD = "~rnrmfgy1";
 
   if (!unlocked) {
     return (
