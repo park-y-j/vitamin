@@ -23,6 +23,49 @@ type Edit =
   | { type: "situation"; item: Situation };
 
 function AdminPage() {
+  const [unlocked, setUnlocked] = useState(false);
+  const [pw, setPw] = useState("");
+  const [pwError, setPwError] = useState("");
+  // Simple password gate that works even when auth is disabled (dev user).
+  // Change this value if you want a different password.
+  const ADMIN_PASSWORD = "vitamin2026";
+
+  if (!unlocked) {
+    return (
+      <Shell title="콘텐츠 관리">
+        <div className="mt-8 rounded-3xl border border-line bg-surface p-6">
+          <h1 className="text-lg font-bold">관리자 확인</h1>
+          <p className="mt-2 text-sm text-muted">비밀번호를 입력하세요.</p>
+          <form
+            className="mt-4 space-y-3"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (pw === ADMIN_PASSWORD) {
+                setUnlocked(true);
+                setPwError("");
+              } else {
+                setPwError("비밀번호가 틀렸습니다.");
+              }
+            }}
+          >
+            <input
+              type="password"
+              value={pw}
+              onChange={(e) => setPw(e.target.value)}
+              className="w-full rounded-2xl border border-line bg-bg px-4 py-3 text-sm"
+              placeholder="비밀번호"
+              autoFocus
+            />
+            {pwError ? <p className="text-sm text-red-600">{pwError}</p> : null}
+            <button type="submit" className="w-full rounded-full bg-green py-3 text-sm font-bold text-white">
+              확인
+            </button>
+          </form>
+        </div>
+      </Shell>
+    );
+  }
+
   const library = useLibrary();
   const extras = normalizeExtras(useCatalog((s) => s.extras));
   const affiliateCode = useCatalog((s) => s.affiliateCode) || "";

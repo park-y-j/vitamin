@@ -129,12 +129,11 @@ function TabBar() {
     { to: "/", label: "홈" },
     { to: "/contents", label: "목록" },
     { to: "/products", label: "제품" },
-    // admin hidden for public
   ] as const;
 
   return (
     <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 backdrop-blur">
-      <div className="mx-auto grid max-w-lg grid-cols-4">
+      <div className="mx-auto grid max-w-lg grid-cols-3">
         {items.map((item) => (
           <Link
             key={item.to}
